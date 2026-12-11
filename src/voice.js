@@ -131,21 +131,21 @@ export function createVoice({ storage = null, synth = globalThis.speechSynthesis
   function loadCase(caseData) {
     const id = caseData && caseData.id || "";
     if (id === rec.id) return;
-    rec = { id, cast: caseData && caseData.witnesses ? recordedCast(caseData) : null, index: null };
-    const mine = rec;
-    mine.loading = loadIndex().then(ix => { mine.index = ix && ix.cases && ix.cases[id] || null; return mine.index; });
+    rec = { id, cast: recordedCast(caseData && caseData.witnesses ? caseData : {}), index: null, common: null };
+    const mine = rec;   // _common holds what is the same in every case: menu, help, notices, tutorial tips
+    mine.loading = loadIndex().then(ix => { const cs = ix && ix.cases || {}; mine.index = cs[id] || null; mine.common = cs._common || null; return mine.index || mine.common; });
   }
-  function media() {
+  function media(file = rec.index ? rec.index.file : rec.common ? rec.common.file : "") {
     const A = globalThis.Audio;
-    if (!A || !rec.index) return null;
+    if (!A || !file) return null;
     if (!el) { el = new A(); el.preload = "auto"; }
-    if (elFor !== rec.id) { el.src = `audio/${rec.index.file}`; elFor = rec.id; try { el.load(); } catch (e) { /* ignore */ } }
+    if (elFor !== file) { el.src = `audio/${file}`; elFor = file; try { el.load(); } catch (e) { /* ignore */ } }
     return el;
   }
   const stopMedia = () => { clearTimeout(stopTimer); clipOn = false; if (el) { try { el.pause(); } catch (e) { /* ignore */ } } };
   function playClip(item, my) {
     return new Promise(done => {
-      const m = media(); if (!m || my !== token) return done();
+      const m = media(item.file); if (!m || my !== token) return done();
       let fin = false; const end = () => { if (!fin) { fin = true; clipOn = false; clearTimeout(stopTimer); try { m.pause(); } catch (e) { /* ignore */ } done(); } };
       const go = () => {
         if (my !== token) return end();
@@ -188,18 +188,18 @@ export function createVoice({ storage = null, synth = globalThis.speechSynthesis
     const m0 = media(); if (m0 && m0.paused && !clipOn) { try { const u = m0.play(); if (u && u.then) u.then(() => { if (!clipOn) m0.pause(); }, () => {}); } catch (e) { /* ignore */ } }   // inside the tap, so phones allow this element to play later
     setSpeaking(true);
     (async () => {
-      if (rec.loading && !rec.index) await Promise.race([rec.loading, wait(1500)]);
-      const ix = rec.index;
+      if (rec.loading && !rec.index && !rec.common) await Promise.race([rec.loading, wait(1500)]);
+      const ix = rec.index, cm = rec.common;
       const queue = [];
       for (const { p, text } of passages) {
         const ctxw = { witnessId: p.witnessId, role: p.role, gender: p.gender };
         const prof = profileFor(p.who, { caseId: rec.id, ...ctxw });
-        const rc = ix && rec.cast ? rec.cast(prof) : null;
+        const rc = (ix || cm) && rec.cast ? rec.cast(prof) : null;
         const fallback = () => castFor(p.who, ctxw);
         const sents = sentences(text);
         sents.forEach((s, i) => {
-          const clip = rc && ix.clips[clipKey(rc, s)];
-          if (clip) queue.push({ clip, gap: i === sents.length - 1 ? 320 : 0 });
+          const k = rc && clipKey(rc, s), own = k && ix && ix.clips[k], com = k && !own && cm && cm.clips[k];
+          if (own || com) queue.push({ clip: own || com, file: own ? ix.file : cm.file, gap: i === sents.length - 1 ? 320 : 0 });
           else if (supported) { const last = queue[queue.length - 1];   // runs of unrecorded sentences go to the device voice together
             if (last && last.t != null && last.who === p.who) { last.t += " " + s; last.gap = i === sents.length - 1 ? 250 : 0; }
             else queue.push({ t: s, c: fallback(), who: p.who, gap: i === sents.length - 1 ? 250 : 0 }); }

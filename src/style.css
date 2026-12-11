@@ -629,3 +629,5 @@ html.mo-reduced #app.pr-fade-screen, html.mo-reduced .slot.witness.pr-fade-witne
 .dialogue:has(> .say-btn) .plate { max-width:calc(100% - 80px); }
 .dialogue:has(> .say-btn):has(> .pin-stmt) .plate { max-width:calc(100% - 180px); }
 .say-note { font-size:.9rem; margin:6px 0 0; }
+/* [voice] room for the speaker button on section panels */
+:is(.coach-tip, .case-text, .gate-card, .path-card, .onboard-dialog, .help-dialog, .notice-panel, div.banner[role=region], .panel.featured):has(> .say-btn) { padding-right:56px; }

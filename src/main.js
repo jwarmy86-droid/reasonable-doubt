@@ -401,7 +401,7 @@ function warningScreen() {
   if (isHistorical(c)) {   // [history] framing, a short content line + "Read notice", then the two mode cards (each starts the case)
     app.innerHTML = `<div class="screen flow notice-hist"><header><h1>Content notice</h1></header>
     <div class="flow-body">${flowArt(jeriFlow("idle"))}<div class="flow-main">
-    <div class="scrollwrap"><div class="scroll"><section class="panel"><h2>${esc(c.title)} ${draftBadgeHtml(c)}</h2>${sum}${framingHtml(c)}
+    <div class="scrollwrap"><div class="scroll"><section class="panel notice-panel"><h2>${esc(c.title)} ${draftBadgeHtml(c)}</h2>${sum}${framingHtml(c)}
     ${minAgeOf(c)   // mature case (minAge): the whole list up front, nothing collapsed
       ? `<div class="cw-mature"><p class="cw-lead"><strong>Content (${minAgeOf(c)}+)</strong></p><p class="notice">${esc(trackNotice(c))}</p><ul>${w.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${isDraft(c) ? `<p class="draft-banner">${esc(draftBanner(c))}</p>` : ""}</div>`   /* order: age lead, real-events line, list, then the draft banner (kept below the fold-critical lines) */
       : `<p class="cw-short"><strong>Content:</strong> ${esc(w[0])}</p>
@@ -413,7 +413,7 @@ function warningScreen() {
   // "flow" screens: the action buttons sit directly under the card; only a long card scrolls inside its own box.
   app.innerHTML = `<div class="screen flow"><header><h1>Content notice</h1></header>
     <div class="flow-body">${flowArt(jeriFlow("idle"))}<div class="flow-main">
-    <div class="scrollwrap"><div class="scroll"><section class="panel"><h2>${esc(c.title)}</h2>${sum}${isDraft(c) ? `<p class="draft-banner">${esc(draftBanner(c))}</p>` : ""}
+    <div class="scrollwrap"><div class="scroll"><section class="panel notice-panel"><h2>${esc(c.title)}</h2>${sum}${isDraft(c) ? `<p class="draft-banner">${esc(draftBanner(c))}</p>` : ""}
     ${framingHtml(c) /* [history] */}<ul>${w.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="notice">${esc(trackNotice(c))}</p></section></div></div>
     ${!withIntro && roleChoose ? roleChooser() : "" /* [roles] */}
     <footer class="row">${withIntro ? noticeIntroFooter(c) : roleChoose ? btn("data-menu", "Back to menu") : beginFooter(c)}</footer></div></div></div>`;
@@ -694,7 +694,7 @@ function helpDialog() {
   if (helpOpen === "savecode") return `<div class="overlay" data-overlay><div class="dialog sc-dialog" role="dialog" aria-modal="true" aria-labelledby="sc-title">${savecode.dialogHtml()}</div></div>`;   // [savecode]
   if (helpOpen === "onboard") return `<div class="overlay" data-overlay><div class="dialog onboard-dialog" role="dialog" aria-modal="true" aria-labelledby="onboard-title">${onboardHtml()}</div></div>`;   // [onboard] W51-C
   if (helpOpen === "text") return textDialog();   // the small reading-options dialog shares the help dialog's open state and focus handling
-  return `<div class="overlay" data-overlay><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  return `<div class="overlay" data-overlay><div class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
     ${readingControl()}
     ${speedControl()}
@@ -974,7 +974,7 @@ function boxParts(el) {
 }
 // Read-in-full sections (case file tabs, evidence, exhibits, the end screen's recap, sources and how we know):
 // one narrated passage each, recorded by tools/voices from the same markup (src/cast.js sectionText).
-const SAY_SECTIONS = ".cf-body, .ev-body, .evd-desc, .ex-desc, .recap, .hwk, .src-trail";
+const SAY_SECTIONS = ".cf-body, .ev-body, .evd-desc, .ex-desc, .recap, .hwk, .src-trail, .notice-panel, .gate-card, .onboard-dialog, .help-dialog, .path-card, .coach-tip, div.banner[role=region], .case-row .case-text, .panel.featured";
 const SAY_NESTED = ".recap, .hwk, .src-trail, .ex-desc";   // these get their own speaker inside a larger box
 const SAY_BOXES = ".dialogue, .cpanel, .end-card, .co-lines, .intro-mission-text, .wrh-step, .notice-summary, " + SAY_SECTIONS;
 const SAY_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18.5 7a7 7 0 0 1 0 10"/></svg>`;
