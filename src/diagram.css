@@ -1,0 +1,36 @@
+/* ===== diagram.css (W1-C): case diagrams. Colours come from src/style.css variables. ===== */
+.dg-svg { display:block; width:100%; max-width:640px; height:auto; background:var(--surface,#101013); border:1px solid var(--line,#2c2c33); }
+.dg-svg text { font-family:var(--body-font,Georgia,serif); font-size:16px; fill:var(--ink,#f2efe8); }
+.dg-svg .dg-label { fill:var(--muted,#b9b4aa); letter-spacing:.08em; }
+.dg-svg .dg-ref { fill:var(--muted,#b9b4aa); }
+.dg-body-outline { fill:var(--panel-2,#1f1f24); stroke:var(--muted,#b9b4aa); stroke-width:2; stroke-linejoin:round; }
+.dg-tick { stroke:var(--ink,#f2efe8); stroke-width:3; stroke-linecap:round; }
+.dg-wall { fill:none; stroke:var(--muted,#b9b4aa); stroke-width:5; }
+.dg-door { stroke:var(--surface,#101013); stroke-width:7; }
+.dg-furn { fill:var(--panel-2,#1f1f24); stroke:var(--muted,#b9b4aa); stroke-width:2; }
+.dg-dim, .dg-leader { stroke:var(--muted,#b9b4aa); stroke-width:1.5; fill:none; }
+.dg-rule { stroke:var(--line,#2c2c33); stroke-width:1; }
+.dg-ruler { stroke:var(--ink,#f2efe8); stroke-width:3; }
+.dg-arrow { fill:var(--ink,#f2efe8); stroke:none; }
+.dg-dot { fill:var(--ink,#f2efe8); }
+/* Blood-red is used ONLY here, on numbered markers. */
+.dg-disc { fill:var(--accent,#b3121f); stroke:var(--ink,#f2efe8); stroke-width:2; }
+.dg-svg .dg-num { fill:var(--ink,#f2efe8); font-weight:700; }
+/* Anything inferred is dashed (and also labelled "reconstruction" in text). */
+.dg-inferred { stroke-dasharray:6 5; }
+.dg-marker.dg-inferred { stroke-dasharray:none; }
+.dg-marker.dg-inferred .dg-disc { stroke-dasharray:4 3; }
+.dg-hit { fill:transparent; stroke:none; }
+.dg-marker:focus { outline:none; }
+.dg-focusring { fill:none; stroke:transparent; stroke-width:0; }
+/* Focus shows an extra yellow ring around the marker, not only a stroke change. */
+.dg-marker:focus .dg-focusring { stroke:var(--focus,#ffe14d); stroke-width:4; }
+.dg-marker:focus .dg-disc, .dg-marker:hover .dg-disc { stroke:var(--focus,#ffe14d); stroke-width:3; }
+.dg-svg .dg-norecord { fill:var(--ink,#f2efe8); font-weight:700; text-decoration:underline; }
+.dg-legend { color:var(--ink,#f2efe8); font:16px/1.45 var(--body-font,Georgia,serif); }
+.dg-legend cite { color:var(--muted,#b9b4aa); }
+@media (forced-colors:active) { .dg-disc { fill:Highlight; } .dg-body-outline,.dg-wall,.dg-furn { stroke:CanvasText; } }
+/* [W4-F] Narrow screens: the figure scrolls sideways instead of shrinking, so SVG text stays 16px. */
+.dg-scroll { overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; }
+.dg-scroll:focus-visible { outline:3px solid var(--focus,#ffe14d); outline-offset:2px; }
+.dg-scroll > .dg-svg { width:100%; }

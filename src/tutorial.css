@@ -1,0 +1,39 @@
+/* [tutorial] Coach marks (src/tutorial.js), the menu "Start here" card and the "Two ways to play" explainer.
+   Uses the tokens from src/style.css. The note is position:fixed beside its target (placed by placeBox), so it
+   never adds page scroll and never sits on the control it points at. */
+.coach-target { outline:3px solid var(--focus) !important; outline-offset:3px; animation:coach-pulse 1.6s ease-in-out infinite; }
+@keyframes coach-pulse { 0%,100% { box-shadow:0 0 0 0 #ffe14d99; } 50% { box-shadow:0 0 0 8px #ffe14d00; } }
+.coach-tip { position:fixed; z-index:60; left:8px; top:8px; width:min(360px, calc(100vw - 32px)); box-sizing:border-box; overflow-y:auto;
+  background:#0d0d10; color:var(--ink); border:2px solid var(--focus); border-radius:6px; padding:10px 12px; box-shadow:var(--shadow); font-size:1rem; line-height:1.4; }
+.coach-tip p { margin:0; }
+.coach-tip .coach-n { color:var(--focus); font-size:1rem; font-weight:bold; letter-spacing:.04em; margin-bottom:4px; }
+.coach-tip .coach-text { font-size:1rem; }
+.coach-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.coach-row button { min-height:44px; padding:6px 12px; font-size:1rem; }
+@media (min-width:601px) { .coach-tip, .coach-tip .coach-text { font-size:1.0625rem; } }
+@media (prefers-reduced-motion: reduce) { .coach-target { animation:none; } }
+
+/* Menu card */
+.tag.start-here { background:var(--focus); color:#0a0a0c; }
+.panel.tutorial-card { border-color:var(--focus); }
+
+/* Two ways to play */
+.screen.paths .paths-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.screen.paths .path-card h2 { margin-top:0; }
+.screen.paths .path-card p { margin:.4em 0; }
+.comic-sample h2 { margin-top:0; font-size:1.125rem; }
+.comic-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.comic-panel { position:relative; margin:0; aspect-ratio:4/3; overflow:hidden; background:#1a1418 center/cover no-repeat; border:3px solid #000; outline:1px solid var(--ink); }
+.comic-panel::before { content:""; position:absolute; inset:0; background:repeating-radial-gradient(circle at 30% 30%, #0000 0 3px, #0005 3px 4px), linear-gradient(#0007,#000b); }
+.comic-panel.p2::before { background:repeating-linear-gradient(115deg, #b3121f33 0 6px, #0000 6px 14px), linear-gradient(#0008,#000c); }
+.comic-art { position:absolute; inset:8% 0 22% 0; display:flex; justify-content:center; align-items:flex-end; gap:2%; }
+.comic-art img { height:100%; width:auto; max-width:60%; object-fit:contain; filter:grayscale(.2) contrast(1.1) drop-shadow(2px 2px 0 #000); }
+.comic-bubble { position:absolute; top:6%; right:6%; background:var(--ink); color:#0a0a0c; font-weight:bold; padding:2px 8px; border-radius:12px; border:2px solid #000; font-size:1rem; }
+.comic-panel figcaption { position:absolute; left:0; right:0; bottom:0; background:#000d; color:var(--ink); font-size:1rem; line-height:1.2; padding:4px 6px; }
+@media (max-width:600px) {
+  .screen.paths .paths-grid { grid-template-columns:1fr; }
+  .comic-strip { grid-template-columns:1fr; gap:8px; }   /* phone: one panel per row, never clipped */
+  .comic-panel { aspect-ratio:16/9; }
+  .comic-panel figcaption { font-size:1rem; padding:4px 8px; }
+  .screen.paths .scroll { padding-bottom:40px; }   /* scrolled to the end, the last panel clears the "more" fade */}
+@media (max-height:760px) and (min-width:601px) { .comic-panel { aspect-ratio:16/9; } }

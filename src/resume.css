@@ -1,0 +1,8 @@
+/* [resume] Save and exit / Continue (src/resume.js, main.js). */
+.resume-card { border:2px solid var(--accent-hi); border-left-width:6px; margin:0 0 10px; }
+.resume-card .tag { display:inline-block; margin-bottom:6px; }
+.resume-card .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.resume-card [data-resume] { flex:1 1 260px; text-align:left; text-transform:none; letter-spacing:0; font-size:1.125rem; overflow-wrap:anywhere; }
+.resume-card [data-resume-discard] { flex:0 0 auto; }
+.resume-card .resume-sub { margin:6px 0 0; }
+.dialog p.warn { color:#ffd27a; font-weight:bold; }

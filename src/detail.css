@@ -1,0 +1,27 @@
+/* [detail] 18+ gate, notice summary, opt-out marks, Content and settings dialog. Text >= 16px, buttons >= 44px, warnings use words and a symbol, never colour alone. */
+.gate { display:flex; align-items:center; justify-content:center; min-height:100%; padding:16px; }
+.gate-card { max-width:560px; background:var(--panel); border:2px solid var(--accent-hi); border-radius:4px; box-shadow:8px 8px 0 #000; padding:18px 18px 14px; }
+.gate-card h1 { margin:0 0 10px; font-size:1.5rem; }
+.gate-card p { font-size:1rem; line-height:1.5; margin:0 0 10px; }
+.gate-card .gate-note { color:var(--muted); }
+.gate-card .row button { min-height:44px; min-width:44px; font-size:1rem; }
+.gate-card h1:focus { outline:3px solid var(--ink); outline-offset:3px; }
+.notice-summary { border:2px solid var(--ink); border-left-width:8px; border-radius:4px; padding:8px 12px; margin:8px 0; font-size:1rem; }
+.notice-summary p { margin:4px 0; font-size:1rem; }
+.notice-summary .ns-optout { font-weight:bold; }
+.optout-line { font-size:1rem; font-weight:bold; margin-top:2px; }
+/* [child-cap] The visible Summary-only line for child-victim cases: >= 16px, a bordered box with words (never colour alone), wraps at 375px. */
+.child-cap { box-sizing:border-box; max-width:100%; margin:8px 0; padding:8px 12px; border:2px solid var(--ink); border-left-width:8px; border-radius:4px; font-size:1rem; line-height:1.4; overflow-wrap:anywhere; }
+.child-cap strong { font-size:1rem; }
+.topics-set { border:1px solid var(--muted); border-radius:4px; margin:8px 0; padding:6px 10px; }
+.topic-opt { display:flex; align-items:center; gap:10px; min-height:44px; font-size:1rem; cursor:pointer; }
+.topic-opt input { width:24px; height:24px; flex:none; }
+/* [W4-F] Content and settings dialog: breathing room at 375px, same width as the notice screen at desktop. */
+.overlay:has(.content-dialog) { padding:max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.content-dialog { box-sizing:border-box; width:min(884px,100%); max-width:884px; max-height:calc(100% - 8px); margin:8px 0; padding:16px 18px; }
+/* [W4-F] Notice screen footer on a phone: short buttons side by side, each >= 44px tall, so the bar stays about 56px. */
+@media (max-width:480px) {
+  .flow-main > footer.row:not(:has(> :nth-child(3))) > button { flex:1 1 0; min-width:0; min-height:48px; padding:6px 8px; }
+  .flow-main > footer.row:not(:has(> :nth-child(3))) > button.primary { flex:1.2 1 0; }
+  .scrollwrap > .scroll:focus-visible { outline:3px solid var(--focus,#ffe14d); outline-offset:-3px; }
+}

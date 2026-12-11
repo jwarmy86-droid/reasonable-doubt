@@ -1,0 +1,12 @@
+/* [menufilter] Menu filter chips (each >= 44px, aria-pressed) and the Suggested next card. */
+.menu-filters { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 8px; }
+.menu-filters .chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { min-height:44px; padding:4px 12px; text-transform:none; box-shadow:none; border-radius:22px; }
+.chip[aria-pressed="true"] { background:var(--ink); color:#0a0a0c; border-color:var(--ink); font-weight:bold; }
+@media (hover:hover) { .chip[aria-pressed="true"]:hover { background:var(--ink); } }
+.chip-hide { border-style:dashed; }
+.chip-settings { min-width:44px; }
+.filter-count { flex:1 0 100%; margin:0; font-size:1rem; color:var(--muted); }
+.suggested-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; padding:4px 0 4px 10px; border-left:3px solid var(--muted); }
+.suggested-row .sug-tag { display:block; font-size:.85rem; color:var(--muted); }
+.suggested-row h3 { margin:0; font-size:1rem; }

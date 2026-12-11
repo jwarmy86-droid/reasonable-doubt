@@ -1,0 +1,43 @@
+/* Optional pre-trial scene (src/scene.js): dark stage with tappable hotspots, Cass's Sniff-Vision, found list.
+   Uses the tokens from src/style.css. Wide: stage left, message + found list right. Narrow: stacked. */
+.scene-screen { display:flex; flex-direction:column; gap:8px; }
+.scene-head { padding:8px 6px 6px; border-bottom:2px solid var(--accent-deep); flex:none; }
+.scene-head h1 { margin:0; }
+.scene-head .note { margin:4px 0 0; }
+.scene-body { flex:1 1 auto; min-height:0; display:flex; gap:12px; align-items:stretch; }
+.scene-stage { position:relative; flex:1 1 64%; min-width:0; aspect-ratio:16/10; align-self:flex-start; overflow:hidden;
+  border:1px solid var(--accent-deep); border-radius:6px; background:#07070a center/cover no-repeat;
+  box-shadow:0 0 0 1px #000, 0 0 14px #b3121f55; }
+/* Dark room: the background is barely visible; a torch-like pool of light sits in the middle. */
+.scene-dark { position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 50% 55%, #0000 0%, #0008 60%, #000d 100%), linear-gradient(#0a0a2a88,#00000088); }
+.scene-stage:not(.has-bg) .scene-dark { background:radial-gradient(ellipse 60% 55% at 50% 55%, #2a1a1d 0%, #0a0a0c 80%); }
+.hotspot { position:absolute; min-width:44px; min-height:44px; padding:2px 4px; display:flex; align-items:flex-end; justify-content:center;
+  background:#ffffff08; border:2px dashed #f2efe866; border-radius:4px; box-shadow:none; color:var(--ink); }
+.hotspot:hover { background:#ffffff14; border-color:var(--ink); }
+.hotspot .hs-label { font-size:1rem; line-height:1.15; background:#000c; padding:1px 5px; border-radius:2px; text-align:center; }
+.hotspot .hs-check { display:none; font-size:1.25rem; line-height:1; color:var(--good); background:#000c; padding:2px 6px; border-radius:2px; }
+.hotspot.found { border-style:solid; border-color:var(--good); background:#7be08a14; }
+.hotspot.found.decoy { border-color:var(--muted); }
+.hotspot.sniffed:not(.found) { border-color:var(--focus); background:#ffe14d14; }
+.hotspot.fresh { animation:sniff-glow 1.1s ease-out 2; }
+@keyframes sniff-glow { 0% { box-shadow:0 0 0 0 #ffe14dcc; } 100% { box-shadow:0 0 0 14px #ffe14d00; } }
+.scene-side { flex:1 1 36%; min-width:0; display:flex; flex-direction:column; gap:8px; min-height:0; padding:0 8px 8px 4px; }
+.scene-side .scene-msg { margin-top:22px; max-height:none; flex:none; }
+.scene-found { overflow-y:auto; min-height:0; flex:0 1 auto; max-height:calc(100dvh - 430px); margin-bottom:0; }   /* ends above the page bottom at 720px tall; scrolls if longer */
+.scene-found h2 { font-size:1.125rem; }
+.scene-found ul { margin:.3em 0; padding-left:1.2em; }
+.scene-found .decoy-item { color:var(--muted); font-style:italic; }
+.scene-actions { flex:none; margin-top:0; }
+@media (max-width:700px) {
+  .scene-head h1 { font-size:1.5rem; }
+  .scene-body { flex-direction:column; align-items:stretch; overflow-y:auto; }
+  .scene-stage { flex:none; width:100%; aspect-ratio:4/3; }
+  .scene-side { flex:none; }
+  .scene-found { max-height:none; }
+  .scene-side .scene-msg { margin-top:18px; }
+  .hotspot.found .hs-label { display:none; }   /* phone: names live in the found list; the box shows a check mark */
+  .hotspot.found .hs-check { display:block; align-self:center; }
+  .scene-actions button { flex:1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hotspot.fresh { animation:none; outline:3px solid var(--focus); outline-offset:2px; } }

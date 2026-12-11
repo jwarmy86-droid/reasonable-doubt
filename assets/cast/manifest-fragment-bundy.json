@@ -1,0 +1,10 @@
+{
+  "bundy": {
+    "student": "assets/cast/bundy_student.png",
+    "officer": "assets/cast/bundy_officer.png",
+    "photo_officer": "assets/cast/bundy_photo_officer.png",
+    "dentist": "assets/cast/bundy_dentist.png",
+    "defence": "assets/cast/bundy_defence.png",
+    "hypnotist": "assets/cast/bundy_hypnotist.png"
+  }
+}

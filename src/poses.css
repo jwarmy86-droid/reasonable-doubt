@@ -1,0 +1,22 @@
+/* [poses] Jeri pose animation (src/poses.js): pose snap, idle breathing bob, and the background juror. */
+@keyframes rd-snap { 0% { transform:translate(-5px, 2px) scale(.94); } 100% { transform:none; } }
+.slot.player .frame.snap { animation:rd-snap 120ms ease-out; }
+@keyframes rd-bob { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
+.slot.player { animation:rd-bob 3.2s ease-in-out infinite; }
+
+/* Full-body art on the flow screens: whole figure, never cropped. */
+.frame.fullbody img { object-fit:contain; object-position:50% 100%; transform:none; }
+
+/* Background juror (Jeri's friend) in a jury box at the stage's left edge, between Jeri's frame and the witness:
+   small, dim, behind the witness, never over the name plate, dialogue or buttons (all outside or above it). */
+.stagebox .slot.juror { left:112px; bottom:0; height:58%; width:calc(25% - 116px); max-width:180px; z-index:0;
+  display:flex; align-items:flex-end; justify-content:center; pointer-events:none; opacity:.55; filter:brightness(.75) saturate(.8); }
+.slot.juror img { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:50% 100%; }
+.slot.juror .jury-rail { position:absolute; left:-6px; right:-6px; bottom:0; height:22%; background:linear-gradient(180deg,#3a2414,#1e120a); border-top:2px solid #6b4423; border-radius:2px 2px 0 0; }
+/* No room beside the witness on phones / narrow windows: hide the juror. */
+@media (max-width:900px) { .stagebox .slot.juror { display:none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .slot.player { animation:none; }
+  .slot.player .frame.snap { animation:none; }
+}

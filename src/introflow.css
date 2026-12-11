@@ -1,0 +1,114 @@
+/* [introflow] Graphic-novel intro screen (src/introflow.js). Builds on the comic styles in src/history.css.
+   Whole screen fits the viewport: header / stage (flex) / footer; the stage only scrolls inside itself as a fallback. */
+#app:has(> .screen.intro) { max-width:1240px; }
+.screen.intro { height:100%; display:flex; flex-direction:column; gap:8px; }
+.intro-top { flex:none; display:flex; align-items:center; gap:12px; padding:6px 4px 6px; border-bottom:2px solid var(--accent-deep); }
+.intro-titles { flex:1 1 auto; min-width:0; }
+.intro-kicker { margin:0; font-size:1rem; line-height:1.2; text-transform:uppercase; letter-spacing:.08em; color:#ffe14d; font-family:Impact,'Arial Black',sans-serif; }
+.intro-top h1 { margin:0; font-size:1.375rem; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.intro-top h1:focus { outline:none; }
+.intro-count { flex:none; margin:0; font-size:1rem; color:var(--muted); }
+.intro-skip { flex:none; }
+.intro-stage { flex:1 1 auto; min-height:0; position:relative; overflow:hidden auto; cursor:pointer; padding:2px 6px 8px 2px; }
+.kind-mission .intro-stage { cursor:auto; }
+.intro-foot { flex:none; justify-content:flex-end; }
+.intro-foot .primary { min-width:12rem; }
+
+/* --- comic pages --- */
+.intro-page { height:100%; transform-origin:0 50%; }
+.screen.intro .comic-intro { height:100%; margin:0; box-sizing:border-box; display:flex; flex-direction:column; }
+.screen.intro .comic-intro .comic-page { flex:1 1 auto; min-height:0; grid-template-columns:var(--cols, 1fr); grid-auto-rows:minmax(0,1fr); }
+.screen.intro .comic-intro .cpanel { min-height:0; grid-column:auto; grid-row:auto; animation:none; }
+.screen.intro .comic-intro .cpanel.has-bubble .cpanel-art { top:0; }
+.screen.intro .comic-intro .cpanel-art { overflow:hidden; }
+/* Panels not revealed yet: empty frames waiting on the page. */
+.intro-page[data-shown="1"] .cpanel:nth-child(n+2),
+.intro-page[data-shown="2"] .cpanel:nth-child(n+3),
+.intro-page[data-shown="3"] .cpanel:nth-child(n+4) { background:#cfc6b0; border-style:dashed; transform:none; }
+.intro-page[data-shown="1"] .cpanel:nth-child(n+2) > *,
+.intro-page[data-shown="2"] .cpanel:nth-child(n+3) > *,
+.intro-page[data-shown="3"] .cpanel:nth-child(n+4) > * { visibility:hidden; animation:none; }
+.screen.intro .caption { font-size:1rem; }
+/* The bubble sits at the top of the panel (flex order -1). A flex item paints in that order, so it needs a z-index to stay above the art. */
+.screen.intro .bubble { position:relative; z-index:2; top:auto; left:auto; right:auto; margin:10px 10px auto; align-self:stretch; order:-1; }
+
+/* Ken Burns on every revealed panel (fx-pan pans, fx-zoom zooms deeper), page turn, panel pop, bubble pop. */
+.screen.intro:not(.still) .cpanel .cpanel-img { animation:ikb-drift 16s ease-in-out infinite alternate; will-change:transform; }
+.screen.intro:not(.still) .cpanel.fx-zoom .cpanel-img { animation:ikb-zoom 14s ease-in-out infinite alternate; }
+.screen.intro:not(.still) .cpanel.fx-pan .cpanel-img { animation:ikb-pan 16s ease-in-out infinite alternate; }
+@keyframes ikb-drift { from { transform:scale(1.02) translate(0,0); } to { transform:scale(1.08) translate(-1.5%,-1%); } }
+@keyframes ikb-zoom { from { transform:scale(1); } to { transform:scale(1.16); } }
+@keyframes ikb-pan { from { transform:scale(1.12) translateX(4%); } to { transform:scale(1.12) translateX(-4%); } }
+.screen.intro:not(.still) .intro-page.turn { animation:intro-turn .5s cubic-bezier(.2,.7,.2,1) both; }
+.screen.intro:not(.still) .intro-page.turn::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+  background:radial-gradient(circle at 100% 50%, #000 0 30%, transparent 31%) no-repeat; background-size:300% 100%; animation:intro-ink .5s ease-out both; }
+.intro-page.turn { position:relative; }
+@keyframes intro-turn { from { clip-path:inset(0 0 0 100%); transform:perspective(1400px) rotateY(-10deg); } to { clip-path:inset(0 0 0 0); transform:none; } }
+@keyframes intro-ink { from { background-position:0 50%; opacity:.9; } to { background-position:100% 50%; opacity:0; } }
+.screen.intro:not(.still) .cpanel.fresh { animation:intro-pop .35s cubic-bezier(.3,1.4,.5,1) both; }
+.screen.intro:not(.still) .cpanel.fresh .bubble { animation:intro-bubble .3s .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes intro-pop { from { opacity:0; transform:scale(.94) rotate(-1deg); } to { opacity:1; transform:none; } }
+@keyframes intro-bubble { from { opacity:0; transform:scale(.6); transform-origin:20% 100%; } to { opacity:1; transform:none; } }
+.cpanel .caption.typing::after { content:"\258C"; margin-left:2px; animation:intro-caret .6s steps(2) infinite; }
+@keyframes intro-caret { 50% { opacity:0; } }
+
+/* --- file cards --- */
+.intro-cards { display:flex; flex-direction:column; gap:14px; justify-content:center; }
+.intro-group { display:flex; flex-direction:column; gap:8px; }
+.screen.intro .intro-cards .comic-intro { height:auto; padding:12px; }
+.intro-cards .comic-cards { grid-template-columns:repeat(3, minmax(0,1fr)) !important; }
+.intro-cards .ccard-art { flex-basis:104px; height:124px; }
+.intro-cards .ccard-name { font-size:1.25rem; }
+@media (max-width:999px) { .intro-cards .comic-cards { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } }
+.intro-sec { margin:0; flex:none; align-self:flex-start; font-family:Impact,'Arial Black',var(--title-font); font-size:1.75rem; letter-spacing:.05em; text-transform:uppercase;
+  color:#fff; text-shadow:3px 3px 0 #000; background:#d1202f; border:3px solid #000; padding:0 14px; box-shadow:4px 4px 0 #000; }
+.intro-part { font-size:1rem; letter-spacing:0; text-shadow:none; }
+.intro-cards .comic-page { display:none; }
+.intro-cards .comic-cards { margin:0; align-content:start; }
+.screen.intro:not(.still) .intro-cards .ccard { animation:intro-pop .35s ease-out both; animation-delay:calc(var(--i, 0) * 90ms); }
+.screen.intro.still .ccard { animation:none; }
+
+/* --- mission page --- */
+.intro-mission { display:flex; flex-direction:column; gap:12px; justify-content:center; max-width:920px; margin:0 auto; }   /* wide enough for Begin + scene + Back + Back to menu on one row at 1280 */
+/* [mobile] The mission page is its own scroll area (the stage around it does not scroll), so the mode / role cards are never
+   clipped by the stage on a short phone; "safe center" falls back to the top when the page is taller than the stage.
+   Right/bottom padding keeps the cards' hard shadows inside the scroll box. main.js scrolls the chooser into view on open. */
+.intro-stage:has(> .intro-mission) { overflow:hidden; padding:0; }
+.intro-stage > .intro-mission { height:100%; box-sizing:border-box; overflow:hidden auto; overscroll-behavior:contain; justify-content:safe center; padding:2px 8px 12px 2px; }
+.intro-mk { margin:0; align-self:flex-start; font-family:Impact,'Arial Black',var(--title-font); font-size:1.5rem; text-transform:uppercase; letter-spacing:.04em;
+  background:#ffe14d; color:#111; border:3px solid #000; padding:2px 12px; box-shadow:4px 4px 0 #000; transform:rotate(-1deg); }
+.intro-mission-text { margin:0; font-size:1.25rem; line-height:1.45; background:#f4f1e8; color:#111; border:4px solid #000; box-shadow:6px 6px 0 #000; padding:14px 16px; }
+.intro-mission .mode-chooser { margin-top:4px; }
+/* Mission page: no footer; the buttons sit in a row right under the mission text (and under the mode cards). */
+.intro-actions { justify-content:flex-start; flex:none; }
+.intro-top [data-exit] { flex:none; }   /* Save and exit beside Skip on a replay */
+.intro-kicker { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+@media (max-width:820px) { .intro-sec { font-size:1.5rem; } }
+@media (max-width:600px) {
+  .intro-top { gap:8px; padding:2px 2px 6px; }
+  .intro-top h1 { font-size:1.125rem; }
+  .intro-count { display:none; }
+  .intro-foot { flex-wrap:nowrap; }
+  .intro-foot .primary { flex:1 1 auto; min-width:0; }
+  .intro-top button { padding:6px 10px; }
+  .intro-actions { flex-wrap:wrap; }
+  .intro-actions button { flex:1 1 auto; }
+  .intro-actions .primary { flex-basis:100%; }
+  .intro-cards .comic-cards { grid-template-columns:1fr !important; gap:8px; }
+  .intro-cards { justify-content:flex-start; gap:8px; }
+  .screen.intro .intro-cards .comic-intro { padding:6px; }
+  .intro-cards .ccard-name { font-size:1.125rem; }
+  .intro-cards .ccard { min-height:0; padding:6px; }
+  .intro-cards .ccard-art { flex-basis:64px; height:76px; }
+  /* phones: top-aligned (the stage rule above uses "safe center", which left ~170px empty above the content at 390x844) */
+  .intro-mission, .intro-stage > .intro-mission { justify-content:flex-start; }
+  .intro-stage > .intro-mission { padding-top:12px; }
+  .intro-mk { font-size:1.25rem; }
+  .intro-mission-text { font-size:1.125rem; padding:10px 12px; }
+  .screen.intro .comic-intro { padding:6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.intro .cpanel .cpanel-img, .screen.intro .intro-page.turn, .screen.intro .intro-page.turn::after, .screen.intro .cpanel.fresh,
+  .screen.intro .cpanel.fresh .bubble, .screen.intro .ccard, .cpanel .caption.typing::after { animation:none !important; }
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <title>Wanjeri - Investigator (baseline design v1)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c8"/><stop offset="1" stop-color="#e3b97a"/></linearGradient>
+    <radialGradient id="iris" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#a0663a"/><stop offset=".55" stop-color="#5a3320"/><stop offset="1" stop-color="#2a140c"/></radialGradient>
+    <linearGradient id="hairhi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3128"/><stop offset="1" stop-color="#17100d"/></linearGradient>
+    <clipPath id="tieclip"><path d="M292 505 L308 505 L318 628 L300 662 L282 628 Z"/></clipPath>
+    <g id="eye">
+      <path d="M214 284 C228 260 272 260 288 284 C274 310 230 310 214 284 Z" fill="#fdf6ee" stroke="#1a0f0c" stroke-width="2"/>
+      <ellipse cx="251" cy="285" rx="19" ry="23" fill="url(#iris)"/>
+      <ellipse cx="251" cy="287" rx="9" ry="12" fill="#120805"/>
+      <ellipse cx="243" cy="276" rx="7" ry="9" fill="#fff"/><circle cx="259" cy="297" r="3.5" fill="#fff" opacity=".9"/>
+      <path d="M208 286 C224 254 276 252 294 282" fill="none" stroke="#1a0f0c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M208 286 L200 280 M214 272 L206 262" stroke="#1a0f0c" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <style>
+    .ol{stroke:#1a0f0c;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+    .skin{fill:#8a5736}.shade{fill:#6a4029}
+    .hair{fill:url(#hairhi)}
+    .loc{fill:none;stroke:#1a0f0c;stroke-linecap:round}
+    .lochi{fill:none;stroke:#6a4a3a;stroke-linecap:round;opacity:.8}
+    .gold{fill:none;stroke:#e6b84a;stroke-linecap:round}
+  </style>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <!-- speed lines for that courtroom-drama feel -->
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="3">
+    <path d="M300 300 L0 60"/><path d="M300 300 L0 240"/><path d="M300 300 L0 420"/><path d="M300 300 L600 60"/><path d="M300 300 L600 240"/><path d="M300 300 L600 420"/><path d="M300 300 L150 0"/><path d="M300 300 L450 0"/>
+  </g>
+
+  <!-- back hair: long locs behind shoulders -->
+  <path class="hair ol" d="M175 250 C140 330 130 480 150 640 C175 660 215 650 232 560 L370 560 C385 650 425 660 450 640 C470 480 460 330 425 250 Z"/>
+  <g class="loc" stroke-width="9"><path d="M165 330 C150 450 155 560 160 630"/><path d="M190 330 C180 450 188 560 195 640"/><path d="M215 340 C210 450 215 540 222 600"/>
+    <path d="M435 330 C450 450 445 560 440 630"/><path d="M410 330 C420 450 412 560 405 640"/><path d="M385 340 C390 450 385 540 378 600"/></g>
+  <g class="lochi" stroke-width="3"><path d="M172 340 C162 450 166 560 170 620"/><path d="M428 340 C438 450 434 560 430 620"/></g>
+
+  <!-- neck + body -->
+  <path class="skin ol" d="M262 400 L338 400 L346 480 L254 480 Z"/>
+  <path class="shade" d="M262 420 Q300 465 338 420 L346 480 L254 480 Z" opacity=".55"/>
+  <!-- navy coat -->
+  <path class="ol" fill="#1f2c4a" d="M70 800 C80 580 175 490 300 482 C425 490 520 580 530 800 Z"/>
+  <path fill="#2b3b61" d="M300 482 C215 492 140 560 120 800 L190 800 C195 640 240 540 300 482 Z" opacity=".55"/>
+  <!-- white shirt -->
+  <path class="ol" fill="#f6f6f8" d="M238 470 L300 520 L362 470 L392 800 L208 800 Z"/>
+  <path class="ol" fill="#ffffff" d="M238 470 L300 520 L262 540 L224 500 Z"/>
+  <path class="ol" fill="#ffffff" d="M362 470 L300 520 L338 540 L376 500 Z"/>
+  <!-- striped tie -->
+  <path class="ol" fill="#233a73" d="M292 505 L308 505 L318 628 L300 662 L282 628 Z"/>
+  <g clip-path="url(#tieclip)" stroke="#cfd6e6" stroke-width="5"><path d="M270 520 L330 540"/><path d="M270 548 L330 568"/><path d="M270 576 L330 596"/><path d="M270 604 L330 624"/></g>
+  <path class="ol" fill="#233a73" d="M288 500 L312 500 L308 516 L292 516 Z"/>
+  <!-- gold chain necklace -->
+  <path class="gold" stroke-width="3" d="M262 470 Q300 560 338 470"/>
+
+  <!-- ears + gold studs -->
+  <ellipse class="skin ol" cx="190" cy="292" rx="16" ry="26"/><ellipse class="skin ol" cx="410" cy="292" rx="16" ry="26"/>
+  <circle cx="192" cy="316" r="5" fill="#e6b84a" stroke="#1a0f0c" stroke-width="2"/><circle cx="408" cy="316" r="5" fill="#e6b84a" stroke="#1a0f0c" stroke-width="2"/>
+
+  <!-- face -->
+  <path class="skin ol" d="M190 270 C190 190 245 150 300 150 C355 150 410 190 410 270 C410 345 360 412 300 432 C240 412 190 345 190 270 Z"/>
+  <!-- cel shadow on jaw -->
+  <path d="M410 275 C395 360 350 415 300 432 C345 400 372 345 378 280 Z" fill="#4a2a1a" opacity=".3"/>
+
+  <!-- eyes -->
+  <use href="#eye"/>
+  <use href="#eye" transform="translate(600 0) scale(-1 1)"/>
+  <!-- brows: confident -->
+  <path d="M212 250 C232 232 266 232 286 244" fill="none" stroke="#1a0f0c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M314 244 C336 228 372 230 390 246" fill="none" stroke="#1a0f0c" stroke-width="6" stroke-linecap="round"/>
+  <!-- nose, nostril stud, septum ring -->
+  <path d="M296 322 Q290 336 300 340 Q312 340 312 334" fill="none" stroke="#4a2a1a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="313" cy="332" r="3.5" fill="#e6b84a" stroke="#1a0f0c" stroke-width="1.5"/>
+  <path d="M292 344 Q300 358 308 344" class="gold" stroke-width="3.5"/>
+  <!-- mouth: calm half-smirk -->
+  <path d="M276 376 Q298 388 326 368" fill="none" stroke="#4a1f1a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M288 384 Q304 394 318 380 Q304 386 288 384 Z" fill="#a85a4c"/>
+  <!-- blush -->
+  <ellipse cx="236" cy="338" rx="22" ry="11" fill="#d1603f" opacity=".3"/><ellipse cx="368" cy="338" rx="22" ry="11" fill="#d1603f" opacity=".3"/>
+
+  <!-- front hair: half-up locs -->
+  <path class="hair ol" d="M183 285 C160 175 240 105 305 105 C395 105 445 185 417 285 C412 235 385 195 335 178 C292 205 232 218 205 296 Z"/>
+  <!-- top bun of coiled locs -->
+  <ellipse class="hair ol" cx="300" cy="92" rx="62" ry="40"/>
+  <g class="loc" stroke-width="7"><path d="M255 90 C275 60 330 60 348 92"/><path d="M262 104 C285 80 322 80 340 104"/></g>
+  <path class="lochi" stroke-width="3" d="M270 76 C290 62 318 62 332 76"/>
+  <!-- front locs falling on shoulders -->
+  <g class="loc" stroke-width="17"><path d="M180 240 C160 340 164 470 176 570"/><path d="M196 250 C184 350 186 460 192 540"/>
+    <path d="M420 240 C440 340 436 470 424 570"/><path d="M404 250 C416 350 414 460 408 540"/></g>
+  <g class="lochi" stroke-width="3"><path d="M176 300 C164 380 166 470 174 560"/><path d="M424 300 C436 380 434 470 426 560"/></g>
+  <circle cx="176" cy="574" r="7" fill="#e6b84a" stroke="#1a0f0c" stroke-width="2"/><circle cx="424" cy="574" r="7" fill="#e6b84a" stroke="#1a0f0c" stroke-width="2"/>
+
+  <text x="300" y="786" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#1f2c4a">WANJERI</text>
+</svg>

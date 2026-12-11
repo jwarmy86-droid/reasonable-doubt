@@ -1,0 +1,105 @@
+{
+ "borden-1893": {
+  "hatchet-head": "assets/evidence/borden-1893/hatchet-head.png",
+  "officers-handle": "assets/evidence/borden-1893/officers-handle.png",
+  "russell-dress": "assets/evidence/borden-1893/russell-dress.png",
+  "timeline": "assets/evidence/borden-1893/timeline.png",
+  "lubinsky": "assets/evidence/borden-1893/lubinsky.png",
+  "churchill-dress": "assets/evidence/borden-1893/churchill-dress.svg"
+ },
+ "slater-1909": {
+  "ny-deposition": "assets/evidence/slater-1909/ny-deposition.png",
+  "adams-ny": "assets/evidence/slater-1909/adams-ny.png",
+  "hat-prompt": "assets/evidence/slater-1909/hat-prompt.png",
+  "brooch": "assets/evidence/slater-1909/brooch.png",
+  "passage": "assets/evidence/slater-1909/passage.png",
+  "lobby-light": "assets/evidence/slater-1909/lobby-light.svg",
+  "descriptions": "assets/evidence/slater-1909/descriptions.svg",
+  "barrowman-cross": "assets/evidence/slater-1909/barrowman-cross.svg",
+  "parade": "assets/evidence/slater-1909/parade.svg"
+ },
+ "crippen-1910": {
+  "pepper-cross": "assets/evidence/crippen-1910/pepper-cross.png",
+  "pawn-record": "assets/evidence/crippen-1910/pawn-record.svg",
+  "miller-evidence": "assets/evidence/crippen-1910/miller-evidence.svg",
+  "dew-statement": "assets/evidence/crippen-1910/dew-statement.svg",
+  "long-letter": "assets/evidence/crippen-1910/long-letter.svg",
+  "jones-sale": "assets/evidence/crippen-1910/jones-sale.svg",
+  "turnbull": "assets/evidence/crippen-1910/turnbull.svg",
+  "era-notice": "assets/evidence/crippen-1910/era-notice.svg",
+  "martinetti-navel": "assets/evidence/crippen-1910/martinetti-navel.svg"
+ },
+ "smith-1857": {
+  "register": "assets/evidence/smith-1857/register.svg",
+  "penny-analysis": "assets/evidence/smith-1857/penny-analysis.svg",
+  "envelopes": "assets/evidence/smith-1857/envelopes.svg",
+  "haggart": "assets/evidence/smith-1857/haggart.svg",
+  "jenkins-record": "assets/evidence/smith-1857/jenkins-record.svg",
+  "suicide-remarks": "assets/evidence/smith-1857/suicide-remarks.svg",
+  "indictment-dates": "assets/evidence/smith-1857/indictment-dates.svg",
+  "declaration": "assets/evidence/smith-1857/declaration.svg"
+ },
+ "ledger-fiction": {
+  "badge-log": "assets/evidence/ledger-fiction/badge-log.svg",
+  "coating-note": "assets/evidence/ledger-fiction/coating-note.svg",
+  "register": "assets/evidence/ledger-fiction/register.svg",
+  "encapsulator": "assets/evidence/ledger-fiction/encapsulator.svg",
+  "franking": "assets/evidence/ledger-fiction/franking.svg",
+  "ledger-paper": "assets/evidence/ledger-fiction/ledger-paper.svg",
+  "upload-log": "assets/evidence/ledger-fiction/upload-log.svg",
+  "custody-sheet": "assets/evidence/ledger-fiction/custody-sheet.svg",
+  "seal-sheet": "assets/evidence/ledger-fiction/seal-sheet.svg"
+ },
+ "maybrick-1889": {
+  "yapp-reasons": "assets/evidence/maybrick-1889/yapp-reasons.svg",
+  "envelope": "assets/evidence/maybrick-1889/envelope.svg",
+  "inquest-line": "assets/evidence/maybrick-1889/inquest-line.svg",
+  "cook-sill": "assets/evidence/maybrick-1889/cook-sill.svg",
+  "pill-box": "assets/evidence/maybrick-1889/pill-box.svg",
+  "humphreys-diagnoses": "assets/evidence/maybrick-1889/humphreys-diagnoses.svg",
+  "davies-boil": "assets/evidence/maybrick-1889/davies-boil.svg",
+  "stevenson-liver": "assets/evidence/maybrick-1889/stevenson-liver.svg",
+  "judge-film": "assets/evidence/maybrick-1889/judge-film.svg"
+ },
+ "harrowmere-2": {
+  "night-rota": "assets/evidence/harrowmere-2/night-rota.svg",
+  "notebook-dates": "assets/evidence/harrowmere-2/notebook-dates.svg",
+  "badge-dead": "assets/evidence/harrowmere-2/badge-dead.svg",
+  "coating-compare": "assets/evidence/harrowmere-2/coating-compare.svg",
+  "upload-route": "assets/evidence/harrowmere-2/upload-route.svg",
+  "voice-lab": "assets/evidence/harrowmere-2/voice-lab.svg",
+  "sealer-log": "assets/evidence/harrowmere-2/sealer-log.svg",
+  "venn-record": "assets/evidence/harrowmere-2/venn-record.svg",
+  "coating-order": "assets/evidence/harrowmere-2/coating-order.svg"
+ },
+ "seddon-1912": {
+  "not-known-envelope": "assets/evidence/seddon-1912/not-known-envelope.svg",
+  "papers-in-room": "assets/evidence/seddon-1912/papers-in-room.svg",
+  "chater-heard": "assets/evidence/seddon-1912/chater-heard.svg",
+  "thorley-knew-face": "assets/evidence/seddon-1912/thorley-knew-face.svg",
+  "unused-register": "assets/evidence/seddon-1912/unused-register.svg",
+  "arsenic-throughout": "assets/evidence/seddon-1912/arsenic-throughout.svg",
+  "undertaker-hair": "assets/evidence/seddon-1912/undertaker-hair.svg",
+  "certificate-justified": "assets/evidence/seddon-1912/certificate-justified.svg"
+ },
+ "harrowmere-3": {
+  "door-log": "assets/evidence/harrowmere-3/door-log.svg",
+  "union-stream": "assets/evidence/harrowmere-3/union-stream.svg",
+  "pilot-review": "assets/evidence/harrowmere-3/pilot-review.svg",
+  "dray-history": "assets/evidence/harrowmere-3/dray-history.svg",
+  "council-agenda": "assets/evidence/harrowmere-3/council-agenda.svg",
+  "pell-history": "assets/evidence/harrowmere-3/pell-history.svg",
+  "coroner-button": "assets/evidence/harrowmere-3/coroner-button.svg",
+  "button-match": "assets/evidence/harrowmere-3/button-match.svg",
+  "dray-diary": "assets/evidence/harrowmere-3/dray-diary.svg"
+ },
+ "bundy-1979-prosecution": {
+  "first-description": "assets/cast/bundy_student.png"
+ },
+ "bundy-1979-review": {
+  "first-description": "assets/cast/bundy_student.png"
+ },
+ "bundy-1979-file": {
+  "first-description": "assets/cast/bundy_student.png"
+ }
+}

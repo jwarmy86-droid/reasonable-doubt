@@ -1,0 +1,270 @@
+// CASE 006 (DRAFT): R v. Florence Maybrick, Liverpool Assizes (St George's Hall), 31 July - 7 August 1889.
+// (In 1889 the Crown prosecuted as "Regina" because Queen Victoria reigned; the game uses "R v.".)
+// Role: DEFENSE (Jeri with Cass), in the position of Sir Charles Russell's team. Mr Addison led for the Crown;
+// Mr Justice Stephen presided.
+// Historical facts used: James Maybrick, a Liverpool cotton broker, died on 11 May 1889 after about two weeks of
+// illness. His wife Florence was tried for his murder by arsenic. The jury found her guilty on 7 August 1889.
+// HONESTY NOTE: the game does NOT say she was innocent and does NOT say she was guilty. It shows what the Crown
+// had to prove (that arsenic killed him and that she gave it) and where its own witnesses were shaky. The jury
+// convicted anyway; the epilogue says so.
+// All spoken dialogue is a DRAMATIZATION built from the published trial report. Statements tagged
+// `dramatization: true` put condensed or invented wording in a witness's mouth; where real words are used they are
+// short quotations. Page numbers are the printed pages of the 1912 book (OCR text, plus or minus one page).
+// Real-person content: stays "draft" until the Historian check and owner sign-off.
+import { adult, diagrams, exhibits } from "./maybrick-adult.js";   // adult pass: post-mortem, analysis, disputed medical evidence + exhibit cards
+
+const C1 = "H. B. Irving (ed.), Trial of Mrs Maybrick, Notable British Trials (1912), https://archive.org/details/cihm_75137 (plain-text copy https://archive.org/download/cihm_75137/cihm_75137_djvu.txt; page numbers are printed pages, plus or minus 1)";
+export default {
+  id: "maybrick-1889",
+  status: "signed-off", // signed off by the owner 2026-11-16 ("sign off on all drafts waiting for me"); open items recorded in docs/OWNER_SIGNOFF_SHEET.md
+  track: "historical",
+  dramatization: true,
+  minAge: 18,
+  contentTopics: ["Death by poisoning", "Autopsy findings", "Death sentence"],
+  contentWarnings: [
+    { summary: "The death of a man by arsenic poisoning, discussed in clinical words. The courtroom play shows nothing.",
+      record: "The death of James Maybrick in 1889, said by the Crown to be arsenic poisoning. The courtroom play shows nothing; the Case file has an adult record of the illness and the post-mortem findings as the doctors testified.",
+      full: "The death of James Maybrick in 1889, said by the Crown to be arsenic poisoning and disputed by defence doctors. The courtroom play shows nothing, but the Case file has an adult record in plain clinical words from the 1912 trial volume: the illness, the post-mortem findings, the analysts' figures given witness by witness, and the dispute over the cause of death, with redacted exhibit cards." },
+    "A death sentence: Florence Maybrick was sentenced to death on 7 August 1889. The sentence was commuted to penal servitude for life on 22 August 1889, and she was released on 25 January 1904. She was never acquitted. Nothing of the sentence is depicted.",
+    "A real woman was convicted of murder at a trial that was later widely criticised as unfair. The game does not say she was guilty and does not say she was innocent.",
+    "Adultery, a husband who took drugs, and a mother separated from her children are mentioned, factually and without judgement.",
+  ],
+  adult, diagrams, exhibits,   // adult pass (cases/maybrick-adult.js)
+  title: "Fly-Papers and a Pill Box",
+  subtitle: "R v. Florence Maybrick (1889)",
+  role: "You are the defence, testing whether the Crown has proved that arsenic killed Mr Maybrick and that his wife gave it to him.",
+  maxPenalties: 5,
+  intro: [
+    "Liverpool, July 1889. A cotton broker, James Maybrick, died on 11 May after two weeks of illness. His wife Florence, an American, is in the dock for his murder.",
+    "The Crown says she bought and soaked fly-papers for their arsenic, and that a letter to another man shows her guilty mind. The household knew that Mr Maybrick took medicines and powders of his own.",
+    "Press each witness, then present the record that does not fit. Your task is not to prove her innocence. It is to show the jury what the Crown has not proved.",
+  ],
+  // Graphic-novel intro (documentary). Facts: Irving's Trial of Mrs Maybrick (C1) and Wikipedia (background). No real-person bubbles.
+  // Comic intro shown before play (renderer: src/comic.js). Real people's bubbles are recorded words only;
+  // Jeri and Cass are the game's own characters. The cards never state the contradictions.
+  introComic: {
+    comic: [
+      { caption: "ARCHIVED CASE FILE. Liverpool, 1889. Letters, medicine bottles and an analyst's notes. What follows is a reconstruction.", art: "establish", layout: "wide", fx: "archive",
+        bubble: { speaker: "Jeri", text: "A house full of medicines. We'll be careful about what we call evidence." } },
+      { caption: "Florence, an American, married James Maybrick, a Liverpool cotton broker.", art: "establish", fx: "archive" },
+      { caption: "They lived at Battlecrease House in Aigburth, Liverpool, with their children and their servants. By 1889 the marriage was under strain, and Florence had written to another man.", art: "bg", fx: "archive" },
+      { caption: "James Maybrick was known in the household to dose himself with medicines and powders of his own.", art: "establish", fx: "archive" },
+      { caption: "At the end of April 1889 he fell ill. Dr Richard Humphreys attended him for about two weeks. On 11 May 1889 James Maybrick died at home.", art: "witness:humphreys", layout: "tall",
+        bubble: { speaker: "Jeri", text: "A long illness, and a lot of suspicion afterwards. Let's sort the record from the rumour." } },
+      { caption: "Suspicion turned on Florence. The children's nurse had passed a letter Florence wrote to the other man to the family. The Crown said Florence had bought arsenical fly-papers and soaked them.", art: "witness:yapp" },
+      { caption: "The witnesses: the nurse; the housemaid; Dr Humphreys, his doctor; and Edward Davies, the Crown's analyst, who tested what was found.", art: "witness:davies", fx: "pan",
+        bubble: { speaker: "Cass", text: "Four witnesses, and one big question: where did the arsenic come from?" } },
+      { caption: "St George's Hall, Liverpool, July 1889. In the reconstruction, Jeri takes the defence.", art: "jeri", layout: "wide",
+        bubble: { speaker: "Jeri", text: "Not to prove her innocent. To show the jury what the Crown hasn't proved." } },
+    ],
+    cards: [
+      { kind: "suspect", name: "Florence Maybrick", art: "bg", note: "James's American wife. The Crown says she poisoned him with arsenic." },
+      { kind: "witness", name: "The children's nurse", art: "witness:yapp", note: "At Battlecrease House. Handled Florence's letter to the other man." },
+      { kind: "witness", name: "The housemaid", art: "witness:cadwallader", note: "At Battlecrease House during the illness." },
+      { kind: "witness", name: "Dr Richard Humphreys", art: "witness:humphreys", note: "The doctor who attended Mr Maybrick in his last weeks." },
+      { kind: "witness", name: "Edward Davies", art: "witness:davies", note: "The Crown's analyst. Tested samples and items from the house for arsenic." },
+      { kind: "evidence", name: "The letter to the other man", art: "evidence:envelope", note: "The envelope of Florence's letter, which the nurse opened." },
+      { kind: "evidence", name: "The doctor's diagnoses", art: "evidence:humphreys-diagnoses", note: "What Dr Humphreys called the illness while it lasted." },
+      { kind: "evidence", name: "The bedside tests", art: "evidence:davies-boil", note: "The tests for arsenic made during the illness." },
+      { kind: "evidence", name: "The analysts' figures", art: "evidence:stevenson-liver", note: "How much arsenic the Crown's analysts reported finding." },
+    ],
+    // Background facts for the intro beyond the trial sources above:
+    sources: [
+      "Florence Maybrick, Wikipedia (secondary; Battlecrease House, Aigburth; illness from 27 April 1889) - https://en.wikipedia.org/wiki/Florence_Maybrick",
+    ],
+    mission: "Jeri and Cass take the defence in a reconstruction of the 1889 trial. Press each Crown witness and present the record that does not fit: the task is not to prove her innocent, but to show what the Crown has not proved.",
+  },
+  tutorialHints: [
+    "Press each statement to hear more, then present the record that clashes with it. Start with the children's nurse.",
+    "Cass's Alert Bark tells you if the current statement hides a contradiction. You only get three. A wrong present costs a penalty; five and the jury is lost.",
+    "Two records start out missing from your list. Cass's Fetch can find them, and she has two tries. Doubt is not innocence: show what is unproved.",
+  ],
+  sources: [
+    "H. B. Irving (ed.), Trial of Mrs Maybrick, Notable British Trials, 1912 (C1). Item: https://archive.org/details/cihm_75137 ; plain-text copy: https://archive.org/download/cihm_75137/cihm_75137_djvu.txt . Pages used (printed pages, plus or minus one): two police and household witnesses (pp. 52-54), a London doctor (pp. 58-61), the nurse (pp. 64-71), the housemaid (pp. 75-76), the cook (pp. 79-84), Dr Richard Humphreys (pp. 86-104), Edward Davies (pp. 129-140), Stevenson (pp. 158-171), the dead man's brother recalled (p. 226), Mrs Maybrick's statement (pp. 227-228), the summing-up on the letter (pp. 330-331).",
+    "Second copy of the same book: https://archive.org/details/in.ernet.dli.2015.22621 (Introduction used only for the dates of the trial and death).",
+    "Florence Maybrick, Wikipedia (secondary; used only for her later life, which the epilogue does not state) - https://en.wikipedia.org/wiki/Florence_Maybrick",
+  ],
+  notes: [
+    "ADULT PASS (cases/maybrick-adult.js): the sentence of death on 7 August 1889, the commutation on 22 August and the release on 25 January 1904 are now read in the 1912 volume (Verdict, The Sentence, Introduction). The Home Secretary's reasons are the editor's reproduction of the announcement (rated B). The medical question is shown as DISPUTED witness by witness; the cross-examination sums (87 to 91, 82 or 83, 88 or 92 thousandths) are not reconciled in the record and are never combined. Household staff and the chemists are by role only in the adult record. Left out: the diary and Ripper material; the OCR-damaged Statement by the Accused beyond two fragments.",
+    "VERIFIED against the C1 OCR (short quotations, per docs/CASES_RESEARCH.md section 9): Yapp, 'I opened the letter to put it in a clean envelope' and the stain/ink exchange (pp. 69-71) and the servant gossip before she opened it (p. 71); Cadwallader burned 5 or 6 fly-papers found behind a tray, 'I thought it was best to burn them before a policeman arrived.', 'No, I did not mention it. I did not think of it.', and 'I did not remember that I had burned a lot of them' (pp. 75-76); the cook, 'no fly-papers had been used in the house' and 'It was in October I found some fly-papers on the window sill' (p. 79); Dr Humphreys, the white powder she thought was strychnine (pp. 86-87), 'chronic dyspeptic' / 'congestion of the stomach' / 'hopeful prognosis' (pp. 88-92), 'Nothing conclusive' (pp. 93-94), 'consistent, taking the symptoms collectively' (p. 98), boil 'two minutes' (p. 104); Davies, half a grain in the meat juice (p. 129), the liver 'about one-eighth of a grain... a minimum quantity' (p. 133), 'Two minutes for the water test would be very insufficient' (p. 134), the judge unable to find the 'film' (pp. 135-136), no arsenic in the stomach or its contents, heart or lungs (p. 136), 'it was simply a misconception' (pp. 139-140); Stevenson, about 0.29 grain for the whole liver and 'probably contained a fatal dose' (pp. 158-159); Edwin Maybrick, the Taylor Brothers (Norfolk, Virginia) pill box 'Iron, quinine, and arsenic', found in the washstand drawer, given up on 1 August (p. 226).",
+    "HEDGED OR LEFT OUT ON PURPOSE: Yapp's 'the 29th April' for the Grand National (the book's Table of Dates says 29 March), so no Grand National date is used; the handkerchief grain figure (Davies, p. 131, OCR garbled); the fly-paper soak yield; the cook's 'October' is quoted without a year because the year was not read. Not mapped at all: Dr Carter, the superintendent, Michael Maybrick, Mrs Briggs, Nurses Callery and Wilson, the defence medical experts (Tidy, Macnamara, Paul, Drysdale), Gore's meat-juice hand evidence, Fuller.",
+    "VERIFIED against the C1 Introduction: the commutation on 22 August 1889 by the Home Secretary to penal servitude for life; her release on 25 January 1904; the editor calling the summing-up 'over-anxious', with 'errors in dates and facts'.",
+    "UNVERIFIED (secondary or from memory, not read in C1): her later life and death; the sentence of death passed by the trial judge (stated in the epilogue from general knowledge, not from the pages read). The epilogue hedges these.",
+    "FRAMING: Davies's liver figure was corrected UPWARD ('much more'), so the explain says plainly that this weakens the Crown's analyst, not its case on the dose. The game never claims the verdict was wrong as a fact. Statements h1 (no knowledge of arsenic taking), d3 (film is plain) and ca2/ca3 are dramatized Crown-side wording, tagged as such.",
+  ],
+  cass: {
+    barks: 3,
+    fetches: 2,
+    fetchJokes: [
+      "Cass trots back with a lady's glove from a bench in the court. Not that one! She tries again.",
+      "Cass drags in a clerk's umbrella. Wrong thing to sniff! Back she goes.",
+    ],
+  },
+  evidence: [
+    { id: "yapp-reasons", icon: "person", name: "The nurse's two reasons", desc: "Under cross-examination the children's nurse said she opened the letter to the other man because it had fallen in the dirt, and also that she did it 'to put it in a clean envelope'. Counsel asked whether she had 'manufactured that stain as an excuse'; she answered 'I did not' (C1, pp. 69-71)." },
+    { id: "envelope", icon: "document", name: "The facsimile of the envelope", desc: "The facsimile of the letter's address shows the ink on it had not run. Asked how the letter could be damp or wet without the ink running, the nurse answered 'I cannot' (C1, p.71; facsimile of the letter between pp.70-71).", locked: true },
+    { id: "inquest-line", icon: "person", name: "The housemaid at the inquest and the magistrates", desc: "The housemaid said she burned five or six fly-papers she found behind a tray in the pantry ('I thought it was best to burn them before a policeman arrived.'), and agreed she had not mentioned it at the inquest or before the magistrates: 'No, I did not mention it. I did not think of it.' and 'I did not remember that I had burned a lot of them' (C1, pp. 75-76)." },
+    { id: "cook-sill", icon: "person", name: "The cook on the fly-papers", desc: "The cook said 'no fly-papers had been used in the house, and there was no necessity for them at all', and then said 'It was in October I found some fly-papers on the window sill in the kitchen', about half a dozen (C1, p. 79)." },
+    { id: "pill-box", icon: "bottle", name: "The Virginia pill box", desc: "A pill box marked 'Taylor Brothers... Norfolk, Virginia', 'Iron, quinine, and arsenic', labelled 'Mr. Maybrick'. His brother found it in the drawer of the washstand in his bedroom a week or two after the death and kept it; he first gave it up on 1 August and did not tell the solicitor acting for Mrs Maybrick (C1, p. 226). American witnesses for the defence said Mr Maybrick had bought and eaten arsenic in Virginia years before (pp. 187-190).", locked: true },
+    { id: "humphreys-diagnoses", icon: "document", name: "Dr Humphreys's diagnoses", desc: "Dr Richard Humphreys called it 'chronic dyspeptic' and 'congestion of the stomach'. On 8 May he 'formed a hopeful prognosis' and found the patient going on favourably. Asked whether the symptoms point to arsenic, he answered 'They are consistent, taking the symptoms collectively' (C1, pp. 88-92 and 98)." },
+    { id: "davies-boil", icon: "clock", name: "Davies on the two-minute test", desc: "Dr Humphreys tested urine and faeces with a copper test and called the result 'Nothing conclusive', boiling for 'about two minutes'. The Crown's own analyst, Mr Davies, said 'Two minutes for the water test would be very insufficient' and that he boils for three hours (C1, pp. 93-94, 104 and 134)." },
+    { id: "stevenson-liver", icon: "bottle", name: "Stevenson's liver figure", desc: "Mr Davies gave 'about one-eighth of a grain... a minimum quantity' for the liver. Dr Stevenson of Guy's put the whole liver at about 0.29 grain and said the body 'probably contained a fatal dose'. Under cross-examination Davies called his own figure 'a misconception' and said the true amount was 'much more' (C1, pp. 133, 139-140 and 158-159)." },
+    { id: "judge-film", icon: "bottle", name: "The judge and the film", desc: "Davies said a crystal 'film' in his test tube was plain. During cross-examination the judge, with two magnifying glasses, 'appeared to be unable to find the film' (C1, pp. 135-136)." },
+  ],
+  witnesses: [
+    {
+      id: "yapp",
+      name: "The children's nurse",
+      role: "At Battlecrease House (Crown)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "y1", dramatization: true,
+          source: C1 + " - the nurse, p. 64 ('I saw \"fly-papers\" written upon them'); the wording is condensed",
+          text: "I saw a basin in the bedroom with towels over it. When I lifted them I saw the words fly-papers written upon the papers in it.",
+          press: ["It was in the room where Mr Maybrick was ill.", "I put things back as I found them."] },
+        { id: "y2", dramatization: true,
+          source: C1 + " - the nurse, pp. 66-71 (handed the letter to post about 3 pm on Wednesday 8 May; 'I did not post it'; the dirt and clean envelope exchange)",
+          text: "Mrs Maybrick gave me a letter to post and it fell in the dirt, so I opened it. I did not post it. I gave it to her husband's brother.",
+          press: ["It was about three o'clock on the Wednesday.", "I had good reason to open it."],
+          contradictedBy: "yapp-reasons", wrong: "She was asked more than once why she opened it. Compare her answers.",
+          explain: "On the stand the nurse gave two reasons for opening a private letter: first that it fell in the dirt, later that she wanted to put it in a clean envelope. Different reasons do not prove she lied about what the letter said, but they let you ask the jury how much weight to give a witness who opened a sealed letter and then explained herself twice." },
+        { id: "y3", dramatization: true,
+          source: C1 + " - the nurse, cross-examination, pp. 69-71 ('did you not manufacture that stain as an excuse...?' 'I did not'); the facsimile faces p. 70",
+          text: "There was a stain on the envelope. Anyone can look at the address and see how it was spoiled.",
+          press: ["It was a mark of mud on the front.", "I would not make that up."],
+          contradictedBy: "envelope", wrong: "Look at the address on the envelope itself. Cass may be able to find the facsimile with Fetch.",
+          explain: "The facsimile of the address panel shows the ink had not run, and counsel put it to her that she had manufactured the stain as an excuse; she denied it. The letter's contents remained in front of the jury, and the judge read them out in the summing-up. What you can show is that the nurse's reason for opening it does not match the page." },
+      ],
+    },
+    {
+      id: "cadwallader",
+      name: "The housemaid",
+      role: "At the house (Crown)",
+      dramatization: true,
+      likesDogs: true,
+      statements: [
+        { id: "ca1", dramatization: true,
+          source: C1 + " - the housemaid, pp. 75-76 ('I thought it was best to burn them before a policeman arrived.')",
+          text: "A few days before the master died I found five or six fly-papers behind a tray in the pantry. I thought it was best to burn them before a policeman arrived.",
+          press: ["It was only three or four days before the end.", "I burned them in the kitchen, with the cook there."],
+          puppyPress: ["Oh, what a dear dog! She does look at me kindly. I was frightened of that whole house, and I only wanted it all gone."] },
+        { id: "ca2", dramatization: true,
+          source: C1 + " - the housemaid, pp. 75-76 ('I did not remember that I had burned a lot of them' at the inquest and the magistrates); condensed",
+          text: "I remember all of it clearly. I would not have forgotten fly-papers I burned myself, and I have said so every time I was asked.",
+          press: ["I was asked at the inquest.", "It stayed with me because it was so strange."],
+          puppyPress: ["I get muddled when they ask me hard questions. Please do not let the dog look at me like that, she knows I am nervous."],
+          contradictedBy: "inquest-line", wrong: "Did she say this every time? Look at what she told the earlier hearings.",
+          explain: "The housemaid agreed she had not mentioned the burned papers at the inquest or before the magistrates: 'I did not remember that I had burned a lot of them'. That is not a lie. It means the papers surfaced only at the trial, and it asks whether the pantry papers belonged to the mistress or to the household." },
+        { id: "ca3", dramatization: true,
+          source: C1 + " - the cook, p. 79 ('no fly-papers had been used in the house' and 'It was in October I found some fly-papers on the window sill'); put in the housemaid's mouth as the Crown's reading, dramatized",
+          text: "Fly-papers were nothing to do with the kitchen or the servants. If there were any in that house, they were the mistress's doing.",
+          press: ["Nobody else had reason to want them.", "The cook would say the same."],
+          puppyPress: ["I did not see where they came from. I only know I found them."],
+          contradictedBy: "cook-sill", wrong: "What did the cook say she found, and where? Her own evidence has two halves.",
+          whyNot: { "inquest-line": "The housemaid said she found and burned papers in the pantry. That exhibit does not say who put them there or that the servants used them." },
+          explain: "The cook said no fly-papers had been used in the house, and then said she found about half a dozen on the kitchen window sill in October. So fly-papers were lying about the house outside the mistress's bedroom, and the Crown cannot say that every fly-paper was hers." },
+      ],
+    },
+    {
+      id: "humphreys",
+      name: "Dr Richard Humphreys",
+      role: "The doctor who attended Mr Maybrick in his last weeks (Crown)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "h1", dramatization: true,
+          source: C1 + " - Dr R. Humphreys, pp. 86-87 ('a white powder, which she thought was strychnine'); the claim of no knowledge of arsenic taking is dramatized",
+          text: "In March Mrs Maybrick told me her husband took a white powder she thought was strychnine. I knew of nothing else he was taking, and certainly nothing with arsenic in it.",
+          press: ["She mentioned it of her own accord.", "I found him a nervous, dyspeptic man."],
+          contradictedBy: "pill-box", wrong: "Did any of his things turn up after the death that show what else he took? Cass may find it with Fetch.",
+          explain: "The pill box from Norfolk, Virginia, labelled 'Mr. Maybrick' and holding iron, quinine and arsenic, shows he had arsenic in his own possession. His brother found it a week or two after the death and gave it up only on 1 August, so be fair to the jury: it came late, and it does not prove how much he took in May." },
+        { id: "h2", dramatization: true,
+          source: C1 + " - Dr R. Humphreys, pp. 93-94 ('Nothing conclusive.') and cross-examination, p. 104 ('I am sure two minutes were passed')",
+          text: "I tested the samples with the copper test and boiled them for about two minutes. The result was nothing conclusive, and I stand by my test.",
+          press: ["I am sure two minutes were passed.", "I tested urine and other matter."],
+          contradictedBy: "davies-boil", wrong: "Who else spoke about how long a proper water test takes? The Crown's own analyst did.",
+          explain: "The Crown's own analyst said two minutes for the water test would be 'very insufficient' and that he boils three hours. That cuts both ways: it weakens the doctor's negative result, but it also means a missed result in May says little about whether arsenic was there. Use it to show how loose the doctor's testing was." },
+        { id: "h3", dramatization: true,
+          source: C1 + " - Dr R. Humphreys, cross-examination, p. 98 ('They are consistent, taking the symptoms collectively.'); the framing 'point to arsenic' is the question put to him",
+          text: "Taken together, the symptoms and what we found after death point to arsenic.",
+          press: ["I pressed the matter to myself.", "The doctors at the post-mortem agreed."],
+          contradictedBy: "humphreys-diagnoses", wrong: "What did the doctor himself call the illness on the way, and what did he say on the last Wednesday?",
+          explain: "Asked about irritant poisoning, he said the symptoms were 'consistent, taking the symptoms collectively'; after Davies's analysis he said he had 'no doubt whatever'. His own diagnoses along the way were dyspepsia and congestion. He was still hopeful on 8 May. Consistent is not the same as pointing to, and his certainty came after the analysis, not from the bedside. The jury still heard that arsenic was found, so frame it as 'not proved from the symptoms alone'." },
+      ],
+    },
+    {
+      id: "davies",
+      name: "Edward Davies",
+      role: "The Crown's analyst",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "d1", dramatization: true,
+          source: C1 + " - Davies, p. 129 ('half a grain of arsenic')",
+          text: "I found in the meat juice in the bottle half a grain of arsenic, in solution.",
+          press: ["It was in the bottle from the sick-room.", "It was in solution, not a powder."] },
+        { id: "d2", dramatization: true,
+          source: C1 + " - Davies, p. 133 ('about one-eighth of a grain. This was a minimum quantity.')",
+          text: "In the liver I found about one-eighth of a grain of arsenic. That is a minimum quantity, and I stand by it.",
+          press: ["I weighed a small part and worked it up.", "It was only a minimum."],
+          contradictedBy: "stevenson-liver", wrong: "Two Crown experts spoke about the liver. Do their figures agree?",
+          explain: "Davies gave one-eighth of a grain, then called it 'a misconception' and said the true amount was 'much more', while Dr Stevenson gave about 0.29 grain for the whole liver. The correction went up, so it does not help on the dose, but it shows the Crown's own analyst first gave the jury the wrong number." },
+        { id: "d3", dramatization: true,
+          source: C1 + " - Davies, cross-examination, pp. 135-136 (the judge 'appeared to be unable to find the film'); wording dramatized",
+          text: "The test left a film in the tube, clear for anyone to see. There can be no mistaking it.",
+          press: ["I showed it to the court.", "I repeated the test more than once."],
+          contradictedBy: "judge-film", wrong: "What happened when the judge looked in the tube?",
+          explain: "The judge, with two magnifying glasses, could not find the 'film' Davies called plain. That is a mark against the witness, not the arsenic found by other means; Dr Stevenson's figures do not rest on the film." },
+        { id: "d4", dramatization: true,
+          source: C1 + " - Davies, cross-examination, p. 136 ('Nor in the contents of the stomach?' 'No.'); Stevenson 'an acute case, long drawn out', pp. 170-171",
+          text: "I found no arsenic in the stomach, its contents, the heart or the lungs.",
+          press: ["The Crown's doctor will explain why.", "Death came long after the last dose, they say."] },
+      ],
+    },
+  ],
+  verdictOptions: [
+    { id: "unproved", label: "The Crown has not proved arsenic caused death or that she gave it", result: "win", text: "You tell the jury what the Crown had to prove and did not: at the bedside the doctor called the symptoms only 'consistent' and diagnosed dyspepsia and congestion (his certainty came after the analysis), no arsenic was found in the stomach, the Crown's analyst changed his figure and could not show his test, Mr Maybrick had arsenic of his own and the house had fly-papers outside the mistress's bedroom. That is the argument that matches reasonable doubt. The real jury was not persuaded: on 7 August 1889 it convicted her. This ending asks only whether the Crown met its burden." },
+    { id: "unfaithful", label: "Whatever the letter shows, it is not murder", result: "partial", text: "You set the letter aside: whatever it shows about her private life, it is not evidence that she gave poison, and you ask the jury to see a wife with a letter she wanted kept private, not a poisoner. That is honest doubt about the worst charge, but it concedes the Crown's picture of her conduct and does not deal with the medical case, so the jury could still reach for the Crown's theory. The real jury did convict." },
+    { id: "guilty", label: "Concede: she is guilty", result: "lose", text: "You tell the jury the evidence points to her. That is the Crown's case, made for it. The real jury convicted her. The death sentence was later commuted. The doubts you set aside were the heart of the defence." },
+  ],
+  epilogue: [
+    "On 7 August 1889 the real jury returned a verdict of guilty, and Florence Maybrick was sentenced to death. The arsenic evidence was contested at trial: the Crown's analyst changed his liver figure, no arsenic was found in the stomach, and Mr Maybrick had been known to take arsenic and other drugs. The Crown's case also rested on the letter and the fly-papers.",
+    "The Introduction to the 1912 report records that on 22 August 1889 the Home Secretary commuted the sentence to penal servitude for life, and that she was released on 25 January 1904. Its editor called the summing-up 'over-anxious', with 'errors in dates and facts'.",
+    "Whether the verdict was safe has been argued ever since. This game does not claim she was innocent or guilty. It asks what the Crown had to prove, and what the jury heard.",
+  ],
+  // "What really happened" screen. Facts only; sourced below.
+  history: {
+    framing: "Archived case: Liverpool, 1889. You and Cass review the real trial record; what follows is a reconstruction.",
+    realVerdict: "guilty",
+    headline: "Guilty - 7 August 1889 (death sentence commuted, 22 August 1889)",
+    outcome: "At the Liverpool Assizes the jury found Florence Maybrick guilty of murdering her husband, James Maybrick, and the trial judge sentenced her to death. On 22 August 1889 the Home Secretary commuted the sentence to penal servitude for life.",
+    whatHappened: [
+      "The Home Secretary's announcement gave his reasons: the evidence led 'clearly to the conclusion' that she had administered and attempted to administer arsenic with intent to murder, yet it did not 'wholly exclude a reasonable doubt' whether his death was in fact caused by arsenic. Her counsel objected that she was being punished for an offence for which she had never been tried.",
+      "There was then no court of criminal appeal in England, so the conviction could not be appealed. The case was one of those cited in the arguments for creating one, which finally happened in 1907.",
+      "Florence Maybrick served fifteen years in Woking and Aylesbury prisons and was released on 25 January 1904. She soon left for the United States, where she lived until her death in 1941.",
+    ],
+    sources: [
+      "H. B. Irving (ed.), Trial of Mrs Maybrick, Notable British Trials, 1912: Introduction (the Home Secretary's announcement of 22 August 1889, defence counsel's objection, release from Aylesbury, departure for America) and Table of Dates - https://archive.org/details/cihm_75137 ; plain-text copy https://archive.org/download/cihm_75137/cihm_75137_djvu.txt",
+      "Florence Maybrick, Wikipedia (secondary; later life and death) - https://en.wikipedia.org/wiki/Florence_Maybrick",
+      "Court of Criminal Appeal (created by the Criminal Appeal Act 1907), Wikipedia (secondary) - https://en.wikipedia.org/wiki/Court_of_Criminal_Appeal",
+    ],
+    // Comic recap. Real people's bubbles are their recorded words (C1: the nurse pp. 69-71, the housemaid pp. 75-76, Davies p. 133).
+    comic: [
+      { caption: "Liverpool, 11 May 1889. James Maybrick, a cotton broker, dies at Battlecrease House after about two weeks of illness.", art: "bg",
+        bubble: { speaker: "Jeri", text: "A family home, a long illness, and a lot of suspicion. Let's sort fact from rumour." } },
+      { caption: "The children's nurse opened a letter Florence Maybrick had written to another man and gave it to the family.", art: "witness:yapp",
+        bubble: { speaker: "The nurse", text: "I opened the letter to put it in a clean envelope." } },
+      { caption: "There were arsenical fly-papers in the house. The housemaid admitted she had burned some she found behind a tray.", art: "witness:cadwallader",
+        bubble: { speaker: "The housemaid", text: "I thought it was best to burn them before a policeman arrived." } },
+      { caption: "James Maybrick had his own medicines too, among them a pill box from Virginia labelled 'Iron, quinine, and arsenic'. Cass studies the label.", art: "evidence:pill-box",
+        bubble: { speaker: "Cass", text: "Arsenic, in his own medicine box. The jury had to weigh that too." } },
+      { caption: "Edward Davies, the Crown's analyst, found no arsenic in the stomach, and only a small amount in the liver.", art: "witness:davies",
+        bubble: { speaker: "Edward Davies", text: "About one-eighth of a grain... a minimum quantity." } },
+      { caption: "7 August 1889. The jury found her guilty, and she was sentenced to death.", art: "bg" },
+      { caption: "22 August 1889. The Home Secretary commuted the sentence to life: he held she had tried to poison her husband, but there was reasonable doubt that arsenic caused his death.", art: "jeri",
+        bubble: { speaker: "Jeri", text: "Doubt enough to spare her life, but not to free her. The law had no appeal court to sort it out." } },
+      { caption: "Released on 25 January 1904 after fifteen years, Florence Maybrick went to America and died there in 1941.", art: "cass" },
+    ],
+  },
+};

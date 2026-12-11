@@ -1,0 +1,15 @@
+/* [roles] Role variants (src/roles.js): grouped menu card + role chooser cards on the mission page / notice. */
+.roles-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:4px; font-size:1rem; line-height:1.3; }
+.roles-line .role-tag { flex:none; }
+.roles-list { color:var(--ink); }
+.roles-played { display:inline-block; max-width:100%; margin-top:4px; font-size:1rem; line-height:1.3; padding:1px 8px; border:1px solid var(--line); border-radius:3px; color:var(--ink); background:#0a0a0c; overflow-wrap:anywhere; }
+.role-kicker { margin:0; font-size:1rem; line-height:1.3; }
+.role-chooser.roles-3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.role-chooser.roles-4 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+.mode-card.role-card { min-height:88px; background:linear-gradient(170deg,#1d2433,#11151e); color:#fff; border-color:#8fb4ff; }
+.mode-card.role-card:hover { background:linear-gradient(170deg,#283247,#151a26); }
+.mode-card.role-card .mc-label { font-size:1.125rem; }
+@media (max-width:600px) {
+  .role-chooser.roles-3, .role-chooser.roles-4, .role-chooser { grid-template-columns:1fr; gap:8px; }
+  .mode-card.role-card { min-height:56px; padding:8px 12px; gap:2px; }
+}

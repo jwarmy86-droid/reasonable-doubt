@@ -1,0 +1,120 @@
+{
+ "_purpose": "ARCHIVE ONLY: not read by the game or any tool (grep of src/, cases/, tools/ finds no reader). The live cast index is assets/cast/manifest.json. Kept as a record of the cycle-6 cast set and Art Director review; background paths updated from .png to the shipped .webp files.",
+ "size": "512x640 transparent PNG, bust/half-body, art is anime style, generic period types (not likenesses)",
+ "cases": {
+  "borden-1893": {
+   "officer": {
+    "file": "borden_officer.png",
+    "status": "rendered"
+   },
+   "churchill": {
+    "file": "borden_churchill.png",
+    "status": "rendered"
+   }
+  },
+  "smith-1857": {
+   "jenkins": {
+    "file": "smith_jenkins.png",
+    "status": "rendered"
+   },
+   "chemist": {
+    "file": "smith_haliburton.png",
+    "status": "rendered",
+    "note": "case witness id is 'chemist' (Mr George Haliburton)"
+   },
+   "penny": {
+    "file": "smith_penny.png",
+    "status": "rendered"
+   },
+   "post": {
+    "file": "smith_macdonald.png",
+    "status": "rendered",
+    "note": "case witness id is 'post' (Mr Macdonald)"
+   }
+  },
+  "slater-1909": {
+   "lambie": {
+    "file": "slater_lambie.png",
+    "status": "rendered"
+   },
+   "barrowman": {
+    "file": "slater_barrowman.png",
+    "status": "rendered"
+   }
+  },
+  "crippen-1910": {
+   "martinetti": {
+    "file": "crippen_martinetti.png",
+    "status": "rendered"
+   },
+   "dew": {
+    "file": "crippen_dew.png",
+    "status": "rendered",
+    "note": "Inspector Dew, investigator-side character, not a witness"
+   }
+  }
+ },
+ "judges": {
+  "american": {
+   "file": "judge_american.png",
+   "status": "rendered"
+  }
+ },
+ "prosecutor": {
+  "file": "prosecutor.png",
+  "status": "rendered"
+ },
+ "backgrounds": {
+  "courtroom": {
+   "file": "../backgrounds/courtroom.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty courtroom, no people"
+  },
+  "night_street": {
+   "file": "../backgrounds/night_street.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty cobbled street at night, no people"
+  },
+  "harrowmere_street": {
+   "file": "../backgrounds/harrowmere_street.webp",
+   "status": "rendered",
+   "note": "1920x1080, wet cobbled street with clock tower, no people. Model AnyLoRA (SD1.5), post-processed by tools/art/bg_post.py. Fiction-only art."
+  },
+  "harrowmere_office": {
+   "file": "../backgrounds/harrowmere_office.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty office, wall papers blurred so nothing reads as text, no people. Model AnyLoRA (SD1.5), post-processed by tools/art/bg_post.py. Fiction-only art."
+  },
+  "parlour_victorian": {
+   "file": "../backgrounds/parlour_victorian.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty Victorian parlour, no people. AnyLoRA (SD1.5) candidate graded by tools/art/w48_finals.py (W47-B/W48-A)."
+  },
+  "parlour_victorian_b": {
+   "file": "../backgrounds/parlour_victorian_b.webp",
+   "status": "rendered",
+   "note": "1920x1080, second Victorian parlour (right edge darkened), no people. tools/art/w48_finals.py."
+  },
+  "street_1890": {
+   "file": "../backgrounds/street_1890.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty gas-lit cobbled street, no people. tools/art/w48_finals.py."
+  },
+  "street_1890_alley": {
+   "file": "../backgrounds/street_1890_alley.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty gas-lit brick alley, no people. tools/art/w48_finals.py."
+  },
+  "interview_room": {
+   "file": "../backgrounds/interview_room.webp",
+   "status": "rendered",
+   "note": "1920x1080, empty bare interview room, no people (marginal stand-in). tools/art/w48_finals.py."
+  }
+ },
+ "art_director_review": "2026-11-12 cycle 6: 7 images rejected (moved to assets/cast_rejected/, need re-render); the rest approved or approved-as-placeholder",
+ "placeholder_ids": [
+  "borden_churchill",
+  "smith_haliburton",
+  "slater_barrowman"
+ ]
+}

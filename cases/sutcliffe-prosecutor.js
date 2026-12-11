@@ -1,0 +1,163 @@
+// CASE (DRAFT, owner approved 2026-11-13): R v Sutcliffe, Old Bailey, May 1981 - PROSECUTOR role ("The Plea the Judge Refused").
+// One of three role files (roleGroup "sutcliffe-1981"); shared facts, evidence and art keys: cases/sutcliffe-common.js.
+// Role: Jeri as junior counsel for the Crown AFTER the judge refused the agreed manslaughter plea. The Crown must now
+// test the diminished-responsibility evidence it had been ready to accept: the defence psychiatrist and
+// defence counsel (invented). Every explain text says honestly what the record does NOT show: the doctors were not
+// dishonest, the officers' reports were disputed (one denied), and winning the legal question is not proof that he was well (he was
+// transferred to Broadmoor in 1984). Verdicts: murder on the tested evidence (win, the real verdict), murder by
+// overclaiming (partial), hung jury (lose). Never a release. Dialogue is a DRAMATIZATION; the defendant is never quoted.
+// Sensitivity rules: see the header of cases/sutcliffe-common.js.
+import { adult, diagrams, exhibits, ROLE_GROUP, NAMES, SOURCES, CONTENT_WARNINGS, CONTENT_TOPICS, ev, HISTORY, EPILOGUE, CASS, REMEMBRANCE_CARDS, DEFENDANT_CARD, withTeachingNotes, CARD_TEACHING, CITE,
+  S_HC2010, S_CA2011, S_PA2020, S_GAZETTE, S_RESEARCH } from "./sutcliffe-common.js";
+
+
+export default withTeachingNotes({
+  id: "sutcliffe-1981-prosecution",
+  roleGroup: ROLE_GROUP,
+  roleLabel: "Prosecutor",
+  roleNote: "The judge refused the plea. Test the psychiatric evidence the Crown had been ready to accept.",
+  status: "signed-off", // signed off by the owner 2026-11-16 ("sign off on all drafts waiting for me"); open items recorded in docs/OWNER_SIGNOFF_SHEET.md
+  childVictims: true, // three of the women were minors: Summary only everywhere (src/detail.js effectiveLevel)
+  track: "modern",
+  resultFrame: "stands",   // [W44-A] real verdict/record stands: neutral result labels (docs/RESULT_LABELS.md)
+  dramatization: true,
+  minAge: 18,
+  background: "courtroom",
+  contentWarnings: CONTENT_WARNINGS,
+  contentTopics: CONTENT_TOPICS,
+  title: "The Plea the Judge Refused",
+  subtitle: "R v Sutcliffe (1981): for the Crown",
+  role: `You are junior counsel for the Crown beside the Attorney General, testing the evidence for diminished responsibility.`,
+  maxPenalties: 5,
+  intro: [
+    `The Old Bailey, May 1981. ${NAMES.judge} presides.`,
+    "Between 1975 and 1980 thirteen women were killed and other women were attacked. The defendant has admitted the killings. He pleads not guilty to murder, but guilty to manslaughter on the grounds of diminished responsibility.",
+    `The Crown was prepared to accept that plea. The judge refused it and sent the question to a jury. Now the Attorney General must test the very evidence he had been ready to accept, fairly and without mocking illness.`,
+  ],
+  introComic: {
+    comic: [
+      { caption: "ARCHIVED CASE FILE. The Old Bailey, London, May 1981. Psychiatric reports, police interviews and prison officers' notes. What follows is a reconstruction.", art: "establish", layout: "wide", fx: "archive",
+        bubble: { speaker: "Jeri", text: "Thirteen women. Before anything else, we remember them." } },
+      { caption: "Between 1975 and 1980, in West Yorkshire and Manchester, thirteen women were killed. Other women were attacked and survived.", art: "bg", fx: "archive" },
+      { caption: "The defendant admitted the killings. Psychiatrists diagnosed paranoid schizophrenia. He offered pleas of manslaughter on the grounds of diminished responsibility.", art: "silhouette", layout: "tall" },
+      { caption: "The Crown was prepared to accept them. The judge refused: the doctors' views rested on what the defendant had told them. A jury would decide.", art: "evidence:plea-hearing", fx: "archive" },
+      { caption: "So the Crown must now cross-examine the doctors whose view it had been ready to accept.", art: "witness:psychiatrist", fx: "zoom" },
+      { caption: `The Attorney General leads for the Crown; Jeri sits beside him. Cass lies quietly under the table.`, art: "cass", fx: "pan" },
+      { caption: "In the reconstruction, Jeri tests the evidence for diminished responsibility.", art: "jeri", layout: "wide",
+        bubble: { speaker: "Jeri", text: "We test what the diagnosis rests on. We do not sneer at illness." } },
+    ],
+    cards: [
+      ...REMEMBRANCE_CARDS,
+      DEFENDANT_CARD,
+      { kind: "witness", name: NAMES.psychiatrist, art: "witness:psychiatrist", note: "A psychiatrist called by the defence. Diagnosed paranoid schizophrenia." + CARD_TEACHING },
+      { kind: "witness", name: NAMES.defence, art: "witness:defence", note: "Argues that the medical evidence is unanimous and untouched." + CARD_TEACHING },
+      { kind: "evidence", name: "What the diagnosis rested on", art: "evidence:diagnosis-basis", note: "What every psychiatrist accepted." },
+      { kind: "evidence", name: "His interviews with the police", art: "evidence:police-account", note: "What he told the police, before the doctors." },
+      { kind: "evidence", name: "The prison officers' reports", note: "Two reports, both disputed by the defendant." },
+    ],
+    sources: [S_HC2010, S_CA2011, S_PA2020, S_GAZETTE, S_RESEARCH],
+    mission: "Jeri sits with the Crown in a reconstruction of the 1981 trial. Test what the diagnosis rests on against the record, keep to what the record shows, and say plainly what it does not show.",
+  },
+  tutorialHints: [
+    "Press each witness, then present the record that does not fit. The question is legal: was his responsibility substantially impaired?",
+    "Cass's Alert Bark tells you if a statement can be answered from the record. A wrong present costs a penalty; five and the jury is lost.",
+    "Two records start out missing. Cass's Fetch can find them.",
+    "Read who is speaking: a defence argument is not a fact, and the later courts' words are labelled as later.",
+  ],
+  sources: SOURCES,
+  adult, diagrams, exhibits, // adult pass, shared (cases/sutcliffe-adult.js via sutcliffe-common.js)
+  notes: [
+    "Contradictions: m2 'does not depend on his account' vs diagnosis-basis ([2011] EWCA Crim 5 paras 12, 14); m3 'the same account to the police' vs police-account (PA 2020: the judge's reason); m4 'he believed he was sent to Manchester' vs manchester-move (para 25(d), 'hotting up'); c2 'no word about seeming mad' vs visit-report (para 25(f)); c3 'never thought how long' vs ward-report (para 25(g)); c5 'the Crown must prove he was not impaired' vs burden-proof ([2010] EWHC 1741 (QB) para 18; [2011] EWCA Crim 5 para 25). Plain (W46-A depth pass): m5, c4. Sources per line: docs/DEPTH_PASS_SUTCLIFFE.md.",
+    "Names: officials and experts appear by title only (owner policy); every caught claim carries the teaching note.",
+  ],
+  cass: CASS(),
+  evidence: [
+    ev("diagnosis-basis"),
+    ev("police-account"),
+    ev("manchester-move"),
+    ev("visit-report", { locked: true }),
+    ev("ward-report", { locked: true }),
+    ev("burden-proof"),
+    ev("plea-hearing", { distractor: true }),
+    ev("doctors-agree", { distractor: true }),
+  ],
+  witnesses: [
+    {
+      id: "psychiatrist",
+      name: NAMES.psychiatrist,
+      role: "Psychiatrist called by the defence (cross-examination)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "m1", dramatization: true,
+          source: CITE.HC + " para 6 - three psychiatrists each diagnosed encapsulated paranoid schizophrenia; wording dramatized",
+          text: "I examined the defendant at length. In my opinion he suffers from paranoid schizophrenia, and it substantially impaired his responsibility.",
+          press: ["Two colleagues reached the same diagnosis.", "I gave my opinion honestly, and I still hold it."] },
+        { id: "m5", dramatization: true,
+          source: CITE.CA + " para 12 - 'encapsulated (which means hidden) paranoid schizophrenia'; wording dramatized",
+          text: "The diagnosis is encapsulated paranoid schizophrenia. Encapsulated means hidden.",
+          press: ["The judgment explains the word that way.", "It names the diagnosis, nothing more."] },
+        { id: "m2", dramatization: true,
+          source: CITE.CA + " para 12 ('the diagnosis depended on the truthfulness of the appellant's account') and para 14 (summing-up); the claim is dramatized",
+          text: "My diagnosis rests on what I observed myself. It does not depend on whether what he told me was true.",
+          press: ["I have years of clinical experience.", "A trained psychiatrist is not easily misled."],
+          contradictedBy: "diagnosis-basis", wrong: "What did every psychiatrist accept the diagnosis depended on?",
+          explain: "Every psychiatrist accepted that the diagnosis depended on the truthfulness of the defendant's own account, and the judge told the jury that if the account was untrue, the diagnosis collapsed. That is the real question for the jury. Say the fair part too: this does not show the doctor was dishonest or that the defendant was well. It shows what the jury has to decide." },
+        { id: "m3", dramatization: true,
+          source: CITE.PA + " - the doctors' views were based on what he told them, which 'differed from what he had told police after he was arrested and interviewed'; the claim is dramatized",
+          text: "What he told us is what he has always said, to the police as much as to the doctors.",
+          press: ["His account has been consistent throughout.", "Nothing in it has changed."],
+          contradictedBy: "police-account", wrong: "What did he tell the police after his arrest, before any doctor saw him?",
+          explain: "The judge's own reason for refusing the plea was that what he told the doctors differed from what he had told the police after his arrest. The doctors heard an account the police interviews do not match. That is exactly why the judge wanted a jury to test it." },
+        { id: "m4", dramatization: true,
+          source: CITE.CA + " para 25(d) - to the psychiatrists a divine message; to the police things were 'hotting up' in Leeds and Bradford; the claim is dramatized",
+          text: "He told us that going to Manchester came from a message he believed was divine. That was the illness at work.",
+          press: ["Such beliefs are typical of the illness.", "He was entirely sincere when he told me."],
+          contradictedBy: "manchester-move", wrong: "What reason for Manchester had he given the police?",
+          explain: "To the police he had given a practical reason: things were 'hotting up' in Leeds and Bradford. The Court of Appeal later treated the move as a conscious decision. Two explanations of the same choice is evidence of planning the jury may weigh. It does not prove he had no illness; it bears on whether the illness substantially impaired his responsibility." },
+      ],
+    },
+    {
+      id: "defence",
+      name: NAMES.defence,
+      role: "Defence counsel (submissions)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "c1", dramatization: true,
+          source: CITE.GZ + " (the Attorney General 'intended to accept the pleas'); " + CITE.PA + "; defence position dramatized",
+          text: "The defence argues the medical evidence is all one way. The Crown itself was ready to accept it.",
+          press: ["The defence argues no psychiatrist disagrees.", "The defence argues the jury should not second-guess the doctors."] },
+        { id: "c4", dramatization: true,
+          source: CITE.HC + " para 6 - 'The sole issue at the trial was whether or not, when he committed the thirteen killings, his responsibility for the killings was diminished by mental abnormality'; the defence position dramatized",
+          text: "The defence argues the only issue for the jury is whether his responsibility was diminished by mental abnormality. The killings themselves are not in dispute.",
+          press: ["The defence argues the sole issue is diminished responsibility.", "The defence argues nothing else is in dispute."] },
+        { id: "c2", dramatization: true,
+          source: CITE.CA + " para 25(f) - a prison hospital officer's report of a visit by his wife before trial; the claim is dramatized",
+          text: "The defence argues there is no evidence at all that he ever spoke of making people believe he was mad.",
+          press: ["The defence argues this is a man who believes what he says.", "The defence argues nothing he has said suggests calculation."],
+          contradictedBy: "visit-report", wrong: "What did the officer who supervised a prison visit report? Cass may be able to find it with Fetch.",
+          explain: "A prison hospital officer supervising a visit by his wife reported that he expected about 30 years, but that if he could make people believe he was mad, he would be detained in a hospital instead. Be honest: he gave a different account of the visit. The Court of Appeal later held it was open to the jury to accept the officer's evidence. It is evidence for the jury, not a confession." },
+        { id: "c3", dramatization: true,
+          source: CITE.CA + " para 25(g) - a ward report: 'arrogantly confident' of the plea, 'no more than 10 years, and maybe less'; the claim is dramatized",
+          text: "The defence argues he has never given a thought to how long he might be detained.",
+          press: ["The defence argues he expects to spend his life in hospital.", "The defence argues he is indifferent to his fate."],
+          contradictedBy: "ward-report", wrong: "Is there a second officer's report? Cass may be able to find it with Fetch.",
+          explain: "Another officer's ward report recorded him as 'arrogantly confident' that the plea of diminished responsibility would be accepted, and that he would be detained for no more than ten years, and maybe less. He denied it at trial. Put it to the jury as what it is: a report, denied, that they may weigh with everything else." },
+        { id: "c5", dramatization: true,
+          source: CITE.HC + " para 18 ('The burden of proof is on the Defendant') and " + CITE.CA + " para 25 ('that would not be enough'); later courts looking back at the trial; the claim is dramatized",
+          text: "The defence argues the Crown must prove he was not impaired. If the jury thinks his account possible, that is enough.",
+          press: ["The defence argues the Crown carries the burden.", "The defence argues a possibility is all it needs."],
+          contradictedBy: "burden-proof", wrong: "Who had to prove that his responsibility was substantially diminished, and was a bare possibility enough?",
+          explain: "The later courts put the burden on the defendant, and said that thinking his account improbable but possible would not be enough for diminished responsibility. Say the fair part too: the burden is a rule of law about who must satisfy the jury. It is not a finding that he was well, and the jury still had to weigh his account." },
+      ],
+    },
+  ],
+  verdictOptions: [
+    { id: "murder", label: "Ask the jury to find murder on the tested evidence", result: "win", text: "You close on the record: the diagnosis rested on his own account, his account to the doctors did not match what he told the police, he gave two reasons for Manchester, and two officers reported remarks he disputed. You say plainly that the doctors were honest and that illness is not the question; the question is whether it substantially impaired his responsibility. On 22 May 1981 the real jury rejected diminished responsibility and convicted him of murder on all thirteen counts." },
+    { id: "overclaim", label: "Ask for murder, telling the jury he is simply not ill", result: "partial", text: "The jury convicts, but your closing claims more than the record holds. The legal question was whether his responsibility was substantially impaired, not whether he was ill at all, and in 1984 he was transferred to Broadmoor Hospital. A prosecutor who sneers at illness wins a verdict and teaches the wrong lesson." },
+    { id: "hung", label: "Leave the doctors' evidence untested", result: "lose", text: "You let the psychiatric evidence stand without testing what it rested on. The jury cannot agree, and the case must be tried again. That is not what happened: the real jury convicted of murder. But it shows why the judge refused the plea: evidence nobody tests decides nothing." },
+  ],
+  epilogue: EPILOGUE,
+  history: HISTORY("Archived case: the Old Bailey, May 1981. Jeri reviews the Crown's side of the real trial; what follows is a reconstruction in which officials appear by title, not name.", "murder"),
+});

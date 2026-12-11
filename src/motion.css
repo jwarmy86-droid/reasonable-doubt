@@ -1,0 +1,112 @@
+/* [motion] Court camera, screen transitions and ambient particles (src/motion.js). Every overlay here is
+   pointer-events:none and aria-hidden, sits inside the stage (never over the dialogue or buttons) or is a
+   full-screen wipe that is gone within 320 ms. Transforms only: no layout shift. All off under reduced motion. */
+
+/* --- screen transitions: ink wipe (menu / notice / scene / court / verdict / end) --- */
+.mo-wipe { position:fixed; inset:0; z-index:90; pointer-events:none; }
+.mo-wipe.mo-ink { background:#050506;
+  animation:mo-ink 320ms cubic-bezier(.6,.05,.3,1) forwards; }
+.mo-wipe.mo-ink::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,#0000 46%,#b3121f 48%,#7a0d16 52%,#0000 54%);
+  animation:mo-ink-edge 320ms cubic-bezier(.6,.05,.3,1) forwards; }
+@keyframes mo-ink { 0% { clip-path:polygon(0 0,115% 0,100% 100%,-15% 100%); } 100% { clip-path:polygon(115% 0,115% 0,100% 100%,100% 100%); } }
+@keyframes mo-ink-edge { 0% { transform:translateX(-55%); opacity:1; } 100% { transform:translateX(55%); opacity:0; } }
+/* panel slide for the sheets over the court (Court Record, Case file, Review) */
+.mo-wipe.mo-slide { background:linear-gradient(90deg,#b3121f00 0,#b3121f88 2px,#0000 10px); animation:mo-slide-edge 260ms ease-out forwards; }
+@keyframes mo-slide-edge { 0% { transform:translateX(0); opacity:1; } 100% { transform:translateX(100%); opacity:0; } }
+.screen.mo-enter { animation:mo-enter 320ms ease-out; }
+.screen.mo-slide { animation:mo-slide 260ms cubic-bezier(.2,.7,.3,1); }
+@keyframes mo-enter { 0% { opacity:.35; transform:scale(1.015); } 100% { opacity:1; transform:none; } }
+@keyframes mo-slide { 0% { opacity:.4; transform:translateX(28px); } 100% { opacity:1; transform:none; } }
+
+/* --- court camera --- */
+/* Ken Burns: a copy of the stage background slowly pushes in while testimony runs (the stage clips it). */
+.stagebox.mo-kb { isolation:isolate; }
+.stagebox .mo-bg { position:absolute; inset:0; z-index:-1; pointer-events:none; background:inherit; border:0; box-shadow:none;
+  transform-origin:46% 40%; animation:mo-kb 26s ease-in-out infinite alternate; will-change:transform; }
+@keyframes mo-kb { 0% { transform:scale(1) translate(0,0); } 100% { transform:scale(1.09) translate(-1.2%,.8%); } }
+
+/* Slide-ins: Jeri from the left, Cass and the witness from the right (the witness slot keeps its -50% centring). */
+.stagebox .slot.player.mo-in-l { animation:mo-in-l 520ms cubic-bezier(.2,.8,.2,1) both, rd-bob 3.2s ease-in-out 520ms infinite; }
+.stagebox .slot.companion.mo-in-r { animation:mo-in-c 520ms cubic-bezier(.2,.8,.2,1) 60ms both; }
+.stagebox .slot.witness.mo-in-r { animation:mo-in-w 560ms cubic-bezier(.2,.8,.2,1) both; }
+.stagebox .slot.witness.mo-fade { animation:mo-fade 300ms ease-out both; }
+@keyframes mo-in-l { 0% { transform:translateX(-140%); opacity:0; } 100% { transform:none; opacity:1; } }
+@keyframes mo-in-c { 0% { transform:translateX(140%); opacity:0; } 100% { transform:none; opacity:1; } }
+@keyframes mo-in-w { 0% { transform:translateX(-50%) translateX(22%); opacity:0; filter:brightness(.2); } 60% { opacity:1; } 100% { transform:translateX(-50%); opacity:1; filter:none; } }
+@keyframes mo-fade { 0% { opacity:0; transform:translateX(-50%) scale(.97); } 100% { opacity:1; transform:translateX(-50%); } }
+
+/* Zoom punch: the witness and the background lurch toward the camera (inside the clipped stage). */
+.stagebox.mo-punch .slot.witness { animation:mo-punch-w 340ms cubic-bezier(.2,.9,.3,1); transform-origin:50% 100%; }
+.stagebox.mo-punch-s .slot.witness { animation:mo-punch-ws 300ms cubic-bezier(.2,.9,.3,1); transform-origin:50% 100%; }
+.stagebox.mo-punch .mo-bg { animation-play-state:paused; }
+@keyframes mo-punch-w { 0% { transform:translateX(-50%) scale(1); } 25% { transform:translateX(-50%) scale(1.14); } 100% { transform:translateX(-50%) scale(1); } }
+@keyframes mo-punch-ws { 0% { transform:translateX(-50%) scale(1); } 30% { transform:translateX(-50%) scale(1.06); } 100% { transform:translateX(-50%) scale(1); } }
+/* Speed lines: radial manga streaks with a clear centre, under the shout text. */
+.stagebox .mo-speed { position:absolute; inset:-20%; z-index:2; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, #0000 0deg 5deg, #f2efe8cc 5deg 5.6deg, #0000 5.6deg 9deg, #b3121fbb 9deg 9.5deg, #0000 9.5deg 13deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%, #0000 0 22%, #000 46%); mask:radial-gradient(circle at 50% 50%, #0000 0 22%, #000 46%);
+  animation:mo-speed 560ms ease-out forwards; }
+.stagebox .mo-speed.mo-hold { opacity:.6; animation-duration:420ms; }
+@keyframes mo-speed { 0% { opacity:0; transform:scale(1.25) rotate(-4deg); } 18% { opacity:1; } 100% { opacity:0; transform:scale(1) rotate(3deg); } }
+
+/* New witness: letterbox bars + title card, inside the stage, under the name plate (z 3) and shout. */
+/* The card sits low in the stage (the witness name plate owns the top 50px). */
+.stagebox .mo-title { position:absolute; inset:0; z-index:2; pointer-events:none; display:flex; align-items:flex-end; justify-content:center; padding-bottom:max(9%,22px); }
+.mo-title .mo-bar { position:absolute; left:0; right:0; height:13%; background:#000; animation:mo-bar 1500ms ease-in-out both; }
+.mo-title .mo-bar.top { top:0; transform-origin:50% 0; }
+.mo-title .mo-bar.bot { bottom:0; transform-origin:50% 100%; }
+@keyframes mo-bar { 0% { transform:scaleY(0); } 14%, 82% { transform:scaleY(1); } 100% { transform:scaleY(0); } }
+.mo-title .mo-card { display:flex; flex-direction:column; align-items:flex-start; max-width:min(78%,520px); padding:8px 18px 10px; background:#060608e6;
+  border-left:6px solid var(--accent,#b3121f); box-shadow:6px 6px 0 #000; transform:skewX(-8deg); animation:mo-card 1500ms cubic-bezier(.2,.8,.2,1) both; }
+.mo-title .mo-card > * { transform:skewX(8deg); }
+.mo-title .mo-kicker { font:bold 1rem/1.2 var(--body-font,Georgia,serif); letter-spacing:.3em; text-transform:uppercase; color:var(--accent-text,#ff5c68); }
+.mo-title .mo-name { font:700 clamp(1.375rem,4vw,2.25rem)/1.1 var(--title-font,Georgia,serif); text-transform:uppercase; letter-spacing:.06em; color:var(--ink,#f2efe8);
+  text-shadow:2px 2px 0 var(--accent-deep,#7a0d16); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mo-title .mo-role { font:1rem/1.3 var(--body-font,Georgia,serif); color:var(--muted,#b9b4aa); }
+.mo-title.mo-compact { padding-bottom:max(6%,16px); }
+.mo-title.mo-compact .mo-card { flex-direction:row; align-items:baseline; gap:10px; padding:4px 14px; }
+.mo-title.mo-compact .mo-name { font-size:1.25rem; }
+.mo-title.mo-compact .mo-role { display:none; }
+@keyframes mo-card { 0% { opacity:0; transform:skewX(-8deg) translateX(-60px); } 16% { opacity:1; transform:skewX(-8deg) translateX(0); }
+  80% { opacity:1; transform:skewX(-8deg) translateX(8px); } 100% { opacity:0; transform:skewX(-8deg) translateX(40px); } }
+
+/* --- ambient particles: tiled SVG layers moved by composited transforms (no per-frame script, no repaint) ---
+   Every period divides 120 s (AMBIENT_LOOP_S in motion.js), so one negative delay (--mo-t) resumes them in phase. */
+.mo-particles { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; border-radius:inherit; }
+.mo-particles .mo-l { position:absolute; display:block; pointer-events:none; will-change:transform; animation-delay:var(--mo-t,0s); background-repeat:repeat; }
+.mo-dust-a { left:0; right:0; top:0; bottom:-240px; opacity:.75;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='rgb(235,228,215)'><circle cx='18' cy='30' r='1.2' opacity='.6'/><circle cx='96' cy='12' r='.9' opacity='.45'/><circle cx='150' cy='70' r='1.5' opacity='.5'/><circle cx='212' cy='118' r='1' opacity='.55'/><circle cx='60' cy='140' r='1.4' opacity='.4'/><circle cx='128' cy='196' r='1.1' opacity='.6'/><circle cx='196' cy='222' r='.8' opacity='.5'/><circle cx='30' cy='212' r='.9' opacity='.35'/></g></svg>");
+  animation:mo-dust-a 40s linear infinite; }
+.mo-dust-b { left:-330px; right:0; top:0; bottom:-330px; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='330' height='330'><g fill='rgb(235,228,215)'><circle cx='40' cy='80' r='2' opacity='.35'/><circle cx='200' cy='30' r='1.7' opacity='.3'/><circle cx='280' cy='190' r='2.2' opacity='.3'/><circle cx='120' cy='260' r='1.8' opacity='.35'/></g></svg>");
+  animation:mo-dust-b 60s linear infinite; }
+@keyframes mo-dust-a { from { transform:translate3d(0,0,0); } to { transform:translate3d(0,-240px,0); } }
+@keyframes mo-dust-b { from { transform:translate3d(0,0,0); } to { transform:translate3d(330px,-330px,0); } }
+.mo-amb-gaslight .mo-dust-a, .mo-amb-gaslight .mo-dust-b { filter:sepia(1) saturate(2.4) brightness(1.05); }
+/* gaslight: a warm lamp glow from the upper left that flickers (opacity only) */
+.mo-glow { inset:0; background:radial-gradient(ellipse 70% 90% at 14% 0%, #ffaa5030 0%, #ffaa5012 45%, #ffaa5000 75%); animation:mo-flicker 4s steps(1,end) infinite; }
+@keyframes mo-flicker { 0% { opacity:.8; } 9% { opacity:.62; } 13% { opacity:.9; } 30% { opacity:.75; } 46% { opacity:1; } 52% { opacity:.55; } 55% { opacity:.85; } 71% { opacity:.7; } 88% { opacity:.95; } }
+/* rain: two depths of slanted streaks plus a slow drifting mist */
+.mo-rain-a { left:0; right:0; top:-160px; bottom:0; opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g stroke='rgb(190,205,230)' stroke-width='1' stroke-linecap='round'><path d='M20 4l-3 18' opacity='.7'/><path d='M70 40l-3 16' opacity='.5'/><path d='M120 10l-3 20' opacity='.6'/><path d='M150 80l-3 16' opacity='.5'/><path d='M44 96l-3 18' opacity='.65'/><path d='M100 120l-3 20' opacity='.55'/><path d='M8 140l-3 14' opacity='.45'/></g></svg>");
+  animation:mo-rain-a .6s linear infinite; }
+.mo-rain-b { left:0; right:0; top:-240px; bottom:0; opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g stroke='rgb(170,185,215)' stroke-width='1'><path d='M30 20l-2 12'/><path d='M110 70l-2 12'/><path d='M190 30l-2 12'/><path d='M60 150l-2 12'/><path d='M160 190l-2 12'/><path d='M220 120l-2 12'/></g></svg>");
+  animation:mo-rain-b 1s linear infinite; }
+@keyframes mo-rain-a { from { transform:translate3d(0,0,0); } to { transform:translate3d(0,160px,0); } }
+@keyframes mo-rain-b { from { transform:translate3d(0,0,0); } to { transform:translate3d(0,240px,0); } }
+.mo-mist { top:0; bottom:0; left:0; width:200%; opacity:.5; background:linear-gradient(90deg,#9fb4d000 0%,#9fb4d014 20%,#9fb4d000 38%,#9fb4d00d 62%,#9fb4d000 80%); background-size:50% 100%; animation:mo-mist 24s linear infinite; }
+@keyframes mo-mist { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+html.mo-hidden .mo-particles .mo-l { animation-play-state:paused; }
+@media (max-width:480px) { .mo-rain-b, .mo-dust-b { display:none; } }
+
+/* --- Motion: On/Reduced button: main-menu footer, the in-case Menu sheet and How to play (never the court top bar,
+   which needs its width for the case title). When the OS locks reduced motion it shows, disabled, only in How to play. --- */
+
+/* --- reduced motion: the OS setting, or the in-game "Motion: Reduced" (html.mo-reduced) --- */
+html.mo-reduced *, html.mo-reduced *::before, html.mo-reduced *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+html.mo-reduced .flash, html.mo-reduced .stagebox .flash { opacity:.95; }
+html.mo-reduced .mo-wipe, html.mo-reduced .mo-speed, html.mo-reduced .mo-title, html.mo-reduced .mo-bg, html.mo-reduced .mo-particles { display:none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mo-wipe, .mo-speed, .mo-title, .mo-bg, .mo-particles { display:none !important; }
+}

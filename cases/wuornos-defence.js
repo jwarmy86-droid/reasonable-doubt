@@ -1,0 +1,180 @@
+// CASE (DRAFT, owner request 2026-11-13): State of Florida v. Wuornos - DEFENCE REVIEW role (post-conviction, 1992-2002).
+// One of three role files (roleGroup "wuornos-1992"); shared facts, evidence and art keys: cases/wuornos-common.js.
+// Role: Jeri as a post-conviction reviewer for the defence. Against the State's appellate lawyer (generic, invented
+// errors) she sets out what the jury heard and how firm the firearms evidence was (dossier W4, W3); against a junior
+// reviewer on her own side (generic, invented errors) she keeps the defence honest about the later record (W7, W8).
+// W6 (Mallory's reported prior record) is NOT used anywhere (owner decision: no court document confirms it).
+// Honest outcome: the conviction stood. The best ending records the weak points without claiming an acquittal; the
+// overreach ending (lose) claims the record proves self-defence. Never a "defendant wins" screen.
+// Sensitivity rules: see the header of cases/wuornos-common.js.
+import { ROLE_GROUP, ROLE_GROUP_SUBTITLE, TITLE, NAMES, SOURCES, CONTENT_WARNINGS, CONTENT_TOPICS, ev, HISTORY, EPILOGUE, CASS,
+  REMEMBRANCE_CARDS, DEFENDANT_CARD, INVENTED_NOTE, INVENTED_CARD, S_OPINION, S_AP2001, S_ADVOCATE, S_RESEARCH } from "./wuornos-common.js";
+
+const OP = "644 So. 2d 1000 (Fla. 1994)";
+const AP = "AP via CBS News, 20 July 2001";
+
+import { adult, diagrams, exhibits } from "./wuornos-adult.js";
+
+export default {
+  id: "wuornos-1992-review",
+  roleGroup: ROLE_GROUP,
+  roleGroupSubtitle: ROLE_GROUP_SUBTITLE,
+  roleLabel: "Defence review",
+  roleNote: "After the conviction: set out what the jury heard and how firm the evidence was, and keep your own side honest about the later record.",
+  tone: "sober", // src/engine.js isSober: no slapstick Cass or MD lines
+  status: "signed-off", // signed off by the owner 2026-11-16 ("sign off on all drafts waiting for me"); open items recorded in docs/OWNER_SIGNOFF_SHEET.md
+  track: "modern",
+  resultFrame: "stands",   // [W44-A] real verdict/record stands: neutral result labels (docs/RESULT_LABELS.md)
+  dramatization: true,
+  minAge: 18,
+  background: "courtroom",
+  contentWarnings: CONTENT_WARNINGS,
+  contentTopics: CONTENT_TOPICS,
+  adult, diagrams, exhibits,   // adult pass (cases/wuornos-adult.js, shared by the three roles)
+  title: TITLE,
+  subtitle: "Volusia County, 1992: the defence review (1992-2002)",
+  role: "You review the conviction for the defence, from the 1992 trial to the competency record of 2001-2002.",
+  maxPenalties: 5,
+  intro: [
+    "Volusia County, Florida. In January 1992 a jury rejected the defendant's self-defence account and convicted her of the first-degree murder and armed robbery of Richard Mallory. She was sentenced to death.",
+    "Richard Mallory. Nothing in this review changes his death, or the verdict.",
+    "Your task is narrower: what did the jury hear, how firm was each piece, and what does the later record really show? A review that claims more than the record loses its credibility.",
+    INVENTED_NOTE,
+  ],
+  introComic: {
+    comic: [
+      { caption: "ARCHIVED CASE FILE. Volusia County, Florida, 1992-2002. A trial record, an appeal and a competency file. What follows is a reconstruction.", art: "establish", layout: "wide", fx: "archive",
+        bubble: { speaker: "Jeri", text: "Richard Mallory died. A review is not a way to argue that away." } },
+      { caption: "January 1992: guilty of first-degree murder and armed robbery. Sentenced to death.", art: "silhouette", fx: "archive" },
+      { caption: "The jury trying one killing also heard similar crimes evidence about others.", art: "evidence:similar-crimes", layout: "tall" },
+      { caption: "The State's appellate lawyer defends the conviction.", art: "witness:appellate", fx: "zoom" },
+      { caption: "A junior reviewer on Jeri's own side is eager. Too eager.", art: "witness:junior" },
+      { caption: "In 2001 and 2002 the courts asked whether she was competent to end her appeals.", art: "evidence:competency", fx: "pan" },
+      { caption: "In the reconstruction, Jeri works the file for the defence.", art: "jeri", layout: "wide",
+        bubble: { speaker: "Jeri", text: "We record the weak points. We don't invent new ones." } },
+    ],
+    cards: [
+      ...REMEMBRANCE_CARDS,
+      DEFENDANT_CARD,
+      { kind: "witness", name: NAMES.appellate, art: "witness:appellate", note: "Defends the conviction for the State. A generic role." },
+      { kind: "witness", name: NAMES.junior, art: "witness:junior", note: "On the defence side with you. A generic role." },
+      INVENTED_CARD,
+      { kind: "evidence", name: "Ruling: similar crimes evidence", art: "evidence:similar-crimes", note: "What else the jury heard." },
+      { kind: "evidence", name: "Firearms testimony", art: "evidence:grooves", note: "How firm the bullet evidence was." },
+      { kind: "evidence", name: "The competency record", art: "evidence:competency", note: "2001-2002." },
+    ],
+    sources: [S_OPINION, S_AP2001, S_ADVOCATE, S_RESEARCH],
+    mission: "Jeri reviews the conviction for the defence in a reconstruction. Hold the State to what the record says, and hold your own side to it too.",
+  },
+  tutorialHints: [
+    "Press each witness, then present the record that does not fit. The State's lawyer and your own junior reviewer can both be wrong.",
+    "Cass's Alert Bark tells you if the current statement hides a contradiction. A wrong present costs a penalty; five and the review fails.",
+    "One record starts out missing; Cass's Fetch can find it.",
+    "Each exhibit says only what its own words say. A sentence from the appeal court's opinion is worth more than anyone's summary of it. Stuck? The Hint button gives a free three-step nudge.",
+  ],
+  sources: SOURCES,
+  notes: [
+    "Contradictions: a2 'the jury heard only the Mallory killing' vs similar-crimes (slip op., 644 So. 2d 1000, at 5); a3 'the bullets were matched to her gun and no other' vs grooves (same); j2 'she has always said it was self-defence' vs testimony-2001 (AP 20 July 2001, para 9); j3 'no one ever looked at her competency' vs competency (AP 2001 paras 5, 12-13, 17; The Advocate 9 Oct 2002).",
+    "Added in the W33-B depth pass: a4 'the jury's 12 to 0 was the sentence' vs verdict-1992 (slip op. at 9); j4 'her testimony matched her confessions' vs trial-testimony (slip op. at 12, 16); j5 'the court threw out the other-crimes evidence' vs williams-holding (slip op. at 12-13). a5 is a plain statement with no contradiction.",
+    "Dossier item W6 is deliberately absent (owner decision). The 1994 court held the evidence was used for 'a proper purpose under the Williams rule' (rebutting intent and self-defence) and that 'Relevance clearly outweighs prejudice here' (slip op. at 13).",
+  ],
+  cass: CASS(),
+  evidence: [
+    ev("similar-crimes"),
+    ev("grooves"),
+    ev("testimony-2001", { locked: true }),
+    ev("competency"),
+    ev("penalty-experts", { distractor: true }),
+    ev("verdict-1992"),
+    ev("trial-testimony"),
+    ev("williams-holding"),
+  ],
+  witnesses: [
+    {
+      id: "appellate",
+      name: NAMES.appellate,
+      role: "For the State on appeal (invented)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "a1", dramatization: true,
+          source: OP + ", slip op. at 7 - guilty of first-degree murder and armed robbery; wording dramatized",
+          text: "The jury convicted her of first-degree murder and armed robbery. The verdict was sound.",
+          press: ["She testified and the jury did not believe her.", "The penalty phase followed on 28 January."] },
+        { id: "a2", dramatization: true,
+          source: OP + ", slip op. at 5 - 'the State was allowed to introduce similar crimes evidence about Wuornos' alleged involvement in several other murders'; the claim is dramatized",
+          text: "That jury judged the Mallory killing alone. Nothing about any other case was put before it.",
+          press: ["One charge, one victim, one trial.", "Nothing else could have coloured the verdict."],
+          contradictedBy: "similar-crimes", wrong: "What else was the jury allowed to hear?",
+          hints: { look: "'One charge, one victim, one trial' - but was the jury told only about that one? Ask what the court allowed.", kind: "Think about a court ruling on what the jury could hear.", group: "It is a ruling, not a report of events." },
+          explain: "The State was allowed to introduce similar crimes evidence about her alleged involvement in several other killings. That was lawful under the Williams rule when relevant to a material fact such as intent, and it answered her claim of self-defence. The defence's point is weight, not legality: a jury asked whether one killing was self-defence also heard about others. Record it that way, as a question of weight. The Florida Supreme Court rejected the prejudice argument in 1994 (slip op. at 13)." },
+        { id: "a3", dramatization: true,
+          source: OP + ", slip op. at 5 - an expert testified the grooves were 'fairly common and could be found in other weapons'; the claim is dramatized",
+          text: "And the bullets were matched to her gun and to no other weapon.",
+          press: ["The firearms evidence was clear.", "The jury could rely on it."],
+          contradictedBy: "grooves", wrong: "What did the firearms expert say about the grooves?",
+          hints: { look: "'To no other weapon' - is that what the expert said about the marks?", kind: "Think about what an expert said about the marks on a gun.", group: "It is a summary of expert testimony, not a ruling." },
+          explain: "The grooves were similar, but an expert testified they were 'fairly common and could be found in other weapons'. The firearms evidence was consistent with her gun, not a unique match. Be fair about the limit of this point: the conviction did not rest on the bullets alone; her statements, the property and the camera were also in evidence." },
+        { id: "a4", dramatization: true,
+          source: OP + ", slip op. at 9 - 'The jury recommended death by a vote of 12 to 0'; the trial court then sentenced her; the claim is dramatized",
+          text: "And the jury's vote of 12 to 0 was the sentence. The judge only read it out.",
+          press: ["Twelve jurors, no dissent.", "The sentence followed the jury."],
+          contradictedBy: "verdict-1992", wrong: "Who imposed the sentence, and what was the jury's vote?",
+          hints: { look: "Who actually imposed the sentence? Ask what the jury's vote was.", kind: "Think about the court's own summary of the verdict and the sentence.", group: "It summarises the outcome of the trial, not a ruling about evidence." },
+          explain: "The 12 to 0 vote was the jury's advisory recommendation. The sentence was the trial judge's own: the trial court found five aggravating circumstances and one mitigating factor, and sentenced her to death for the murder and to ten years for the armed robbery (slip op. at 9). A review that treats the vote as the sentence misdescribes who decided." },
+        { id: "a5", dramatization: true,
+          source: OP + ", slip op. at 1 and 26 - opinion dated 22 September 1994: 'we hold that the judgment and sentence are affirmed'; wording dramatized",
+          text: "In the end the Florida Supreme Court affirmed the judgment and the sentence, in September 1994.",
+          press: ["The opinion is dated 22 September 1994.", "One justice wrote separately, but joined the result."] },
+      ],
+    },
+    {
+      id: "junior",
+      name: NAMES.junior,
+      role: "On the defence side (invented)",
+      dramatization: true,
+      likesDogs: false,
+      statements: [
+        { id: "j1", dramatization: true,
+          source: OP + ", slip op. at 7-8 - three defence psychologists; borderline personality disorder; wording dramatized",
+          text: "At the penalty phase our experts said she had borderline personality disorder, with her capacity substantially impaired.",
+          press: ["Three psychologists said so.", "The State's own expert agreed on the disorder."] },
+        { id: "j2", dramatization: true,
+          source: AP + ", para 9 - she said she had lied at the 1992 trial and had robbed and killed the men; the claim is dramatized",
+          text: "She has always said it was self-defence, from 1991 to the end. We can build on that.",
+          press: ["Her story is the heart of our case.", "She never wavered."],
+          contradictedBy: "testimony-2001", wrong: "What did she say under oath in July 2001? Cass may be able to find the report with Fetch.",
+          hints: { look: "'She never wavered' - did she always say the same thing? Ask what she said under oath in later years.", kind: "Think about a news report of a hearing.", group: "It is a news report of a hearing years after the trial." },
+          explain: "At a hearing on 20 July 2001 she testified that she had lied at the 1992 trial and had robbed and killed the men (AP, 20 July 2001). A review cannot build on 'she always said self-defence' when her own later sworn words say otherwise. Record both accounts as what they are: what she said, at different times, under oath." },
+        { id: "j3", dramatization: true,
+          source: AP + ", paras 5, 12-13 and 17; The Advocate, 9 October 2002 - the competency rulings and examination; the claim is dramatized",
+          text: "And no one ever looked at whether she was competent before the execution. Not a judge, not a doctor.",
+          press: ["It all happened too fast.", "Nobody asked."],
+          contradictedBy: "competency", wrong: "Is there a record of anyone deciding her competency?",
+          hints: { look: "'Nobody asked' - was no judge or doctor ever asked whether she could decide to end her appeals?", kind: "Think about rulings and examinations in the years after the trial.", group: "It covers 2001 and 2002, not the trial itself." },
+          explain: "There is a record: a judge found her competent to make decisions about her case in February 2001; in July 2001 the circuit judge said he would recommend she was competent to end her appeals, and her lawyers contested it; in 2002 three psychiatrists examined her, and the State Attorney watched them interview her for 30 minutes. The honest defence point is about depth and scope, not absence: whether an examination of that scope was enough. Make that point, not 'no one looked'." },
+        { id: "j4", dramatization: true,
+          source: OP + ", slip op. at 12 and 16 - her trial testimony 'obviously was inconsistent with her own prior confessions'; the claim is dramatized",
+          text: "Her testimony at trial matched her earlier confessions point for point. The jury had no reason to doubt it.",
+          press: ["The jury heard her in her own words.", "She was the only eyewitness the jury had."],
+          contradictedBy: "trial-testimony", wrong: "What did the court say about her testimony and her earlier confessions?",
+          hints: { look: "'Point for point' - did her testimony match what she had said before? Ask what the court said.", kind: "Think about the appeal court's comment on her testimony at trial.", group: "It is a passage from the appeal court's opinion, not a news report." },
+          explain: "The Florida Supreme Court wrote that her testimony 'obviously was inconsistent with her own prior confessions made to law officers and others', and that the judge and jury were entitled to reject it as self-serving given her constantly changing confessions (slip op. at 12 and 16). A review cannot build on a consistency the record does not show. It was also the only eyewitness account of the killing, which is why the jury's view of it mattered." },
+        { id: "j5", dramatization: true,
+          source: OP + ", slip op. at 12-13 - a 'proper purpose under the Williams rule'; 'Relevance clearly outweighs prejudice here'; the claim is dramatized",
+          text: "In 1994 the Florida Supreme Court threw out the other-crimes evidence as improper.",
+          press: ["It was one of her points on appeal.", "We can say the court agreed."],
+          contradictedBy: "williams-holding", wrong: "What did the Supreme Court actually say about the purpose of the other-crimes evidence?",
+          hints: { look: "'Threw out' - did the Supreme Court say the evidence was improper? Ask what it said about its purpose.", kind: "Think about a passage from the appeal court's opinion.", group: "It is a passage from the opinion itself, not a statute and not a news report." },
+          explain: "The court held the opposite: the State relied on the similar crimes evidence to rebut her claims about intent and self-defence, 'a proper purpose under the Williams rule', and 'Relevance clearly outweighs prejudice here' (slip op. at 12-13). The honest defence point is one of weight and fairness to the jury trying one killing. Do not record that the court found the evidence improper." },
+      ],
+    },
+  ],
+  verdictOptions: [
+    { id: "weak-points", label: "The conviction stands; record its weak points honestly", result: "win", text: "You set out what the defence could fairly press: a jury trying one killing also heard about others, and the firearms evidence was consistent with her gun, not unique to it. You also kept your own side honest: in 2001 she said under oath that her self-defence account was a lie, and her competency was examined by three psychiatrists. That is an honest review. The real conviction was affirmed by the Florida Supreme Court on 22 September 1994; she later ended her appeals and was executed on 9 October 2002." },
+    { id: "affirmed", label: "Guilty; the conviction was affirmed", result: "partial", text: "The record: the jury convicted in January 1992 and the Florida Supreme Court affirmed in 1994. As a review, simply affirming leaves unsaid what the defence could fairly raise: the weight of the other-crimes evidence and the limits of the firearms evidence." },
+    { id: "self-defence", label: "The record proves self-defence", result: "lose", text: "Overreach. The court found her statements inconsistent on major points, his property was traced to her, and in 2001 she said under oath that her account was a lie. Claiming the record proves self-defence costs the review its credibility. This is not what happened: the conviction was affirmed and stood." },
+  ],
+  epilogue: EPILOGUE,
+  history: HISTORY("Archived case: Volusia County 1992-2002. Jeri reviews the real record for the defence in a reconstruction; officials appear only as generic roles.", "weak-points"),
+};

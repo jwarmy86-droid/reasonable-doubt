@@ -1,0 +1,192 @@
+{
+  "cases": {
+    "borden-1893": {
+      "officer": "assets/cast/borden_officer.png",
+      "churchill": "assets/cast/borden_churchill.png",
+      "bridget": "assets/cast/borden_bridget.png"
+    },
+    "smith-1857": {
+      "jenkins": "assets/cast/smith_jenkins.png",
+      "chemist": "assets/cast/smith_haliburton.png",
+      "penny": "assets/cast/smith_penny.png",
+      "post": "assets/cast/smith_macdonald.png"
+    },
+    "slater-1909": {
+      "lambie": "assets/cast/slater_lambie.png",
+      "barrowman": "assets/cast/slater_barrowman.png",
+      "adams": "assets/cast/slater_adams.png",
+      "trench": "assets/cast/slater_trench.png"
+    },
+    "crippen-1910": {
+      "martinetti": "assets/cast/crippen_martinetti.png",
+      "dew": "assets/cast/crippen_dew.png",
+      "crippen": "assets/cast/crippen_crippen.png",
+      "pepper": "assets/cast/crippen_pepper.png"
+    },
+    "ledger-fiction": {
+      "marsh": "assets/cast/ledger_marsh.png",
+      "sol": "assets/cast/ledger_sol.png",
+      "thorne": "assets/cast/ledger_thorne.png",
+      "venn": "assets/cast/ledger_venn.png"
+    },
+    "harrowmere-2": {
+      "wren": "assets/cast/harrowmere2_wren.png",
+      "garrow": "assets/cast/harrowmere2_garrow.png",
+      "searle": "assets/cast/harrowmere2_searle.png",
+      "brask": "assets/cast/harrowmere2_brask.png"
+    },
+    "seddon-1912": {
+      "vonderahe": "assets/cast/seddon_vonderahe.png",
+      "chater": "assets/cast/seddon_chater.png",
+      "thorley": "assets/cast/seddon_thorley.png",
+      "willcox": "assets/cast/seddon_willcox.png"
+    },
+    "maybrick-1889": {
+      "cadwallader": "assets/cast/maybrick_cadwallader.png",
+      "yapp": "assets/cast/maybrick_yapp.png",
+      "humphreys": "assets/cast/maybrick_humphreys.png",
+      "davies": "assets/cast/maybrick_davies.png"
+    },
+    "harrowmere-3": {
+      "ash": "assets/cast/harrowmere3_ash.png",
+      "mott": "assets/cast/harrowmere3_mott.png",
+      "voss": "assets/cast/harrowmere3_voss.png",
+      "quint": "assets/cast/harrowmere3_quint.png"
+    },
+    "harrowmere-4": {
+      "mott": "assets/cast/harrowmere3_mott.png",
+      "ash": "assets/cast/harrowmere3_ash.png",
+      "voss": "assets/cast/harrowmere3_voss.png",
+      "marchbank": "assets/cast/harrowmere4_marchbank.png"
+    },
+    "bundy-1979-prosecution": {
+      "defence": "assets/cast/bundy_defence.png",
+      "dentist": "assets/cast/bundy_dentist.png"
+    },
+    "bundy-1979-review": {
+      "student": "assets/cast/bundy_student.png",
+      "hypnotist": "assets/cast/bundy_hypnotist.png",
+      "photo-officer": "assets/cast/bundy_photo_officer.png",
+      "dentist": "assets/cast/bundy_dentist.png"
+    },
+    "bundy-1979-file": {
+      "officer": "assets/cast/bundy_officer.png",
+      "photo-officer": "assets/cast/bundy_photo_officer.png"
+    },
+    "frank-1913": {
+      "solicitor": "assets/cast/frank_solicitor.png",
+      "detective": "assets/cast/frank_detective.png",
+      "conley": "assets/cast/frank_conley.png",
+      "judge": "assets/cast/frank_judge.png"
+    },
+    "maamtrasna-1882": {
+      "interpreter": "assets/cast/maamtrasna_interpreter.png",
+      "commons": "assets/cast/maamtrasna_commons.png",
+      "casey": "assets/cast/maamtrasna_casey.png"
+    },
+    "dahmer-1992-prosecution": {
+      "berlin": "assets/cast/dahmer_berlin.png",
+      "wahlstrom": "assets/cast/dahmer_wahlstrom.png",
+      "defence": "assets/cast/dahmer_defence.png"
+    },
+    "dahmer-1992-review": {
+      "fosdal": "assets/cast/dahmer_fosdal.png",
+      "prosecutor": "assets/cast/dahmer_prosecutor.png",
+      "dietz": "assets/cast/dahmer_dietz.png"
+    },
+    "dahmer-1992-file": {
+      "officer": "assets/cast/dahmer_officer.png",
+      "union": "assets/cast/dahmer_union.png",
+      "reviewer": "assets/cast/dahmer_reviewer.png"
+    },
+    "sutcliffe-1981-prosecution": {
+      "psychiatrist": "assets/cast/sutcliffe_psychiatrist.png"
+    },
+    "sutcliffe-1981-review": {
+      "officer": "assets/cast/sutcliffe_officer.png",
+      "psychiatrist": "assets/cast/sutcliffe_psychiatrist.png"
+    },
+    "sutcliffe-1981-file": {
+      "index": "assets/cast/sutcliffe_index.png",
+      "senior": "assets/cast/sutcliffe_senior.png"
+    },
+    "thompson-1922": {
+      "webber": "assets/cast/thompson_webber.png",
+      "inspector": "assets/cast/thompson_inspector.png",
+      "spilsbury": "assets/cast/thompson_spilsbury.png",
+      "hancock": "assets/cast/thompson_hancock.png"
+    },
+    "beck-1896": {
+      "mrs-n": "assets/cast/beck_mrsn.png",
+      "watts": "assets/cast/beck_watts.png",
+      "gurrin": "assets/cast/beck_gurrin.png",
+      "spurrell": "assets/cast/beck_spurrell.png",
+      "mrs-b": "assets/cast/beck_mrsb.png",
+      "miss-t": "assets/cast/beck_misst.png"
+    },
+    "wright-2004-prosecution": {
+      "detective": "assets/cast/wright_detective.png",
+      "defence": "assets/cast/wright_defence.png"
+    },
+    "wright-2003-file": {
+      "detective": "assets/cast/wright_detective.png",
+      "records": "assets/cast/wright_records.png"
+    },
+    "wright-2010-review": {
+      "habeas": "assets/cast/wright_habeas.png",
+      "state2010": "assets/cast/wright_state2010.png"
+    },
+    "webster-1850": {
+      "attorney-general": "assets/cast/webster_attorneygeneral.png",
+      "littlefield": "assets/cast/webster_littlefield.png",
+      "morton": "assets/cast/webster_morton.png",
+      "defence": "assets/cast/webster_defence.png"
+    },
+    "bartlett-1886": {
+      "stevenson": "assets/cast/bartlett_stevenson.png",
+      "dyson": "assets/cast/bartlett_dyson.png"
+    },
+    "tutorial-0": {
+      "vance": "assets/cast/tutorial_vance.png"
+    },
+    "wuornos-1992-prosecution": {
+      "defence": "assets/cast/wuornos_defence.png",
+      "second": "assets/cast/wuornos_second.png"
+    },
+    "wuornos-1992-review": {
+      "appellate": "assets/cast/wuornos_appellate.png",
+      "junior": "assets/cast/wuornos_junior.png"
+    },
+    "bobbitt-1994": {
+      "trainee": "assets/cast/bobbitt_trainee.png",
+      "analyst": "assets/cast/bobbitt_analyst.png",
+      "clerk": "assets/cast/bobbitt_clerk.png"
+    },
+    "wuornos-1990-file": {
+      "detective": "assets/cast/wuornos_detective.png"
+    }
+  },
+  "backgrounds": {
+    "courtroom": "assets/backgrounds/courtroom.webp",
+    "night_street": "assets/backgrounds/night_street.webp",
+    "ledger_city": "assets/backgrounds/ledger_city.webp",
+    "harrowmere_street": "assets/backgrounds/harrowmere_street.webp",
+    "harrowmere_office": "assets/backgrounds/harrowmere_office.webp",
+    "parlour_victorian": "assets/backgrounds/parlour_victorian.webp",
+    "parlour_victorian_b": "assets/backgrounds/parlour_victorian_b.webp",
+    "street_1890": "assets/backgrounds/street_1890.webp",
+    "street_1890_alley": "assets/backgrounds/street_1890_alley.webp",
+    "interview_room": "assets/backgrounds/interview_room.webp"
+  },
+  "judge": "assets/cast/judge_american.png",
+  "prosecutor": "assets/cast/prosecutor.png",
+  "judge_scottish": "assets/cast/judge_scottish.png",
+  "clerk": "assets/cast/clerk.png",
+  "aide": {
+    "neutral": "assets/characters/renders/v4/aide_neutral.png",
+    "grin": "assets/characters/renders/v4/aide_grin.png",
+    "laugh": "assets/characters/renders/v4/aide_laugh.png",
+    "serious": "assets/characters/renders/v4/aide_serious.png",
+    "thinking": "assets/characters/renders/v4/aide_thinking.png"
+  }
+}

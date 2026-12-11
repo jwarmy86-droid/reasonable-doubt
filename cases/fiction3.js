@@ -1,0 +1,250 @@
+// CASE (FICTION, DRAFT): The Verdict Machine. An ORIGINAL mystery, not based on real events.
+// Third Harrowmere case, after "The Ledger Killings" (cases/ledger.js) and "The Second Gavel" (cases/fiction2.js).
+// The city has bought a "predictive justice" app, Surety, that scores every citizen's likelihood of guilt.
+// A councillor dies two days after the app ranked him the city's top risk, and the app then names a new suspect.
+// Theme: a number is not evidence. The player (Jeri, investigator, with Cass) shows the score was rigged by hand
+// and then finds the real killer from ordinary records (a door log, a button, a diary).
+// No characters, names or text from any existing work are used. Nothing supernatural happens: Surety is ordinary
+// software with a human hand on its dials. Content: 18+ (adult pass in cases/fiction3-adult.js, clinical, FICTION-labelled); the killer is not glorified.
+import { adult, diagrams, exhibits } from "./fiction3-adult.js";   // adult pass (FICTION): case file, schematic plan, body diagram, 3 redacted exhibits
+import coldOpen from "./coldopen/fiction3-coldopen.js";   // [coldopen] optional scene walk (docs/COLD_OPEN.md)
+const SRC = "Original fiction";
+// Graphic-novel INTRO ("what we know so far"), shown before play. Exposed as the top-level key `introComic`
+// ({ comic, cards, mission }) for the comic renderer; `intro` stays the courtroom narration array, untouched. All bubbles are dramatization (original fiction). No bodies shown, no spoilers in card notes.
+const INTRO_COMIC = {
+  comic: [
+    { caption: "Harrowmere, one year after the Gavel. Tired of killers nobody saw coming, the city bought a number instead.", art: "establish", layout: "wide", fx: "pan" },
+    { caption: "Surety scores every citizen from 0 to 100. The number glows red on bus stops, on phones, on the screen above the police desk. People cross the street to avoid a 70.", art: "bg", fx: "archive" },
+    { caption: "Councillor Hollis Dray was a 52 for a year. Three days ago Surety ranked him the city's highest risk: 94. Two nights later he was found at the foot of the Council House archive stairs. He did not survive the fall.", art: "bg", layout: "tall", fx: "zoom" },
+    { caption: "By morning Surety had a new top name: Ezra Pell, 23, who organises protests against the app. His score is 97. Dr Imelda Voss, who built Surety, says no human hand ever touches a score.", art: "witness:voss",
+      bubble: { speaker: "Dr Voss", text: "It reads the data, and the data alone decides." } },
+    { caption: "Superintendent Mott runs the unit that acts on the numbers. He has already decided what a 97 means.", art: "witness:mott",
+      bubble: { speaker: "Supt. Mott", text: "In my unit, that is as close to a confession as you will ever get." } },
+    { caption: "The night porter, Mr Ash, saw someone go up the archive stairs. Alder Quint, the councillor's chief of staff for eleven years, says he had gone home by then.", art: "witness:ash",
+      bubble: { speaker: "Mr Ash", text: "Surety had him on the screen by morning. That settled it for me." } },
+    { caption: "MD checks Jeri's own score on her phone, frowns, and turns the phone face down on the desk.", art: "aide",
+      bubble: { speaker: "MD", text: "You're a 61, Jeri. Apparently for asking too many questions." } },
+    { caption: "Cass has no score at all. She has a nose, and right now it is pointed at the evidence boxes.", art: "cass",
+      bubble: { speaker: "Cass", text: "Arf! (Cass is a zero and proud of it.)" } },
+    { caption: "This is what you're about to do.", art: "jeri", layout: "wide", fx: "zoom",
+      bubble: { speaker: "Jeri", text: "A number can't be cross-examined. People can. Let's start." } },
+  ],
+  cards: [
+    { kind: "suspect", name: "Ezra Pell", note: "Protest organiser, 23. Surety's new top name at 97. The crowd outside has already decided." },
+    { kind: "witness", name: "Mr Dobbin Ash", art: "witness:ash", note: "Night porter at the Council House for thirty years. Says he saw who went up the archive stairs." },
+    { kind: "witness", name: "Superintendent Halloran Mott", art: "witness:mott", note: "Head of the Surety Response Unit. Trusts the app's record and Pell's phone data." },
+    { kind: "witness", name: "Dr Imelda Voss", art: "witness:voss", note: "Founder of Voss Analytic and architect of Surety. Says the scores are sealed and nobody can change them." },
+    { kind: "witness", name: "Alder Quint", art: "witness:quint", note: "The councillor's chief of staff and keeper of his diary. Says he left at eight that evening." },
+    { kind: "evidence", name: "Council House door log", art: "evidence:door-log", note: "Every door in the building records the staff card that opens it after hours." },
+    { kind: "evidence", name: "Union Hall livestream", art: "evidence:union-stream", note: "A timestamped video of a public meeting across the river on the night of the death." },
+    { kind: "evidence", name: "The button on the landing", art: "evidence:coroner-button", note: "A grey horn coat button with torn thread, found where the councillor fell." },
+    { kind: "evidence", name: "Pilot review of Surety", art: "evidence:pilot-review", note: "A university study of the app's trial year that was never published." },
+  ],
+  mission: "Look past the screen. Question the porter, the policeman, the app's maker and the councillor's right hand, break each claim with a record, and find who was really on those stairs.",
+};
+export default {
+  id: "harrowmere-3",
+  status: "draft",
+  track: "fiction",
+  background: "courtroom", // stage background key in assets/cast/manifest.json; witnesses fall back to silhouettes until art exists
+  fiction: true,
+  minAge: 18,   // adult pass (owner 2026-11-15): the whole game is 18+
+  contentTopics: ["Violent death", "Autopsy findings"],
+  contentWarnings: [
+    "FICTION: this case is invented and is not based on real events or real people.",
+    "Adult record (18+, behind the gate): invented scene description, body position and clinical medical examiner findings for one death, a fatal fall on a stairwell, written in a documentary style and labelled FICTION. Injuries are described plainly, with no sexual content and no gore; the victim is treated as a person.",
+    "A whole city trusts a computer score that names a young man as a killer. The game asks you to test that score, not to obey it. The real culprit is not admired: he is exposed.",
+  ],
+  title: "The Verdict Machine",
+  subtitle: "Harrowmere, one year after the Gavel (original fiction)",
+  role: "You are Jeri, investigator to the coroner's inquest, with Cass at your side. The city has a number. You need the evidence.",
+  maxPenalties: 5,
+  intro: [
+    "Harrowmere, one year after the Gavel. Tired of killers nobody saw coming, the city bought Surety: an app that gives every citizen a guilt score from 0 to 100. The number glows red on bus stops, on phones, on the screen above the police desk. People cross the street to avoid a 70.",
+    "Three days ago Surety ranked Councillor Hollis Dray the city's highest risk, at 94. Two nights later he was found dead at the foot of the Council House archive stairs. By morning Surety had a new top name: Ezra Pell, a 23-year-old who organises protests against the app. His score is 97. The crowd outside the inquest has already decided.",
+    "The coroner has asked you to look past the screen. Four witnesses will speak. A score is not a statement and a ranking is not a record: press each statement, then present the evidence that breaks it.",
+  ],
+  introComic: INTRO_COMIC,
+  coldOpen,   // [coldopen] optional scene walk
+  adult, diagrams, exhibits,   // adult pass (cases/fiction3-adult.js), all invented and labelled FICTION
+  tutorialHints: [
+    "Press each statement to hear more, then present the record that clashes with it. Start with Mr Ash, the night porter.",
+    "Cass's Alert Bark warns you when the current statement hides a contradiction. You only get three. Mr Ash loves dogs: try Puppy Eyes on him.",
+    "Two records start out missing from your list. Cass's Fetch can find a lost record, but only twice. A score tells you what a machine was told. Ask who told it.",
+  ],
+  sources: ["Original fiction (Harrowmere case 3)"],
+  cass: {
+    barks: 3,
+    fetches: 2,
+    fetchJokes: [
+      "Cass trots back with a lanyard from the crowd outside. The badge reads MY SCORE IS 4, ASK ME HOW. Not evidence! Back she goes.",
+      "Cass drops a council tea biscuit at your feet and sits, very politely. Tempting, but not a record. Try again, Cass.",
+    ],
+  },
+  evidence: [
+    { id: "door-log", icon: "key", name: "Council House door log: who came in after nine", desc: "Night of 3 March. No visitor passes were issued after six. After nine o'clock exactly one card opened any door: staff card A. QUINT, side door, 21:22. The same card did not swipe out until 22:05. No other card, and no forced door, is recorded." },
+    { id: "union-stream", icon: "clock", name: "Union Hall livestream, timestamped", desc: "A continuous video of a public meeting at the Union Hall, across the river from the Council House. Ezra Pell is on stage or at the microphone from 21:10 to 22:20, in front of about sixty people. The coroner puts the councillor's death between 21:30 and 22:00." },
+    { id: "pilot-review", icon: "document", name: "Independent pilot review of Surety (shelved)", desc: "The university's review of Surety's trial year. Of 30 people the app scored above 90, eleven were later cleared of everything. The review found the scores leaned on postcodes and protest lists and recommended suspension. The Police Commission shelved it unpublished." },
+    { id: "dray-history", icon: "document", name: "Surety score history: Councillor Dray", desc: "Dray's score sat at 52 for a year. On 28 February it jumped to 94 overnight. The only entry that night is a manual 'weighting adjustment' under the administrator login I.VOSS. No new data about Dray was added." },
+    { id: "council-agenda", icon: "document", name: "Council agenda: motion to cancel the Surety contract", desc: "The agenda for 5 March. Item 4: a motion by Councillor H. Dray to cancel the city's contract with Voss Analytic, the company that built and runs Surety, 'pending an independent review'. The motion was expected to pass." },
+    { id: "pell-history", icon: "clock", name: "Surety score history: Ezra Pell", desc: "Pell's score was 41 for months. At 06:10 on 4 March, forty minutes after the body was found, it rose to 97 through a manual 'priority input' under I.VOSS. The only factor entered was 'protest attendance'.", locked: true },
+    { id: "coroner-button", icon: "object", name: "Coroner's finding: the button on the landing", desc: "The coroner rules unlawful killing, not accident and not suicide: the councillor fell backwards after a struggle on the landing. A grey horn coat button with torn thread lay on that landing. It did not come from anything Dray was wearing." },
+    { id: "button-match", icon: "object", name: "Cloakroom check: the coat with a missing button", desc: "The Council House cloakroom holds a grey overcoat left on its hook since 3 March. Its right cuff is missing one grey horn button, with thread that matches the button on the landing. The cloakroom ticket is in the name of A. Quint." },
+    { id: "dray-diary", icon: "document", name: "Dray's diary: 9am appointment with the City Auditor", desc: "Councillor Dray's desk diary for 4 March, the morning after he died: '9:00, City Auditor. AQ, discretionary fund. Bring the receipts.' Beneath it, underlined twice: 'Tell him tonight first. He deserves to hear it from me.'", locked: true },
+  ],
+  witnesses: [
+    {
+      id: "ash",
+      name: "Mr Dobbin Ash",
+      role: "Night porter, Harrowmere Council House",
+      likesDogs: true,
+      statements: [
+        { id: "as1", source: SRC,
+          text: "After nine o'clock nobody came in but that protester lad, Pell. I saw him go up the archive stairs with my own eyes.",
+          press: ["A hood up, quick on his feet. Young.", "Surety had him on the screen by morning. That settled it for me."],
+          puppyPress: ["Oh, look at those ears. Well... I saw a hood, if I am honest. It was only when the app put his face up that I knew who it must have been."],
+          contradictedBy: "door-log", wrong: "Every door in the Council House keeps a record of the cards that open it. Who came in after nine?",
+          explain: "No visitor pass was issued after six, and after nine exactly one card opened a door: A. Quint's staff card at the side door, at 21:22. Nobody else came in. Mr Ash saw a hood, and the app told him whose face to put inside it." },
+        { id: "as2", source: SRC,
+          text: "The poor Councillor threw himself down those stairs. Top of the list, his name on every bus stop. Shame does that to a man.",
+          press: ["He looked grey all week.", "Nobody could live under a 94."],
+          puppyPress: ["He always stopped to give my old terrier a biscuit. He did not seem a man about to give up. But the number said he was finished, so..."],
+          contradictedBy: "coroner-button", wrong: "The coroner has ruled on how the councillor died. What did she find on the landing?",
+          explain: "The coroner rules unlawful killing: Dray fell backwards after a struggle, and a torn coat button that was not his lay on the landing. He did not jump. Somebody was on those stairs with him." },
+        { id: "as3", source: SRC,
+          text: "Thirty years I have kept this door. I am not clever with phones. But the city says Surety is never wrong, and I am not one to argue with the city.",
+          press: ["My own score is 18. I check it every morning.", "I keep my head down. You learn to, these days."],
+          puppyPress: ["Good girl. You do not have a score, do you? Lucky thing."] },
+      ],
+    },
+    {
+      id: "mott",
+      name: "Superintendent Halloran Mott",
+      role: "Harrowmere Police, head of the Surety Response Unit",
+      likesDogs: false,
+      statements: [
+        { id: "mo1", source: SRC,
+          text: "Surety has never put the wrong name at the top of its list. The city trusts it because it has earned that trust.",
+          press: ["A year of results. Ask anyone.", "The old way was guesswork. This is mathematics."],
+          contradictedBy: "pilot-review", wrong: "Somebody tested Surety during its trial year. What did the review find?",
+          explain: "The university's review found that of 30 people Surety scored above 90, eleven were later cleared of everything. It recommended suspension, and the Police Commission shelved it. Surety's perfect record exists only because nobody published its mistakes." },
+        { id: "mo2", source: SRC,
+          text: "Pell's phone was in the Council House district at the time of death. He was there. The data does not lie.",
+          press: ["The mast puts him within a mile.", "A phone is a witness that cannot be frightened."],
+          contradictedBy: "union-stream", wrong: "Where was Ezra Pell between half past nine and ten? Sixty people may know.",
+          whyNot: { "door-log": "The door log records which cards opened the Council House doors; it does not say where a phone or its owner was." },
+          explain: "From 21:10 to 22:20 Pell was on stage at the Union Hall across the river, on a continuous, timestamped video in front of sixty people. The phone mast covers half the old town. It put him near; the video puts him somewhere else entirely." },
+        { id: "mo3", source: SRC,
+          text: "A score of 97. In my unit, that is as close to a confession as you will ever get.",
+          press: ["We have arrested on less.", "If he has nothing to hide, his number will come down."] },
+      ],
+    },
+    {
+      id: "voss",
+      name: "Dr Imelda Voss",
+      role: "Founder of Voss Analytic, chief architect of Surety",
+      likesDogs: false,
+      statements: [
+        { id: "vo1", source: SRC,
+          text: "No human hand changes a score. Surety's weightings are sealed. It reads the data, and the data alone decides.",
+          press: ["That is the whole point: no bias, no favours.", "I could not change a score if I wanted to."],
+          contradictedBy: "dray-history", wrong: "Every score has a history. What happened to Councillor Dray's number on 28 February?",
+          // [fairplay] Pell's history also shows a manual input under the same administrator login.
+          alsoBy: ["pell-history"],
+          whyNot: { "pilot-review": "The review is about how often high scores were wrong; it does not show anyone changing a score by hand." },
+          explain: "Dray's score sat at 52 for a year, then jumped to 94 overnight through a manual 'weighting adjustment' under her own administrator login. No new data about Dray was entered. A human hand moved that number, and it was hers." },
+        { id: "vo2", source: SRC,
+          text: "I had no stake in Councillor Dray. I build software. Politics is not my department.",
+          press: ["I barely followed the council's business.", "My company serves the whole city."],
+          contradictedBy: "council-agenda", wrong: "What was Councillor Dray about to put to the council, and whose contract was it?",
+          whyNot: { "dray-history": "The score history shows that a manual adjustment was made; it does not say why anyone would want to make it." },
+          explain: "Two days after his score was raised, Dray was due to move a motion cancelling the city's contract with Voss Analytic, her own company, and it was expected to pass. She had every stake in making him look guilty before the vote." },
+        { id: "vo3", source: SRC,
+          text: "Ezra Pell's 97 came from the data alone. I have not opened his file since the councillor died.",
+          press: ["Surety found him in minutes. That is what it is for.", "A machine does not have opinions about protesters."],
+          contradictedBy: "pell-history", wrong: "If that record is not in your list, Cass may be able to find it with Fetch.",
+          explain: "Pell's score rose from 41 to 97 forty minutes after the body was found, by a manual 'priority input' under her login, and the only factor entered was 'protest attendance'. Surety did not find a killer. Its maker typed in a suspect to save her machine's reputation." },
+        { id: "vo4", source: SRC,
+          text: "People wanted certainty. I gave them a number they could believe in. That is not a crime.",
+          press: ["Before Surety, everyone was afraid of everyone.", "Doubt is expensive. Certainty is cheap."] },
+      ],
+    },
+    {
+      id: "quint",
+      name: "Alder Quint",
+      role: "Chief of staff to the late Councillor Dray",
+      likesDogs: false,
+      statements: [
+        { id: "qu1", source: SRC,
+          text: "I left at eight that evening. I have not set foot on the archive stairs in months.",
+          press: ["Hollis worked late. I did not.", "Ask the porter. Nobody saw me."],
+          contradictedBy: "button-match", wrong: "A button on the landing came off somebody's coat. Has anybody left a coat behind?",
+          // [fairplay] the door log has the same card swiping in at 21:22 and out at 22:05, so "I left at eight" also fails.
+          alsoBy: ["door-log"],
+          whyNot: { "coroner-button": "The coroner's finding says the button on the landing was not Dray's; it does not say whose coat it came from." },
+          explain: "A grey overcoat has hung in the cloakroom since 3 March, its right cuff missing one grey horn button, with thread matching the button found on the landing. The ticket is in Quint's name. He was on those stairs, and he left in such a hurry that he went home without his coat." },
+        { id: "qu2", source: SRC,
+          text: "Hollis and I never had a cross word. He trusted me with everything, even his diary.",
+          press: ["Eleven years together.", "I kept his calendar myself."],
+          contradictedBy: "dray-diary", wrong: "If that record is not in your list, Cass may be able to find it with Fetch.",
+          explain: "Dray's diary for the next morning reads: '9:00, City Auditor. AQ, discretionary fund. Bring the receipts.' And beneath it: 'Tell him tonight first.' Dray had found Quint's hand in the fund and meant to report it. He told Quint that night, on the stairs, and he never reached the morning." },
+        { id: "qu3", source: SRC,
+          text: "Look me up if you like. Surety scores me at 12. I am the least likely man in this building.",
+          press: ["Twenty years of public service.", "The machine knows a safe pair of hands."] },
+        { id: "qu4", source: SRC,
+          text: "That Pell boy screamed at Hollis on the steps every week. The app only says what the whole city saw.",
+          press: ["Megaphones, placards, the lot.", "Anger like that has to go somewhere."] },
+      ],
+    },
+  ],
+  // [secondlook] W49-A rollout (src/secondlook.js, docs/SECOND_LOOK.md): optional. After the first examination the chief of staff is recalled
+  // with an adjusted story that reacts to what the player already proved (his card, his coat). Each revised statement breaks on exactly ONE
+  // exhibit already in the Court Record (no locked one is needed: the three below are in the starting record), and no other exhibit
+  // contradicts it by itself, so there is no alsoBy. Nothing here is a new fact.
+  secondLook: [
+    {
+      witness: "quint",
+      offer: "Alder Quint asks to correct his testimony. He has seen what you put before the court, and his story has moved.",
+      statements: [
+        { id: "sl-qu1", source: SRC,
+          text: "I will correct myself. I did go back that evening, a little after nine, for my reading glasses. Up, glasses, out again: ten minutes at most. I was gone before half past.",
+          press: ["They were where I always leave them.", "I had no reason to stay a minute longer."],
+          hints: { look: "This statement is careful about how long he stayed and when he left.", kind: "Think about something about a key, a lock or a way in." },
+          contradictedBy: "door-log",
+          wrong: "He gives a time he was gone by. Do the building's own records say when his card left?",
+          whyNot: { "button-match": "The cloakroom check ties a coat to the button on the landing; it says nothing about when his card went in or out.", "union-stream": "The video shows where Pell was that night; it says nothing about when Quint's card left the building.", "coroner-button": "The coroner's finding is about how the councillor died and the button on the landing; it gives no time for anyone's card." },
+          explain: "The door log has his card in at 21:22 and out at 22:05: forty-three minutes inside, not ten. After nine o'clock no other card opened any door. He was still in the building through the whole of the coroner's window." },
+        { id: "sl-qu2", source: SRC,
+          text: "And if the Councillor fell, it was an accident. A man slips. Nobody laid a hand on him.",
+          press: ["Stairs are stairs.", "I would have heard a quarrel."],
+          hints: { look: "This statement says what kind of fall it was. Somebody has already ruled on that.", kind: "Think about an official finding." },
+          contradictedBy: "coroner-button",
+          wrong: "Who has ruled on how the councillor died, and what did they find on the landing?",
+          whyNot: { "door-log": "The door log records which cards opened the doors; it does not say how the councillor died.", "button-match": "The cloakroom check shows whose coat lost the button; it does not say whether the fall was an accident.", "dray-diary": "The diary is a note about the next morning's appointment; it does not say how he died." },
+          explain: "The coroner rules unlawful killing, not accident and not suicide: Dray fell backwards after a struggle on the landing, where a torn coat button that was not his lay. A struggle is not a slip." },
+        { id: "sl-qu3", source: SRC,
+          text: "As I came in, about twenty past nine, there was that Pell boy on the front steps, hood up, shouting at the windows. I would know him anywhere.",
+          press: ["He was there every week.", "Anger like that has to go somewhere."],
+          hints: { look: "This statement puts Ezra Pell in one particular place at one particular hour.", kind: "Think about something about time or timing." },
+          contradictedBy: "union-stream",
+          wrong: "Where was Ezra Pell at twenty past nine? Sixty people may have seen.",
+          whyNot: { "door-log": "The door log records cards at the doors inside; it does not show who stood on the front steps.", "button-match": "The cloakroom check is about a coat and a button; it does not show who stood on the front steps.", "pilot-review": "The review is about how often Surety's high scores were wrong; it says nothing about the steps that night." },
+          explain: "The Union Hall livestream has Pell on stage or at the microphone from 21:10 to 22:20, across the river, in front of about sixty people. At twenty past nine he was not on the Council House steps." },
+      ],
+    },
+  ],
+  verdictOptions: [
+    { id: "accuse-quint", label: "Alder Quint killed Councillor Dray", result: "win",
+      text: "You set the records side by side. One card came in after nine, and it was Quint's. A button from his coat lay on the landing, and his coat still hangs in the cloakroom without it. The councillor's diary says why: an auditor at nine, and a warning given the night before. Surety scored Alder Quint at 12. The evidence scores him nothing at all. It simply shows where he was and what he did." },
+    { id: "accuse-voss", label: "Dr Imelda Voss killed him to protect her machine", result: "partial",
+      text: "You expose the hand on the dials: Voss raised Dray's score before his vote and typed Pell's in after the death. The inquest is shaken and Surety is switched off. But the door log shows Voss never entered the Council House that night, and nothing puts her on the stairs. She is charged with tampering, not murder, and the man whose coat lost a button walks out past the crowd. You broke the machine. You did not finish the case." },
+    { id: "accuse-pell", label: "Ezra Pell: Surety's 97 stands", result: "lose",
+      text: "You tell the inquest what the screen has said since morning. Nobody needs to watch the Union Hall video now. Ezra Pell is charged, the city cheers its machine, and on a hook in the Council House cloakroom a grey coat with a missing button waits for someone to come back for it." },
+  ],
+  epilogue: [
+    "Alder Quint killed Hollis Dray. For years he had drawn money from the councillor's discretionary fund. When Dray found the receipts, he did the decent thing and told Quint before the auditor, on the archive stairs, on the last night of his life. They argued, Quint grabbed him, and Dray fell. Quint left by the side door without his coat. He was charged, and he will be tried on evidence, which is more than the city was ready to give Ezra Pell.",
+    "Quint did not need to rig anything. Dr Imelda Voss had already done it for him. To stop a vote that would cancel her contract, she pushed Dray's score to 94 so the city would see a guilty man. When he died, she pushed Pell's to 97 so the city would see an answer. Quint only had to stand still while the machine pointed somewhere else. She was charged with tampering, and Surety was switched off.",
+    "Mr Ash saw a hood and let the app fill in the face. Superintendent Mott trusted a record that had been made perfect by hiding its failures. The crowd outside trusted Mott. None of them lied on purpose. Each of them handed their judgement to a number, and the number had been told what to say.",
+    "Surety promised certainty without a trial: no questions, no answers, no doubt. That is exactly what the Gavel believed he had, and exactly what Harrowmere had sworn never to allow again. A number cannot be cross-examined. Evidence can. Reasonable doubt is not a flaw in justice. It is the part a machine cannot do for you.",
+  ],
+};

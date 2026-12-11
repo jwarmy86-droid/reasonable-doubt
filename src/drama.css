@@ -1,0 +1,14 @@
+/* Courtroom drama: a short, small screen shake on a successful contradiction (see src/drama.js applyShake). */
+@keyframes rd-shake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-4px, 1px); }
+  30% { transform: translate(4px, -1px); }
+  45% { transform: translate(-3px, 0); }
+  60% { transform: translate(3px, 1px); }
+  75% { transform: translate(-1px, 0); }
+}
+.shake { animation: rd-shake 350ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shake { animation: none; }
+}

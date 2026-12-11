@@ -1,0 +1,631 @@
+/* DARK THEME (Death Note mood). All colours live in these tokens; change them here only.
+   Contrast (WCAG ratio, AA needs 4.5 text / 3 large+UI):
+   ink #f2efe8 on bg #0a0a0c 17.2, on panel #17171b 15.6 | muted #b9b4aa on panel 8.7
+   red text #ff5c68 on bg 6.6, on panel 5.9 | white on red #b3121f 6.9, on hover red #d1202f 5.3
+   focus ring #ffe14d on bg 15.2, on red 5.3 | ink on plate #7a0d16 9.6 | good #7be08a on panel 11.0
+   Decorative-only borders (#7a0d16 on bg 1.8) never carry meaning; interactive borders use --accent-hi (>= 3:1). */
+:root {
+  --bg:#0a0a0c; --surface:#101013; --panel:#17171b; --panel-2:#1f1f24;
+  --ink:#f2efe8; --muted:#b9b4aa;
+  --accent:#b3121f; --accent-hi:#d1202f; --accent-deep:#7a0d16; --accent-text:#ff5c68;
+  --bad:#ff6b75; --good:#7be08a; --focus:#ffe14d;
+  --frame:#7a0d16; --neutral:#1a1a1f; --line:#2c2c33;
+  --shadow:6px 6px 0 #000;
+  --title-font:'Cormorant Garamond','Playfair Display','Didot','Bodoni MT',Georgia,'Times New Roman',serif;
+  --body-font:Georgia,'Times New Roman',serif;
+}
+/* Reading options (src/textsize.js): every size here is rem, so scaling the root font scales the whole game. */
+html { --text-scale:1; --line-body:1.45; --line-dialogue:1.45; font-size:calc(100% * var(--text-scale)); }
+html[data-textsize="large"] { --text-scale:1.2; }
+html[data-textsize="largest"] { --text-scale:1.4; }
+html[data-spacing="wide"] { --line-body:1.8; --line-dialogue:1.85; }
+* { box-sizing: border-box; }
+html, body { height:100%; }
+body { margin:0; background:radial-gradient(ellipse at 50% -10%, #1b1114 0%, var(--bg) 60%) fixed; color:var(--ink); font:1.125rem/var(--line-body) var(--body-font); }
+/* Ink / paper grain: a tiny inline SVG noise layer over everything, very faint, never blocks clicks. */
+body::after { content:""; position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.07; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+#app { max-width:900px; margin:0 auto; height:100dvh; padding:8px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+h1,h2,h3 { font-family:var(--title-font); font-weight:700; margin:.1em 0; line-height:1.15; letter-spacing:.02em; }
+h1 { color:var(--ink); font-size:1.875rem; text-shadow:2px 2px 0 var(--accent-deep); text-transform:uppercase; letter-spacing:.06em; }
+h2 { color:var(--accent-text); font-size:1.375rem; }
+
+/* Every screen is one 100dvh grid: header / scrolling middle / footer, so nothing runs off the page. */
+.screen { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:8px; }
+.screen > .scroll { overflow-y:auto; min-height:0; padding:2px; }
+.panel { background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); border-left:4px solid var(--accent-deep); border-radius:4px; padding:12px 14px; margin:0 0 8px; box-shadow:4px 4px 0 #000; }
+.panel p { margin:.3em 0; }
+.who { color:var(--accent-text); font-weight:bold; }
+.hearts { letter-spacing:3px; color:var(--accent-hi); font-size:1.5rem; white-space:nowrap; text-shadow:0 0 6px #d1202f66, 1px 1px 0 #000; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.center { text-align:center; }
+
+button { font:inherit; font-size:1rem; min-height:44px; min-width:44px; padding:6px 14px; background:var(--surface); color:var(--ink);
+         border:2px solid var(--accent-hi); border-radius:3px; cursor:pointer; box-shadow:3px 3px 0 #000; }
+@media (hover:hover) { button:hover { background:#2a1114; border-color:var(--accent-text); } }   /* [touch] no sticky hover on touch screens */
+button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+button.primary { background:var(--accent); color:#fff; font-weight:bold; border-color:#e8404e; text-transform:uppercase; letter-spacing:.05em; }
+@media (hover:hover) { button.primary:hover { background:var(--accent-hi); } }
+button:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 6px #000; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+button.wide { width:100%; text-align:left; }
+.good { color:var(--good); } .bad { color:var(--bad); }
+.note { font-size:1rem; opacity:.8; }
+.notice { font-size:1rem; border-left:4px solid var(--accent-hi); padding-left:10px; margin:6px 0; color:var(--ink); }
+.tag { font-size:1rem; background:#8f0f1b; color:#fff; border-radius:2px; padding:1px 10px; text-transform:uppercase; letter-spacing:.08em; font-weight:bold; }
+
+/* Portraits: fixed 4:5 frame, neutral background, never a raw render. */
+.frame { display:block; aspect-ratio:4/5; overflow:hidden; border-radius:4px; border:2px solid var(--frame); background:var(--neutral); flex:none; box-shadow:4px 4px 0 #000; }
+.frame img { display:block; width:100%; height:100%; object-fit:cover; transform:scale(var(--zoom,1)); transform-origin:var(--origin,50% 50%); }
+.frame.big { height:110px; }
+.frame.sprite { height:160px; }
+.menu-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.menu-head .titles { flex:1 1 240px; }
+
+/* Visual novel court scene */
+.court { background:linear-gradient(180deg,#0a0a0c 0%,#15101a 55%,#1c1012 100%); border:1px solid var(--accent-deep); border-radius:6px; padding:8px;
+  grid-template-rows:auto var(--stage-h) minmax(0,1fr) auto auto; --stage-h:clamp(260px,42dvh,340px); position:relative; overflow:hidden; }
+/* Top bar: ONE named grid. Desktop: one row (title | hearts | controls). Phone: title on top, then
+   hearts and the three controls (Record, Menu, Sound) on one row. How to play lives in the Menu sheet. */
+.topbar { display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"title hearts controls"; align-items:center; gap:4px 10px; }
+.tb-title { grid-area:title; display:flex; align-items:center; gap:8px; min-width:0; }
+.topbar .case-title { margin:0; min-width:0; color:var(--ink); font-family:var(--title-font); font-weight:bold; font-size:1rem; line-height:1.25; letter-spacing:.04em;
+  text-transform:none; text-shadow:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.topbar .hearts { grid-area:hearts; }
+.tb-controls { grid-area:controls; display:flex; align-items:center; gap:6px; }
+.tb-controls button { padding:4px 10px; font-size:1rem; }
+@media (max-width:480px) {
+  .topbar { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"title title" "hearts controls"; }
+  .topbar .hearts { font-size:1.125rem; letter-spacing:1px; }
+  .tb-controls { justify-content:flex-end; gap:4px; }
+  .tb-controls button { padding:4px 8px; box-shadow:2px 2px 0 #000; }
+}
+.stagebox { position:relative; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.sprites { display:flex; justify-content:center; align-items:flex-end; gap:14px; }
+.witness-card { text-align:center; line-height:1.25; }
+.witness-card .name { font-weight:bold; color:var(--ink); display:block; }
+.witness-card .role { display:block; font-size:1rem; opacity:.85; }
+/* The box itself never clips (so the name plate can sit on its top edge); only .text scrolls. */
+.dialogue { display:flex; flex-direction:column; min-height:0; max-height:min(calc(100% - 22px),280px); position:relative; background:#060608f2; border:2px solid var(--ink); border-radius:4px; box-shadow:5px 5px 0 #000, 0 0 0 1px var(--accent-deep); padding:12px 14px; margin-top:22px; min-height:76px; }
+.dialogue.has-plate { padding-top:24px; }
+.dialogue .text { flex:1 1 auto; min-height:0; overflow-y:auto; }
+.dialogue .plate { position:absolute; top:-16px; z-index:1; max-width:calc(100% - 24px); left:12px; background:var(--accent-deep); color:var(--ink); border:2px solid var(--ink); border-radius:2px; padding:0 12px; box-shadow:2px 2px 0 #000; font-weight:bold; font-size:1rem; line-height:1.625rem; }
+.dialogue .text { font-size:1.1875rem; line-height:var(--line-dialogue); }
+.dialogue .quote { display:block; opacity:.8; font-style:italic; margin-bottom:4px; }
+.controls { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.cass-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.cass-row button { font-size:1rem; border-color:var(--accent-deep); }
+.cass-row button:disabled { border-color:var(--line); }
+
+/* Dialogs / banner */
+.banner { position:absolute; inset:52px 8px 120px 8px; z-index:4; background:#08080af5; border:2px solid var(--accent-hi); border-radius:4px; box-shadow:6px 6px 0 #000; padding:10px 14px; overflow-y:auto; }
+.banner h2 { margin-top:0; }
+.banner ul { margin:.3em 0; padding-left:20px; }
+.overlay { position:fixed; inset:0; z-index:20; background:#000d; display:flex; align-items:center; justify-content:center; padding:10px; }
+.dialog { background:var(--panel); border:2px solid var(--accent-hi); border-radius:4px; box-shadow:8px 8px 0 #000; padding:14px 16px; max-width:640px; max-height:100%; overflow-y:auto; }
+.dialog dt { color:var(--accent-text); font-weight:bold; margin-top:6px; }
+.dialog dd { margin:0 0 4px; }
+
+/* Flash: crimson shout over an ink splatter (radial blobs, CSS only). */
+.flash { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:5; pointer-events:none;
+  font:900 clamp(40px,12vw,104px)/1 var(--title-font); text-transform:uppercase; letter-spacing:.04em; color:var(--ink);
+  -webkit-text-stroke:2px #000; text-shadow:0 0 18px var(--accent-hi), 5px 5px 0 var(--accent-deep), 7px 7px 0 #000; animation:pop 1s ease-out forwards; background:#000a; }
+.flash::before { content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse 42% 30% at 50% 50%,#b3121f 0 62%,#0000 64%),
+    radial-gradient(circle at 24% 38%,#b3121f 0 5%,#0000 5.5%), radial-gradient(circle at 78% 30%,#d1202f 0 4%,#0000 4.5%),
+    radial-gradient(circle at 70% 70%,#b3121f 0 6%,#0000 6.5%), radial-gradient(circle at 18% 72%,#7a0d16 0 3.5%,#0000 4%),
+    radial-gradient(circle at 88% 58%,#b3121f 0 2.5%,#0000 3%), radial-gradient(circle at 40% 18%,#7a0d16 0 3%,#0000 3.5%),
+    radial-gradient(circle at 55% 86%,#d1202f 0 3%,#0000 3.5%), radial-gradient(ellipse 60% 44% at 50% 50%,#7a0d16aa 0 60%,#0000 72%); }
+.flash.hold::before { filter:saturate(.8) brightness(.75); }
+@keyframes pop { 0%{transform:scale(.3) rotate(-6deg);opacity:0} 15%{transform:scale(1.2) rotate(2deg);opacity:1} 30%{transform:scale(1)} 80%{opacity:1} 100%{opacity:0;transform:scale(1.05)} }
+@media (prefers-reduced-motion: reduce) { .flash { animation:none; opacity:.95; } button:active { transform:none; } }
+
+@media (max-height:700px) { .frame.big { height:80px; } h1 { font-size:1.375rem; } }
+@media (max-width:480px) { .controls button { padding:6px 4px; } .dialogue .text { font-size:1.125rem; } }
+.dram { display:inline-block; margin-left:8px; padding:0 8px; border:1px solid currentColor; border-radius:10px; font-size:0.75rem; font-style:normal; font-weight:bold; letter-spacing:.04em; text-transform:uppercase; opacity:.85; vertical-align:middle; }
+
+/* Flow screens (warning, record): header, card area, actions stacked from the top; the card area only grows as
+   tall as its content and scrolls inside itself when long, so the actions sit right under the card. */
+.screen.flow { display:flex; flex-direction:column; justify-content:flex-start; gap:8px; }
+.screen.flow > .scroll { flex:0 1 auto; min-height:0; }
+.screen.flow > footer { flex:none; }
+.screen.flow > .scroll > .panel:last-child { margin-bottom:2px; }
+
+/* Menu */
+.hero { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,32px); height:clamp(120px,26dvh,210px); background:radial-gradient(ellipse at 50% 120%,#4a0a12 0%,#14090c 55%,#0a0a0c 100%); border:1px solid var(--accent-deep); border-bottom:3px solid var(--accent); border-radius:4px; padding:6px 12px; box-shadow:6px 6px 0 #000; }
+.hero .hero-img { filter:brightness(.92); }
+.hero .hero-img { height:100%; width:auto; min-width:0; max-width:30%; object-fit:contain; }
+.hero .titles { text-align:center; flex:0 1 auto; }
+.hero h1 { font-size:clamp(26px,4.4vw,40px); }
+.track { margin:0 0 6px; }
+.track-head { margin:4px 0 6px; font-size:1rem; }
+.tag.play-first { background:var(--ink); color:#0a0a0c; }
+.panel.featured { border:2px solid var(--accent-hi); border-left-width:6px; }
+.panel.featured h2 { font-size:1.375rem; }
+.sub { font-size:1rem; }
+.case-row { display:flex; align-items:center; gap:12px; min-height:56px; padding:6px 12px; margin:0 0 6px; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent-deep); border-radius:4px; box-shadow:3px 3px 0 #000; }
+.case-row .case-text { flex:1 1 auto; min-width:0; }
+.case-row h3 { margin:0; font-size:1.25rem; color:var(--ink); line-height:1.25; }
+.case-row button { flex:none; }
+@media (max-height:700px) { .hero { height:clamp(100px,22dvh,160px); } }
+
+/* Stage: named slots over a background image. The stage is a grid row of constant height (--stage-h on .court),
+   so it never changes with the text box. Slots are placed by edge, so nothing shifts when art changes. */
+.stagebox { display:block; height:100%; border:1px solid var(--accent-deep); border-radius:6px; background-color:#0d0d10; box-shadow:0 0 0 1px #000, 0 0 14px #b3121f66; background-position:center; background-size:cover; background-repeat:no-repeat; }
+.stagebox::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%,#0000 20%,#000000e6 100%),linear-gradient(180deg,#0a0a0cb3,#2a050a99); opacity:0; }
+.stagebox.has-bg::before { opacity:1; }
+.stagebox .slot { position:absolute; z-index:1; }
+.slot.caption { top:4px; left:50%; transform:translateX(-50%); width:min(70%,420px); height:46px; padding:0 12px; overflow:hidden; background:#060608e6; border:1px solid var(--accent-deep); border-radius:3px; z-index:2; }
+.slot.caption .name, .slot.caption .role { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1rem; line-height:1.375rem; }
+.slot.caption .role { font-size:1rem; line-height:1.375rem; }
+/* The plate also carries class "caption", and history.css styles .caption as a yellow comic caption with dark #111
+   text. Its background is overridden above but its colour leaked into the subtitle (dark on dark). Set both
+   colours here: name ink (17:1), subtitle muted #b9b4aa (about 9:1 on the plate, still over 8:1 if a bright
+   background shows through its 10% transparency). */
+.slot.caption { color:var(--ink); }
+.slot.caption .role { color:var(--muted); }
+.slot.witness { bottom:0; left:50%; transform:translateX(-50%); height:85%; width:50%; display:flex; align-items:flex-end; justify-content:center; }
+.slot.witness .bust-img, .slot.witness .bust-svg { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:50% 100%; }
+.slot.player, .slot.companion { bottom:6px; width:96px; height:96px; z-index:3; }
+.slot.player { left:6px; } .slot.companion { right:6px; }
+.slot .frame.sprite { height:96px; width:96px; aspect-ratio:1; position:relative; background:#1a1a1f; }
+.frame.stack img.expr { position:absolute; inset:0; opacity:0; transition:opacity .12s linear; }
+.frame.stack img.expr.on { opacity:1; }
+.slot.companion.bounce .frame { animation:bounce .45s ease-out; }
+@keyframes bounce { 0%{transform:translateY(0)} 30%{transform:translateY(-12px)} 60%{transform:translateY(0)} 80%{transform:translateY(-4px)} 100%{transform:translateY(0)} }
+@media (prefers-reduced-motion: reduce) { .frame.stack img.expr { transition:none; } .slot.companion.bounce .frame { animation:none; } }
+
+/* Code-drawn silhouette bust: recolour the old gold strokes to the red accent. */
+.bust-svg path, .bust-svg ellipse { stroke:var(--accent-hi); }
+.bust-svg text { fill:var(--ink); }
+/* Stage rim light: a thin crimson edge along the bottom and sides, plus inner shadow (the vignette is .stagebox::before). */
+.stagebox::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; border-radius:6px; box-shadow:inset 0 -3px 0 #d1202f99, inset 0 0 0 1px #d1202f55; }
+.dram { color:var(--ink); border-color:var(--accent-hi); background:#8f0f1b55; opacity:1; font-size:1rem; }
+.banner h2, .dialog h2 { text-shadow:1px 1px 0 #000; }
+
+/* Evidence icons: fixed 64px box beside the text (decorative; the name is text). */
+.ev-item { display:flex; gap:12px; align-items:flex-start; }
+.ev-icon { flex:none; display:block; width:64px; height:64px; border-radius:5px; overflow:hidden; background:#101013; }
+.ev-icon-svg, .ev-icon-img { display:block; width:64px; height:64px; object-fit:cover; }
+.ev-body { flex:1 1 auto; min-width:0; }
+
+/* ---- QA round 1 fixes ---- */
+/* Menu: the whole menu is one page-level scroll region so every case is reachable; a fade marks "more below". */
+.screen.menu { display:block; overflow-y:auto; overflow-x:hidden; padding:0 2px; }
+.screen.menu > header { margin-bottom:8px; }
+.screen.menu > .scroll { overflow:visible; padding:2px; }
+.screen.menu > footer { padding-bottom:8px; }
+.menu-fade { position:sticky; bottom:0; height:34px; margin-top:-34px; pointer-events:none; background:linear-gradient(180deg,#0a0a0c00,var(--bg) 90%); }
+.hero .count { margin-top:2px; color:var(--accent-text); }
+
+/* Flow screens (warning, verdict, end): heading with room, portrait beside the card, buttons right under the card. */
+.screen.flow > header { padding:14px 6px 6px; border-bottom:2px solid var(--accent-deep); }
+.screen.flow > header h1 { margin:0; }
+.screen.flow > header .note { margin:6px 0 0; }
+.flow-body { flex:0 1 auto; min-height:0; display:flex; gap:16px; align-items:stretch; padding-top:6px; }
+.flow-art { flex:none; align-self:flex-start; }
+.flow-art .frame, .flow-art .frame.sprite { height:200px; width:160px; aspect-ratio:4/5; position:relative; }
+.flow-art .frame.judge { height:200px; }
+.flow-main { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:10px; min-height:0; }
+.flow-main > .scroll { overflow-y:auto; flex:0 1 auto; min-height:0; padding:2px 4px 2px 2px; }
+.flow-main > footer { flex:none; }
+.flow-main .panel { border-left-width:6px; }
+.verdict-card .row { margin-top:10px; }
+.tag.result { display:inline-block; margin-top:8px; background:#14140f; border:1px solid currentColor; padding:2px 12px; }
+.tag.result.win { color:var(--good); } .tag.result.partial { color:#f0c46a; } .tag.result.lose { color:var(--bad); }
+.end-card.win { border-left-color:#2e8c3d; } .end-card.partial { border-left-color:#b8892b; } .end-card.lose { border-left-color:var(--accent-hi); }
+.end-card h2 { margin-top:12px; }
+
+/* Court: longer name plate, "more" cue, explain card. */
+.slot.caption { height:auto; min-height:46px; width:min(88%,520px); padding:2px 12px; }
+.slot.caption .name, .slot.caption .role { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; line-height:1.375rem; }
+.slot.caption .role { opacity:1; }   /* full opacity: the muted colour already sets it apart from the name */
+.dialogue.more::after { content:"\25BC  more"; position:absolute; left:2px; right:2px; bottom:2px; height:26px; box-sizing:border-box; padding:3px 12px 0 0; line-height:1.25rem; text-align:right; font-size:1rem; color:var(--accent-text); font-weight:bold; pointer-events:none; border-radius:0 0 3px 3px;
+  background:linear-gradient(180deg,#06060800,#060608f2 40%); }
+/* The cue sits in bottom padding that is reserved only while .more is on, so it never covers the last visible line. */
+.dialogue.more { padding-bottom:30px; }
+.dialogue.explain { border-color:var(--good); box-shadow:5px 5px 0 #000, 0 0 0 1px #2e8c3d; background:#0b1a0f; max-height:none; height:calc(100% - 22px); }
+.dialogue.explain .plate { background:#14401f; border-color:var(--good); color:#fff; }
+.dialogue.explain .text { color:var(--ink); }
+
+@media (max-width:480px) {
+  .court { --stage-h:clamp(190px,30dvh,250px); }
+  .slot.caption { width:94%; }
+  .dialogue .plate { white-space:normal; line-height:1.25rem; padding:2px 10px; top:-22px; }
+  .dialogue.has-plate { padding-top:28px; }
+  .flow-body { gap:10px; }
+  .flow-art .frame, .flow-art .frame.sprite, .flow-art .frame.judge { height:96px; width:77px; }
+  .screen.flow > header { padding-top:8px; }
+}
+.court.holding { grid-template-rows:auto var(--stage-h) auto auto; align-content:start; }
+.court.holding .dialogue.explain { height:auto; min-height:90px; max-height:none; }
+@media (max-width:480px) { .court { --stage-h:clamp(200px,31dvh,250px); } .slot.witness { height:70%; } }
+
+/* ---- QA round 3 fixes ---- */
+/* Shout lives inside the stage (never over the dialogue or its name plate), is lighter and shorter. */
+.stagebox .flash { inset:0; z-index:2; background:#0007; font-size:clamp(34px,9vw,68px); animation:pop .7s ease-out forwards; }
+.slot.caption { z-index:3; }
+@media (prefers-reduced-motion: reduce) { .stagebox .flash { animation:none; opacity:.95; } }
+
+/* Tutorial: the card sits inside the scrolling middle area (.mid, with the dialogue), never in an extra grid row,
+   and the stage shrinks while it is shown, so the whole court screen still fits in 100dvh. */
+.mid { display:flex; flex-direction:column; gap:6px; min-height:0; }
+.mid > .dialogue { flex:0 1 auto; }
+.court.tut { --stage-h:clamp(120px,22dvh,280px); }
+.court.tut .mid { contain:size; overflow-y:auto; overflow-x:hidden; padding-right:2px; }
+.court.tut .mid > .dialogue { flex:none; max-height:none; }
+.court.tut .mid > .dialogue .text { overflow:visible; }
+.banner { position:static; inset:auto; z-index:auto; padding:6px 10px; overflow:visible; max-height:none; flex:none; }
+.banner .guide-step { margin:6px 0 0; color:var(--ink); }
+.banner .guide-step strong { color:var(--accent-text); }
+.banner-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.banner-head h2 { margin:0; font-size:1.125rem; }
+.banner-head .row { margin:0; flex-wrap:nowrap; }
+.banner ul { margin:4px 0 0; padding-left:18px; }
+
+/* Continue: full width directly under the explain card, no stretched band. */
+.court.holding .controls { grid-template-columns:1fr; }
+.court.holding { align-content:start; }
+
+/* Paragraph spacing in the end card and epilogue. */
+.end-card p { margin:0 0 .85em; }
+.end-card p.epi { margin:0 0 1em; line-height:1.5; }
+.end-card h2 { margin:16px 0 8px; }
+.end-card > p:last-child { margin-bottom:.2em; }
+
+/* ---- QA round 8: skip link, scroll cue on flow cards, contrast, motion ---- */
+/* Large text (200% zoom): the court screen grows past the viewport and #app scrolls, instead of clipping the dialogue. */
+#app { overflow-y:auto; overflow-x:hidden; }
+.screen.court { height:auto; min-height:100%; grid-template-rows:auto var(--stage-h) minmax(7rem,1fr) auto auto; }
+.court.holding { grid-template-rows:auto var(--stage-h) auto auto; }
+/* Normal viewports (not 200% zoom, which drops below 600px tall): cap the court at the viewport so the Cass row
+   and its bottom border are never cut off; the dialogue row shrinks and its text scrolls with the "more" cue. */
+@media (min-height:600px) and (min-width:601px) { .screen.court:not(.holding) { height:100%; min-height:0; } .screen.court:not(.holding):not(.tut) .mid { min-height:0; overflow:hidden; } }
+.slot.caption .name, .slot.caption .role { display:block; -webkit-line-clamp:unset; line-clamp:none; }
+.slot.caption { max-height:75%; overflow-y:auto; }
+.skip { position:absolute; left:-9999px; top:4px; z-index:30; padding:8px 14px; background:var(--ink); color:#0a0a0c; font-weight:bold; border:3px solid var(--focus); border-radius:3px; text-decoration:none; }
+.skip:focus { left:8px; }
+
+.scrollwrap { position:relative; display:flex; flex-direction:column; min-height:0; flex:0 1 auto; }
+.scrollwrap > .scroll { flex:1 1 auto; min-height:0; overflow-y:auto; }
+.screen:not(.flow) > .scrollwrap { flex:1 1 auto; }
+.scrollwrap.more::after { content:"\25BC  more"; position:absolute; left:2px; right:2px; bottom:2px; height:38px; padding:14px 14px 0 0; text-align:right; font-size:1rem; color:var(--accent-text); font-weight:bold; pointer-events:none;
+  background:linear-gradient(180deg,#17171b00,#17171bf2 70%); }
+.end-card .hint { color:var(--good); font-size:1.05em; }
+.end-card .wrong { opacity:.9; font-size:1rem; }
+
+/* Higher contrast: solid light borders, no ink grain, no vignette or glow. */
+@media (prefers-contrast: more) {
+  :root { --line:#f2efe8; --frame:#f2efe8; --accent-deep:#f2efe8; --muted:#fff; }
+  body::after, .stagebox::before, .stagebox::after, .menu-fade { display:none; }
+  .panel, .case-row, .dialog, .banner { border:2px solid var(--ink); }
+  button { border-color:var(--ink); }
+  button:disabled { opacity:1; color:#cfcac0; border-style:dashed; }
+  .stagebox { box-shadow:none; border:2px solid var(--ink); }
+  .slot.caption { background:#000; border-color:var(--ink); }
+  .flash::before { display:none; }
+}
+
+/* Reduced motion: no transitions, animations or smooth scrolling anywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+
+/* ---- Draft notices; phone top bar keeps 16px text by wrapping controls onto two rows ---- */
+.draft-badge, .draft-tag { display:inline-block; border:1px solid var(--bad); color:var(--bad); font-size:.8125rem; font-weight:bold; letter-spacing:.06em; line-height:1.2; padding:1px 6px; border-radius:3px; vertical-align:middle; text-transform:uppercase; white-space:nowrap; }
+.draft-tag { margin-left:8px; }
+.draft-banner { margin:0 0 10px; padding:6px 10px; border:1px solid var(--bad); border-radius:4px; color:var(--ink); font-weight:bold; }
+@media (max-width:480px) {
+  .court { --stage-h:clamp(170px,26dvh,220px); }
+  .draft-tag { margin-left:0; flex:none; }
+}
+/* ---- RC1: progress badges, statement line + nudge, Cass alert pose, verdict recap, phone flow cards ---- */
+/* Menu badge for the best result reached (src/progress.js). 16px text; colour plus the word carries the meaning. */
+.progress-badge { display:inline-block; font-family:var(--body-font); font-size:1rem; font-weight:bold; line-height:1.2; letter-spacing:.04em; padding:1px 8px; border:1px solid currentColor; border-radius:3px; vertical-align:middle; white-space:nowrap; background:#0a0a0c; }
+.progress-badge.win { color:var(--good); }
+.progress-badge.partial { color:#f0c46a; }
+.progress-badge.lose { color:var(--bad); }
+
+/* The statement stays on screen above replies; the nudge points new players at Next. */
+.dialogue .stmt-line { flex:none; font-size:1rem; color:var(--muted); font-style:italic; margin:0 0 6px; padding-bottom:4px; border-bottom:1px solid var(--line); overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; }
+.dialogue .stmt-line .stmt-n { font-style:normal; font-weight:bold; color:var(--accent-text); }
+.dialogue .stmt-line.full { display:block; -webkit-line-clamp:unset; line-clamp:none; overflow:visible; }   /* under the case intro: statement 1 in full */
+.dialogue .nudge { flex:none; font-size:1rem; color:var(--focus); margin:0 0 6px; }
+
+/* Cass alert pose: overlay crossfades in (<= 150 ms); the goofy base only fades once the alert image has loaded. */
+.cass-frame img.alert { position:absolute; inset:0; opacity:0; transition:opacity .15s linear; }
+.cass-frame img.base { transition:opacity .15s linear; }
+.cass-frame.alerting img.alert { opacity:1; }
+.cass-frame.alerting.ready img.base { opacity:0; }
+@media (prefers-reduced-motion: reduce) { .cass-frame img.alert, .cass-frame img.base { transition:none; } }
+
+/* Verdict: recap of the exposed contradictions, one explanation line under each option, block centred. */
+.screen.verdict .flow-body { justify-content:center; }
+.screen.verdict .flow-main { flex:0 1 720px; }
+.verdict-recap ul { margin:6px 0 0; padding-left:20px; }
+.verdict-recap li { margin:0 0 6px; font-size:1rem; }
+.verdict-recap .by { display:block; color:var(--good); }
+.verdict-card .opt { margin-top:10px; }
+.verdict-card .opt-note { margin:4px 0 0 4px; font-size:1rem; color:var(--muted); }
+
+/* Phone: warning / verdict / end cards stack the portrait above the text so the text gets the full width. */
+@media (max-width:480px) {
+  .flow-body { display:grid; grid-template-columns:1fr; gap:8px; }
+  .flow-art { justify-self:center; }
+  .flow-art .frame, .flow-art .frame.sprite, .flow-art .frame.judge { height:80px; width:64px; }
+  .scrollwrap.more::after { height:28px; padding-top:8px; }
+}
+
+/* Witness break line on a correct present: an italic gasp above the explain text. */
+.dialogue .break-line { display:block; color:var(--muted); margin:0 0 6px; }
+
+/* End screen recap: compact list of the contradictions the player proved. */
+.end-card .recap-count { margin:0 0 6px; font-size:1rem; color:var(--muted); }
+.end-card ul.recap { margin:0 0 4px; padding-left:20px; }
+.end-card ul.recap li { margin:0 0 4px; font-size:1rem; line-height:1.4; }
+
+/* Text speed: one segmented row (Slow / Normal / Fast / Instant) in the How to play dialog. */
+.dialog .speed { margin:10px 0 8px; }
+.dialog .speed-label { display:block; font-weight:bold; color:var(--accent-text); margin-bottom:4px; }
+.dialog .speed-opts { display:flex; flex-wrap:wrap; gap:6px; }
+.dialog .speed-opts button[aria-pressed="true"] { background:var(--accent-deep); border-color:var(--ink); font-weight:bold; }
+
+/* case file */
+/* Case file screen (src/casefile.js): People / Timeline / Notes tabs, one scrolling panel, Back in the footer. */
+.screen.casefile > header { display:flex; flex-direction:column; gap:2px; }
+/* UX/UI nit: keep Back pinned at the bottom even on short tabs (Notes, Timeline). */
+.screen.casefile { height:100%; display:flex; flex-direction:column; }
+.screen.casefile > .scrollwrap { flex:1 1 auto; min-height:0; }
+.casefile #cf-title:focus { outline:none; }
+.casefile #cf-title:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.cf-tabs { margin-top:8px; flex-wrap:nowrap; }
+.cf-tabs button { flex:1 1 0; min-width:0; }
+.cf-tabs button[aria-pressed="true"] { background:var(--accent-deep); border-color:var(--ink); font-weight:bold; }
+.cf-body h2 { margin:0 0 6px; }
+.cf-body .cf-sub { color:var(--muted); font-size:1rem; text-transform:uppercase; letter-spacing:.08em; margin:12px 0 6px; }
+.cf-people { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px; }
+.cf-card { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:8px; }
+.cf-bust { flex:none; width:72px; height:90px; overflow:hidden; border:2px solid var(--frame); border-radius:4px; background:var(--neutral); }
+.cf-bust > img, .cf-bust > svg { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%; }
+.cf-bust > .frame { width:100%; height:100%; border:0; border-radius:0; box-shadow:none; aspect-ratio:auto; }
+.cf-who { min-width:0; }
+.cf-who h3 { margin:0; font-size:1.125rem; color:var(--ink); }
+.cf-who p { margin:2px 0 0; font-size:1rem; }
+.cf-role { color:var(--muted); }
+.cf-meta { color:var(--ink); }
+.cf-status { display:inline-block; font-weight:bold; padding:0 6px; border:1px solid currentColor; border-radius:2px; margin-right:4px; }
+.cf-status.done { color:var(--good); } .cf-status.now { color:var(--focus); } .cf-status.later { color:var(--muted); }
+.cf-exposed { white-space:nowrap; }
+.cf-timeline { margin:6px 0 0 6px; padding-left:0; list-style:none; border-left:3px solid var(--accent-hi); }
+.cf-timeline li { position:relative; padding:4px 0 8px 16px; font-size:1rem; }
+.cf-timeline li::before { content:""; position:absolute; left:-8px; top:10px; width:11px; height:11px; border-radius:50%; background:var(--accent-hi); border:2px solid var(--bg); }
+.cf-when { display:block; color:var(--accent-text); font-weight:bold; }
+/* [notes] pins and notes */
+.pin-btn { min-height:44px; min-width:44px; }
+.pin-btn[aria-pressed="true"] { background:var(--surface); color:var(--ink); border-color:var(--good); font-weight:bold; }
+/* On the court the Pin sits on the top edge of the text box (right of the name plate): it takes no height from the statement. */
+.dialogue .pin-stmt { position:absolute; top:-22px; right:8px; z-index:2; padding:4px 10px; background:#060608; }
+.dialogue:has(.pin-stmt) .plate { max-width:calc(100% - 120px); }
+.cf-pinlist { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.cf-pin-what { margin:0 0 4px; }
+.cf-pin-label { display:block; font-size:.9rem; color:var(--muted); }
+.cf-note { width:100%; box-sizing:border-box; min-height:44px; margin:4px 0 6px; font:inherit; padding:6px 10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:4px; }
+.cf-count { color:var(--muted); font-size:1rem; margin:0 0 6px; }
+.cf-notes { margin:0; padding-left:20px; }
+.cf-notes li { margin:0 0 6px; font-size:1rem; }
+/* Phones: the top-bar Case file button would crowd the controls; it lives in the Menu sheet instead. */
+@media (max-width:600px) { .tb-controls .tb-casefile { display:none; } .cf-people { grid-template-columns:1fr; } }
+
+/* Review with the aide (src/aide.js): secondary button in the Cass row and the Case file; the review is a
+   list of dialogue boxes with a small face beside each, Back pinned at the bottom. */
+.cass-row.has-aide { grid-template-columns:repeat(3,1fr) 1.4fr; }
+.cass-row .aide-btn { border-color:var(--line); }
+/* [aide] MD's offer to talk it through: ONE compact row overlaid on the bottom of the stage (the statement box keeps its room).
+   Two small secondary buttons (never the primary red: PRESS stays the only primary action), each at least 44px tall. */
+.aide-offer { position:absolute; left:4px; right:4px; bottom:4px; z-index:3; display:flex; align-items:center; gap:6px; flex-wrap:nowrap; padding:3px 6px; border:1px solid var(--line); border-radius:8px; background:rgba(6,6,8,.92); }
+.aide-offer p { margin:0; flex:1 1 auto; min-width:0; font-size:.8rem; line-height:1.2; }
+.aide-offer .row { display:flex; gap:6px; flex:none; }
+.aide-offer button { min-height:44px; min-width:44px; padding:2px 8px; font-size:.8rem; box-shadow:none; }
+.screen.aide { height:100%; display:flex; flex-direction:column; }
+.screen.aide > .scrollwrap { flex:1 1 auto; min-height:0; }
+.aide #aide-title:focus { outline:none; }
+.aide #aide-title:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.aide-lines { list-style:none; margin:0; padding:8px 4px 0 0; display:flex; flex-direction:column; gap:6px; max-width:900px; }
+.aide-line { display:flex; gap:12px; align-items:flex-end; }
+.aide-line.jeri { flex-direction:row-reverse; }
+.aide-face { flex:none; width:64px; height:80px; overflow:hidden; border:2px solid var(--frame); border-radius:4px; background:var(--neutral); }
+.aide-face > img, .aide-face > svg { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%; }
+.aide-face > .frame { width:100%; height:100%; border:0; border-radius:0; box-shadow:none; aspect-ratio:auto; }
+.aide-line .dialogue { flex:1 1 auto; min-width:0; max-height:none; min-height:0; margin-top:20px; }
+.aide-line .dialogue .text { font-size:1rem; overflow:visible; }
+.aide-line .dialogue.has-plate { padding:18px 12px 8px; }
+.aide-line .dialogue .plate { white-space:nowrap; line-height:1.5rem; padding:0 10px; top:-14px; }
+.aide-line.jeri .dialogue .plate { left:auto; right:12px; background:var(--surface); }
+@media (max-width:600px) { .cass-row.has-aide { grid-template-columns:repeat(4,1fr); gap:6px; } .cass-row.has-aide button { padding:4px 4px; line-height:1.15; } }   /* [resume] Review with MD stays visible on phones as a 4th column */
+@media (max-width:480px) { .aide-face { width:48px; height:60px; } .aide-line { gap:8px; } }
+/* [steady] Steady mode: hearts dimmed with a small label (wrong presents cost no hearts). */
+.hearts.steady { opacity:.55; }
+.hearts.steady .steady-tag { display:inline-block; margin-left:6px; padding:1px 6px; border:1px solid currentColor; border-radius:8px; font-size:.6875rem; letter-spacing:.04em; text-transform:uppercase; vertical-align:middle; text-shadow:none; }
+
+/* ===== [a11y] W21-B accessibility sweep (docs/A11Y_AUDIT.md). Enforced by test/a11y.test.js. ===== */
+/* Visible focus on every control type, not just buttons: links, the "Text version" summaries, checkboxes, selects, scroll regions. */
+a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible, [tabindex="0"]:focus-visible { outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 6px #000; }
+summary { min-height:44px; cursor:pointer; }
+/* Text size on the 18+ gate. */
+.gate-reading { margin:0 0 12px; }
+/* Windows high-contrast / forced colours: keep a real outline and real borders on the controls and exhibit cards. */
+@media (forced-colors: active) {
+  button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:3px solid Highlight; }
+  .ex-card, .ex-tag, button { border:2px solid ButtonText; }
+  .ex-bar { fill:CanvasText; }
+}
+.gate-reading .speed-label { display:block; font-weight:bold; color:var(--accent-text); margin-bottom:4px; }
+.gate-reading .speed-opts { display:flex; flex-wrap:wrap; gap:6px; }
+.gate-reading .speed-opts button { min-height:44px; min-width:44px; font-size:1rem; }
+.gate-reading .speed-opts button[aria-pressed="true"] { background:var(--accent-deep); border-color:var(--ink); font-weight:bold; }
+/* ===== end [a11y] ===== */
+
+/* [hints] W22-B */
+.cass-row.has-hint, .cass-row.has-hint.has-aide { grid-template-columns:repeat(3,1fr); }
+.cass-row .hint-btn { min-height:44px; border-color:var(--line); }
+/* [/hints] */
+/* ===== [phone] W22-A phone and touch pass (docs/PHONE_PASS.md). Enforced by test/phone.test.js. ===== */
+/* Nothing in a card, dialog, button or list may be wider than its box: long words and numbers wrap instead of pushing the page sideways. */
+.gate-card, .dialog, .ex-card, .cf-card, .case-row, .flow-main, .ev-body, .mode-card, .verdict-card { box-sizing:border-box; max-width:100%; min-width:0; overflow-wrap:anywhere; }
+.gate-card { width:min(560px, 100%); }
+.ex-list, .cf-people, .comic-cards { min-width:0; }
+.ex-list > *, .cf-people > * { min-width:0; }
+.cf-people { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); }
+/* Button labels wrap onto a second line instead of being cut off (the long "Aa Text size and speed" label). */
+button { white-space:normal; overflow-wrap:anywhere; line-height:1.25; text-align:center; max-width:100%; }
+/* The Text size dialog and gate row: every option is a full-width-capable 44px target that wraps. */
+.dialog .speed-opts button, .gate-reading .speed-opts button { min-height:44px; min-width:44px; flex:1 1 auto; }
+/* Case file tabs may wrap at Largest text rather than clip. */
+html[data-textsize="largest"] .cf-tabs, html[data-textsize="large"] .cf-tabs { flex-wrap:wrap; }
+.cf-tabs button { min-height:44px; }
+/* Tables, pre blocks and images never push the page wider. */
+img, svg, video, canvas { max-width:100%; }
+pre, table { max-width:100%; overflow-x:auto; }
+/* ===== end [phone] ===== */
+
+/* [notebook] W23-A Case-file notebook (src/notebook.js): "Found so far" list and the private note box. */
+.nb-found, .nb-note { margin-top:14px; }
+.nb-count { margin:4px 0; }
+.nb-row .cf-what { display:block; overflow-wrap:anywhere; }
+.nb-label { display:block; color:var(--muted); font-size:1rem; margin:0 0 6px; }
+.nb-text { display:block; width:100%; box-sizing:border-box; min-height:120px; font:inherit; padding:8px 10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:4px; resize:vertical; margin-bottom:8px; }
+.nb-text:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.nb-note button, .cf-pin .pin-btn { min-height:44px; min-width:44px; }
+.cf-pin-what, .cf-pin .cf-note { overflow-wrap:anywhere; max-width:100%; }
+
+/* [polish] W24-B: five Cass buttons (Bark, Fetch, Eyes, Hint, Review) wrap evenly instead of crowding at 375px. */
+.cass-row.has-hint, .cass-row.has-aide, .cass-row.has-hint.has-aide { grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); }
+.cass-row.has-hint button, .cass-row.has-aide button { min-height:44px; }
+/* end [polish] */
+
+/* [sound] W25-A: cue caption chip (shown only when sound or captions are on; static, no animation) */
+.sound-cap { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60; pointer-events:none; background:#060608f2; color:var(--ink,#fff); border:2px solid var(--accent-deep,#888); border-radius:4px; padding:2px 12px; font-size:1rem; font-style:italic; max-width:calc(100vw - 32px); text-align:center; overflow-wrap:anywhere; box-shadow:3px 3px 0 #000; }
+.sound-cap[hidden] { display:none; }
+
+/* [yourway] W26-A "Your way" review: collapsed list on the end screen (docs/YOURWAY.md) */
+.yourway { margin:12px 0 4px; }
+.yourway summary { padding:10px 0; font-weight:600; }
+.yourway .yw-body { padding:0 0 4px; }
+.yourway .yw-count { margin:0 0 6px; color:var(--muted); }
+.yourway h3 { margin:10px 0 4px; font-size:1rem; }
+.yourway ul.yw-list { margin:0; padding-left:20px; }
+.yourway ul.yw-list li { margin:0 0 6px; line-height:1.4; overflow-wrap:anywhere; }
+.yourway .by { display:block; color:var(--muted); }
+/* [guide] W26-B first-trial practice note: reuses .coach-tip from tutorial.css (44px buttons, rem text, so text size applies) */
+.guide-tip .coach-row button { min-width:44px; }
+.guide-tip .coach-n { text-transform:none; }
+@media (prefers-reduced-motion: reduce) { .guide-tip, .guide-tip * { animation:none !important; transition:none !important; } }
+
+/* [savecode] W27-A Save and load progress dialog */
+.sc-dialog { width:100%; box-sizing:border-box; }
+.sc-dialog .sc-label { display:block; margin:8px 0 4px; font-weight:bold; }
+.sc-dialog .sc-box { display:block; box-sizing:border-box; width:100%; max-width:100%; min-height:44px; font-family:monospace; font-size:1rem; padding:8px; background:var(--surface); color:var(--ink); border:2px solid var(--accent-hi); border-radius:4px; overflow-wrap:anywhere; word-break:break-all; resize:vertical; }
+.sc-dialog .sc-box:focus-visible, .sc-dialog .sc-file:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.sc-dialog .sc-file { display:block; box-sizing:border-box; max-width:100%; min-height:44px; padding:8px 0; font:inherit; font-size:1rem; color:var(--ink); }
+.sc-dialog .sc-preview { font-weight:bold; }
+.sc-dialog .speed-opts { margin-top:6px; }
+
+/* [menu] W29-A Continue shelf, settings/saves links near the top of the menu */
+.continue-shelf .shelf-head { margin:0 0 8px; font-size:1.25rem; }
+.continue-shelf .shelf-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.continue-shelf .shelf-item { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+.continue-shelf .shelf-text { flex:1 1 220px; min-width:0; overflow-wrap:anywhere; }
+.continue-shelf .shelf-title { font-weight:bold; }
+.continue-shelf .shelf-role { color:var(--muted); }
+.continue-shelf .shelf-sub { display:block; margin-top:2px; }
+.continue-shelf .shelf-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.continue-shelf .shelf-actions button { min-height:44px; min-width:44px; }
+.menu-tools { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+.menu-tools button { min-height:44px; }
+
+/* ===== [present] W32-A code and CSS presentation pass (src/stage.js, docs/PRESENTATION_PASS.md) ===== */
+/* Short opacity fades between screens and witnesses. Off under prefers-reduced-motion and the Motion setting. */
+@keyframes pr-fade { from { opacity:.0; } to { opacity:1; } }
+#app.pr-fade-screen { animation:pr-fade 240ms ease-out; }
+.slot.witness.pr-fade-witness > .bust-img, .slot.witness.pr-fade-witness > .bust-svg { animation:pr-fade 240ms ease-out; }
+/* The banner stays static (no pop) when motion is off; the words are also announced once in the live region. */
+html.mo-reduced .stagebox .flash { animation:none; opacity:.95; }
+/* Placeholder card for a witness with no portrait: code-drawn, same box as a portrait. */
+.slot.witness .bust-svg.pr-card { height:100%; width:auto; max-width:100%; }
+.bust-svg.pr-card path, .bust-svg.pr-card ellipse { stroke:none; }
+.bust-svg.pr-card text { fill:#f2efe8; }
+.bust-svg.pr-card text + text { fill:#d9c9a0; }
+@media (prefers-reduced-motion: reduce) {
+  #app.pr-fade-screen, .slot.witness.pr-fade-witness > .bust-img, .slot.witness.pr-fade-witness > .bust-svg { animation:none !important; }
+  .stagebox .flash { animation:none; opacity:.95; }
+}
+html.mo-reduced #app.pr-fade-screen, html.mo-reduced .slot.witness.pr-fade-witness > .bust-img, html.mo-reduced .slot.witness.pr-fade-witness > .bust-svg { animation:none !important; }
+/* ===== end [present] W32-A ===== */
+
+/* [sources] W33-C */
+.src-count { margin:0 0 8px; font-size:1rem; color:var(--muted); }
+.src-trail > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; padding:8px 0; }
+.src-trail > summary:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+.src-list { list-style:none; margin:8px 0; padding:0; }
+.src-item { padding:8px 0; border-top:1px solid var(--ink); }
+.src-who, .src-line, .src-flag { overflow-wrap:anywhere; word-break:break-word; margin:4px 0; }
+.src-invented { font-style:italic; }
+.src-label { color:var(--muted); }
+/* end [sources] W33-C */
+
+/* [secondlook] W40-A Compact offer on narrow or short screens; the verdict scroll area keeps bottom room so the footer (Save and exit) never covers a control. */
+.screen.verdict .scrollwrap > .scroll { padding-bottom:12px; scroll-padding-bottom:64px; }
+@media (max-width:480px), (max-height:700px) {
+  .second-offer { padding:8px 10px; margin-bottom:6px; }
+  .second-offer h2 { margin:0 0 2px; font-size:1.125rem; }
+  .second-offer p { margin:.15em 0; }
+  .second-offer .sl-extra { display:none; }
+  .second-offer .row { margin-top:6px; gap:6px; }
+  .second-offer .row button { flex:1 1 140px; padding:4px 8px; }
+  .screen.verdict .scrollwrap > .scroll { padding-bottom:56px; }
+}
+/* end [secondlook] W40-A */
+
+/* [coldopen] W45-B Optional scene walk: a header, one scrolling column (diagram or card, lines, observation) and a footer of plain buttons. No animation. */
+.coldopen-screen .co-head h1 { margin:0; font-size:1.25rem; }
+.coldopen-screen .co-head .note { margin:2px 0 0; }
+.coldopen-screen .co-fig, .coldopen-screen .co-card { margin:0 0 8px; }
+.coldopen-screen .panel { margin-bottom:8px; }
+.coldopen-screen .panel p { margin:.25em 0; }
+.coldopen-screen .co-foot { flex-wrap:wrap; gap:6px; }
+.coldopen-screen .co-foot button { flex:1 1 140px; min-height:44px; }
+.nb-cold { margin-top:12px; }
+/* end [coldopen] */
+
+/* [onboard] W51-C How this works card, session-length line, What you did not try cue. 44px targets, 1rem text, no motion. */
+.onboard-dialog { max-width:34rem; }
+.onboard-dialog h2:focus { outline:none; }
+.onboard-list { margin:8px 0; }
+.onboard-list dt { font-weight:bold; font-size:1rem; margin-top:8px; }
+.onboard-list dd { margin:0; font-size:1rem; line-height:1.4; }
+.onboard-dialog .row button, [data-onboard-open] { min-height:44px; min-width:44px; font-size:1rem; }
+.session-line { font-size:1rem; margin-top:2px; }
+.not-tried { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
+.not-tried h2 { font-size:1.1rem; margin:0 0 4px; }
+.not-tried-list { margin:6px 0 0; padding-left:1.2em; font-size:1rem; line-height:1.5; }
+@media (prefers-reduced-motion: reduce) { .onboard-dialog, .onboard-dialog * { animation:none !important; transition:none !important; } }
+/* end [onboard] */
+/* [howweknow] W51-B One short plain line under the recap. */
+.hwk { opacity:1; color:var(--muted); margin:8px 0; overflow-wrap:anywhere; word-break:break-word; }
+/* end [howweknow] W51-B */
+
+/* [voice] Speaker button on every text box: reads the box in each character's voice; tap again to stop. */
+.say-btn { position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; justify-content:center; padding:0; width:44px; height:44px; min-width:44px; min-height:44px;
+  background:#060608; color:var(--ink); border:2px solid var(--accent-hi); border-radius:50%; box-shadow:2px 2px 0 #000; cursor:pointer; }
+.dialogue > .say-btn { top:-24px; right:8px; }
+.say-btn:hover, .say-btn:focus-visible { background:var(--accent-deep); }
+.say-btn.on { background:var(--accent); color:#fff; }
+.say-btn .w1, .say-btn .w2 { opacity:.55; }
+.say-btn.on .w1 { animation:say-wave 1s infinite; }
+.say-btn.on .w2 { animation:say-wave 1s .25s infinite; }
+@keyframes say-wave { 0%,100% { opacity:.3; } 50% { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .say-btn.on .w1, .say-btn.on .w2 { animation:none; opacity:1; } }
+.dialogue:has(> .say-btn) .plate { max-width:calc(100% - 80px); }
+.dialogue:has(> .say-btn):has(> .pin-stmt) .plate { max-width:calc(100% - 180px); }
+.say-note { font-size:.9rem; margin:6px 0 0; }

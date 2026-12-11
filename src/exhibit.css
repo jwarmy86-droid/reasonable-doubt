@@ -1,0 +1,23 @@
+/* [exhibit] redacted exhibit cards. Dark evidence board; text >= 16px, AA contrast, no images of anyone. */
+.ex-section { margin-top:12px; }
+.ex-list { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.ex-card { background:#0d0d10; border:2px solid var(--frame); border-radius:4px; box-shadow:var(--shadow); padding:12px; color:var(--ink); }
+.ex-head { margin:0 0 6px; font-family:var(--body-font); font-size:1rem; line-height:1.4; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); }
+.ex-title { margin:0 0 8px; font-size:1rem; line-height:1.45; color:var(--muted); }
+.ex-block { display:block; width:100%; height:96px; border:1px solid var(--line); }
+.ex-page { fill:#2a2a30; }
+.ex-bar { fill:#000; }
+.ex-nr { margin:8px 0 10px; font-size:1rem; font-style:italic; color:var(--muted); }
+.ex-desc { border-top:1px solid var(--line); padding-top:8px; }
+.ex-label { margin:0 0 4px; font-size:1rem; color:var(--muted); }
+.ex-text { margin:0 0 8px; font-size:1rem; line-height:var(--line-body,1.45); }
+.ex-src { margin:0; font-size:1rem; line-height:1.5; }
+.ex-tag { display:inline-block; min-height:24px; padding:1px 8px; border:2px solid var(--ink); border-radius:3px; font-weight:bold; letter-spacing:.05em; }
+.ex-tag-disputed { border-style:dashed; border-color:var(--accent-text); color:var(--accent-text); }
+.ex-cite { color:var(--ink); overflow-wrap:anywhere; }
+/* [W4-F] tag on its own line; two columns from tablet width, an odd last card spans both. */
+.ex-src .ex-tag { display:block; width:fit-content; margin-bottom:4px; }
+@media (min-width:680px) {
+  .ex-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ex-list > .ex-card:last-child:nth-child(odd) { grid-column:1 / -1; }
+}

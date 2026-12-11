@@ -1,0 +1,141 @@
+/* [touch] Mobile-first layer (loaded last). Safe areas, dynamic viewport units, touch behaviour, phone landscape,
+   one-thumb footers and the evidence detail sheet. Everything here is additive: desktop keeps its look. */
+
+/* The page itself never scrolls, bounces or pull-to-refreshes; only the game's own scroll boxes do. */
+html, body { overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }   /* no 300 ms double-tap zoom wait; pinch zoom still works */
+body { overflow:hidden; height:100vh; height:100svh; height:100dvh; }
+/* Notches and home bars: the game keeps clear of them (env() is 0 on desktops). dvh: browser bars never hide the controls. */
+#app { height:100vh; height:100svh; height:100dvh; overscroll-behavior:contain;
+  padding:max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+#app * { overscroll-behavior:contain; }
+.overlay { padding:max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+
+/* Controls: no accidental selection or callouts on game buttons (body text stays selectable), instant taps. */
+button, [role="button"], .mode-card, .hotspot, summary { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+summary { min-height:44px; display:list-item; padding:10px 0; cursor:pointer; }
+/* Pressed state for every button (touch has no hover); hover colours only on devices that really hover. */
+button:not(:disabled):active { background:#3a141a; border-color:var(--accent-text); }
+button.primary:not(:disabled):active { background:var(--accent-deep); }
+/* (style.css keeps the base button hover inside @media (hover:hover), so touch screens never get a sticky hover.) */
+/* Small labels that were under 16px. */
+.draft-badge, .draft-tag { font-size:1rem; }
+.dram { font-size:1rem; }
+
+/* Dialogue: tap to advance, swipe left / right for Next / Prev. pan-y keeps vertical scrolling of long text native. */
+/* touch-action is not inherited and a scroll box (.text) restarts the chain, so every layer says pan-y. */
+@media (pointer:coarse) { .screen.court .dialogue { cursor:pointer; } }   /* taps advance on touch only; a mouse selects text as before */
+.screen.court .dialogue, .screen.court .dialogue *, .intro-stage, .intro-stage * { touch-action:pan-y; }
+.dialogue .text, .panel, .evd-desc { -webkit-user-select:text; user-select:text; }
+
+/* Court Record: the icon is a button that opens the detail sheet; the whole card is tappable / long-pressable. */
+.ev-item[data-ev] { -webkit-touch-callout:none; }
+@media (pointer:coarse) { .ev-item[data-ev] { cursor:pointer; } }
+.ev-item img { -webkit-touch-callout:none; -webkit-user-drag:none; }
+button.ev-zoom { flex:none; padding:0; border:2px solid var(--line); background:#101013; border-radius:6px; box-shadow:2px 2px 0 #000; min-width:0; line-height:0; }
+button.ev-zoom:hover { background:#101013; }
+button.ev-zoom .ev-icon { border-radius:4px; }
+.evd { width:min(520px, 100%); text-align:center; }
+.evd-art { display:flex; justify-content:center; margin:2px 0 10px; }
+.evd-art .ev-icon, .evd-art .ev-icon-svg, .evd-art .ev-icon-img { width:min(62vw, 46dvh, 260px); height:min(62vw, 46dvh, 260px); }
+.evd h2 { margin:0 0 6px; }
+.evd-desc { text-align:left; margin:0 0 6px; }
+.evd-actions { justify-content:center; }
+.evd-actions button { flex:1 1 140px; }
+
+/* Phones (portrait): primary actions sit at the bottom, in thumb reach, and footer buttons are big and share the row. */
+@media (max-width:600px) {
+  .screen.flow > footer.row, .flow-main > footer.row, .screen > footer.row, .intro-foot { gap:8px; }
+  .screen.flow > footer.row > button, .flow-main > footer.row > button, .screen > footer.row > button { flex:1 1 140px; min-height:48px; }
+  .dialog .row > button { flex:1 1 140px; min-height:48px; }
+  .controls button, .cass-row button { min-height:48px; }
+  .tb-controls button { min-height:44px; }
+}
+@media (max-width:600px) and (orientation:portrait) {
+  /* Record / content notice / verdict / end: the scroll area takes the free height so the footer hugs the bottom edge. */
+  .screen.flow > .scroll, .screen.flow > .scrollwrap { flex:1 1 auto; }
+  .screen.flow > .flow-body { flex:1 1 auto; }
+  .screen.flow > .flow-body > .flow-main { flex:1 1 auto; }
+  .flow-main > .scrollwrap { flex:1 1 auto; }
+  .flow-main > footer.row { margin-top:auto; }
+}
+/* Phone portrait: the court is capped at the screen so Prev / Press / Next / Present and the Cass row are always
+   visible at the bottom; the dialogue row shrinks and its text scrolls (with the "more" cue). */
+@media (max-width:600px) and (orientation:portrait) and (min-height:540px) {
+  .screen.court:not(.holding) { height:100%; min-height:0; }
+  .screen.court:not(.holding):not(.tut) .mid { min-height:0; overflow:hidden; }
+  .screen.court:not(.holding) { grid-template-rows:auto var(--stage-h) minmax(5.5rem,1fr) auto auto; }
+  /* The text box fills its row (no empty band between a short line and the controls); long text scrolls inside it. */
+  .screen.court:not(.holding):not(.tut) .mid > .dialogue { flex:1 1 auto; max-height:none; }
+}
+@media (max-width:480px) and (orientation:portrait) {
+  .flow-body { grid-template-rows:auto minmax(0,1fr); }
+}
+
+/* Phone landscape (short screens): the court splits into stage | dialogue + controls so nothing is cut off. */
+@media (orientation:landscape) and (max-height:520px) {
+  #app { max-width:none; }
+  .screen.court, .screen.court:not(.holding), .screen.court.holding, .screen.court.tut {
+    height:100%; min-height:0; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-rows:auto minmax(0,1fr) auto auto; grid-template-areas:"top top" "stage mid" "stage controls" "stage cass"; }
+  .screen.court > .topbar { grid-area:top; }
+  .screen.court > .stagebox { grid-area:stage; height:100%; min-height:0; }
+  .screen.court > .mid { grid-area:mid; min-height:0; overflow-y:auto; }
+  .screen.court > .controls { grid-area:controls; }
+  .screen.court > .cass-row { grid-area:cass; }
+  .screen.court.holding > .controls { grid-row:3 / 5; align-self:end; }
+  .court .dialogue { max-height:none; margin-top:18px; }
+  .court.holding .dialogue.explain { height:auto; }
+  .controls, .cass-row { gap:6px; }
+  .controls button, .cass-row button { min-height:44px; padding:4px 6px; }
+  .topbar .case-title { font-size:1rem; }
+  .hero { height:clamp(90px, 30dvh, 150px); }
+  .flow-art .frame, .flow-art .frame.sprite, .flow-art .frame.judge { height:120px; width:96px; }
+  .screen.flow > header { padding-top:4px; }
+}
+
+/* Reading options (src/textsize.js): at Large / Largest on a phone, nothing is fixed to the screen height any more, so the
+   court grows and the page scrolls; the dialogue text still scrolls inside its box. Every button stays reachable. */
+html[data-textsize="large"] .hero, html[data-textsize="largest"] .hero { height:auto; min-height:100px; padding:6px 0; }
+html[data-textsize="large"] .dialogue, html[data-textsize="largest"] .dialogue { max-height:16rem; min-height:4.5rem; }
+/* The name plate wraps onto a second line (nothing is cut off); the box gets room for it. */
+html[data-textsize="large"] .dialogue .plate, html[data-textsize="largest"] .dialogue .plate { white-space:normal; overflow-wrap:anywhere; line-height:1.4; padding-top:2px; padding-bottom:2px; }
+html[data-textsize="large"] .dialogue.has-plate, html[data-textsize="largest"] .dialogue.has-plate { padding-top:calc(2 * 1.4rem + 10px); }
+@media (max-width:600px) {
+  html[data-textsize="large"] .tb-controls, html[data-textsize="largest"] .tb-controls { flex-wrap:wrap; }
+  html[data-textsize="large"] .court, html[data-textsize="largest"] .court { --stage-h:clamp(150px,24dvh,190px); }
+  html[data-textsize="large"] .screen.court:not(.holding), html[data-textsize="largest"] .screen.court:not(.holding) { height:auto; min-height:100%; grid-template-rows:auto var(--stage-h) auto auto auto; }
+  html[data-textsize="large"] .screen.court:not(.holding):not(.tut) .mid > .dialogue, html[data-textsize="largest"] .screen.court:not(.holding):not(.tut) .mid > .dialogue { flex:0 1 auto; max-height:16rem; }
+  html[data-textsize="large"] .slot.caption .name, html[data-textsize="largest"] .slot.caption .name, html[data-textsize="large"] .slot.caption .role, html[data-textsize="largest"] .slot.caption .role { white-space:normal; line-height:1.2; }
+  html[data-textsize="large"] .controls button, html[data-textsize="largest"] .controls button, html[data-textsize="large"] .cass-row button, html[data-textsize="largest"] .cass-row button { font-size:.875rem; padding:4px 2px; }
+}
+@media (max-width:600px) { html[data-textsize="largest"] .slot.caption .role { display:none; } }
+
+/* ===== [phone] W22-A: one-handed Court Record, bottom sheets, wrapped footers ===== */
+/* Phones: the evidence detail sheet sits at the bottom of the screen so Present / Close are under the thumb. */
+@media (max-width:600px) {
+  .evd-overlay { align-items:flex-end; padding-bottom:max(10px, env(safe-area-inset-bottom)); }
+  .evd { width:100%; max-height:92dvh; overflow-y:auto; overflow-x:hidden; }
+  .evd-art .ev-icon, .evd-art .ev-icon-svg, .evd-art .ev-icon-img { width:min(48vw, 30dvh, 220px); height:min(48vw, 30dvh, 220px); }
+  .evd-actions { position:sticky; bottom:0; background:var(--panel); padding-top:8px; }
+  /* [polish] W24-B: the sticky row spans the whole sheet (the sheet pads 14px 16px), so no content shows beside it. */
+  .evd-actions { margin:0 -16px -14px; padding:8px 16px 14px; }
+  .evd-actions button { min-height:48px; }
+  /* Court Record rows: the whole row is a 56px+ tap target and its buttons are 44px. */
+  .ev-item { min-height:56px; align-items:center; }
+  .ev-item button, button.ev-zoom { min-height:44px; min-width:44px; }
+  /* Leave / Menu and Text size dialogs: full width of the phone, buttons stack in thumb reach. */
+  .dialog { width:100%; padding:12px; }
+  .dialog .row { flex-direction:column; }
+  .dialog .row > button { flex:0 0 auto; width:100%; min-height:48px; }
+  .dialog .speed-opts { flex-wrap:wrap; }
+  /* Menu footer: the five settings buttons share rows, labels wrap. */
+  .screen.menu > footer .row > button { flex:1 1 140px; min-height:48px; }
+  .gate-card { padding:14px 12px; }
+  .gate-card .row > button { flex:1 1 100%; min-height:48px; }
+}
+/* Tablet portrait: keep the content column a comfortable reading width and centred. */
+@media (min-width:601px) and (max-width:1024px) and (orientation:portrait) { #app { max-width:760px; } }
+/* Largest text on a phone: dialog buttons are never fixed-height, so a wrapped label grows the button. */
+html[data-textsize="largest"] button { height:auto; }
+/* ===== end [phone] ===== */

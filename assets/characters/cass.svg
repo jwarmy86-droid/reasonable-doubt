@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <title>Cass - dog sidekick (baseline design v1)</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c8"/><stop offset="1" stop-color="#e3b97a"/></linearGradient>
+    <radialGradient id="eyeg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#b5763d"/><stop offset=".6" stop-color="#5a3320"/><stop offset="1" stop-color="#1c0e08"/></radialGradient>
+  </defs>
+  <style>.ol{stroke:#1a1417;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}</style>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="3"><path d="M300 300 L0 40"/><path d="M300 300 L0 300"/><path d="M300 300 L0 560"/><path d="M300 300 L600 40"/><path d="M300 300 L600 300"/><path d="M300 300 L600 560"/></g>
+
+  <!-- body (chibi) with one black back patch -->
+  <path class="ol" fill="#fbfbfd" d="M170 600 C165 480 205 430 300 425 C395 430 435 480 430 600 Z"/>
+  <path class="ol" fill="#2a2630" d="M345 440 C400 450 428 500 430 560 C395 560 360 520 345 440 Z"/>
+  <!-- front paws -->
+  <ellipse class="ol" cx="245" cy="585" rx="30" ry="18" fill="#fff"/><ellipse class="ol" cx="355" cy="585" rx="30" ry="18" fill="#fff"/>
+
+  <!-- bandana (skull and crossbones) -->
+  <path class="ol" fill="#231f27" d="M185 415 C240 440 360 440 415 415 L340 520 Q300 545 260 520 Z"/>
+  <g fill="#fff"><circle cx="300" cy="480" r="13"/><rect x="292" y="488" width="16" height="9" rx="2"/>
+    <path d="M276 466 L324 500 M324 466 L276 500" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+  <circle cx="297" cy="478" r="3" fill="#231f27"/><circle cx="305" cy="478" r="3" fill="#231f27"/>
+  <circle cx="220" cy="430" r="5" fill="#d33"/><circle cx="385" cy="432" r="5" fill="#d33"/><circle cx="260" cy="455" r="4" fill="#d33"/>
+  <!-- heart tag (she is a girl) -->
+  <path class="ol" fill="#ff7aa8" stroke-width="3" d="M300 548 C288 536 276 548 288 558 L300 570 L312 558 C324 548 312 536 300 548 Z"/>
+
+  <!-- head, slightly tilted for goofiness -->
+  <g transform="rotate(-6 300 270)">
+    <!-- ears: left perked, right flopped -->
+    <path class="ol" fill="#2a2630" d="M160 250 C140 170 150 100 190 70 C225 110 240 170 235 225 Z"/>
+    <path fill="#f4a6b8" d="M178 200 C170 150 176 112 192 96 C210 130 218 170 214 210 Z"/>
+    <path class="ol" fill="#fbfbfd" d="M400 190 C455 190 480 250 470 320 C430 300 405 270 395 235 Z"/>
+    <path fill="#f4a6b8" d="M412 215 C445 220 455 255 452 290 C430 275 415 255 408 235 Z"/>
+    <!-- head -->
+    <path class="ol" fill="#fbfbfd" d="M160 280 C160 180 230 130 300 130 C370 130 440 180 440 280 C440 380 380 430 300 430 C220 430 160 380 160 280 Z"/>
+    <!-- eye patches -->
+    <path class="ol" fill="#2a2630" d="M170 250 C175 200 225 195 262 220 C290 245 285 300 245 310 C195 315 168 290 170 250 Z"/>
+    <path class="ol" fill="#2a2630" d="M345 225 C380 200 425 215 430 255 C432 290 405 310 365 305 C325 298 325 245 345 225 Z"/>
+    <!-- big anime eyes with highlights -->
+    <ellipse cx="228" cy="258" rx="27" ry="32" fill="url(#eyeg)"/><ellipse cx="228" cy="262" rx="13" ry="17" fill="#0e0606"/>
+    <ellipse cx="217" cy="244" rx="10" ry="12" fill="#fff"/><circle cx="240" cy="278" r="5" fill="#fff"/>
+    <ellipse cx="380" cy="258" rx="27" ry="32" fill="url(#eyeg)"/><ellipse cx="380" cy="262" rx="13" ry="17" fill="#0e0606"/>
+    <ellipse cx="369" cy="244" rx="10" ry="12" fill="#fff"/><circle cx="392" cy="278" r="5" fill="#fff"/>
+    <!-- tan eyebrow dots -->
+    <circle cx="232" cy="212" r="6" fill="#c9a27a"/><circle cx="376" cy="212" r="6" fill="#c9a27a"/>
+    <!-- muzzle -->
+    <path class="ol" fill="#fff" d="M215 340 C225 300 375 300 385 340 C390 395 345 425 300 425 C255 425 210 395 215 340 Z"/>
+    <path fill="#f4a6b8" opacity=".55" d="M222 372 C232 395 260 412 280 414 C255 400 238 388 222 372 Z"/>
+    <!-- nose -->
+    <path class="ol" fill="#2a2630" d="M262 318 C272 300 328 300 338 318 C340 340 318 352 300 352 C282 352 260 340 262 318 Z"/>
+    <ellipse cx="288" cy="316" rx="13" ry="5" fill="#fff" opacity=".6"/>
+    <path d="M300 352 L300 372" stroke="#1a1417" stroke-width="4" stroke-linecap="round"/>
+    <!-- goofy open mouth + tongue out -->
+    <path class="ol" fill="#5a1f2a" d="M262 372 Q300 395 338 372 Q338 410 300 412 Q262 410 262 372 Z"/>
+    <path class="ol" fill="#ff8fb0" d="M282 392 Q300 400 318 392 Q320 440 300 446 Q280 440 282 392 Z"/>
+    <path d="M300 396 L300 430" stroke="#d9607f" stroke-width="3" stroke-linecap="round"/>
+    <!-- blush -->
+    <ellipse cx="205" cy="330" rx="18" ry="9" fill="#ff8aa5" opacity=".45"/><ellipse cx="395" cy="330" rx="18" ry="9" fill="#ff8aa5" opacity=".45"/>
+  </g>
+  <text x="300" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#1f2c4a">CASS</text>
+</svg>

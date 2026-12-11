@@ -1,0 +1,156 @@
+/* [history] Play mode chooser, Case review labels, verdict locks and the What really happened screen (src/history.js, src/comic.js). */
+.framing { margin:0 0 10px; padding:8px 12px; border:1px dashed var(--muted); border-radius:3px; background:#0d0d10; font-size:1rem; }
+/* Mode chooser: two case-file covers. Each card is one button (label + note) that starts the case. */
+.mode-wrap { display:flex; flex-direction:column; gap:8px; flex:none; }
+.mode-chooser { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.mode-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; min-height:96px; padding:12px 14px 12px 18px; border-width:3px; border-radius:4px 10px 4px 4px; box-shadow:5px 5px 0 #000; }
+.mode-card .mc-label { font-family:var(--title-font); font-weight:bold; font-size:1.25rem; line-height:1.15; text-transform:uppercase; letter-spacing:.04em; }
+.mode-card .mc-note { font-size:1rem; line-height:1.3; }
+.mode-card .mc-last { position:absolute; top:-11px; right:10px; font-size:1rem; line-height:1.3; padding:0 8px; background:#000; color:var(--focus); border:1px solid var(--focus); border-radius:2px; }
+.mode-card.mode-review { background:linear-gradient(170deg,#e2cf9f,#c4a86b); color:#2a1d0c; border-color:#5c4320; }
+.mode-card.mode-review::before { content:""; position:absolute; left:14px; top:-9px; width:38%; height:9px; background:#c4a86b; border:3px solid #5c4320; border-bottom:none; border-radius:6px 6px 0 0; }
+.mode-card.mode-review:hover { background:linear-gradient(170deg,#ecdcb0,#cdb37a); }
+.mode-card.mode-free { background:linear-gradient(170deg,#b3121f,#6e0a13); color:#fff; border-color:#ff5c68; }
+.mode-card.mode-free:hover { background:linear-gradient(170deg,#d1202f,#7a0d16); }
+.mode-card:disabled { filter:grayscale(.8); }
+/* Checkbox look: no button frame, a square box that shows a tick when pressed (still >= 44px tall). */
+.scene-toggle { align-self:flex-start; font-size:1rem; display:inline-flex; align-items:center; gap:10px; background:transparent; border-color:transparent; box-shadow:none; padding:6px 8px 6px 2px; text-transform:none; }
+.scene-toggle:hover { background:transparent; text-decoration:underline; }
+.scene-toggle .st-box { flex:none; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; border:2px solid var(--ink); border-radius:3px; background:#0d0d10; font-weight:bold; line-height:1; color:#111; }
+.scene-toggle[aria-pressed="true"] .st-box { background:var(--focus); border-color:var(--focus); }
+.cw-short { margin:6px 0; font-size:1rem; }
+/* Mature cases (case.minAge): the whole warning list up front, 16px+, high-contrast amber lead on the dark panel. */
+.cw-mature { margin:6px 0; font-size:1rem; line-height:1.4; }
+.cw-mature .cw-lead { margin:0 0 4px; color:#f0c46a; font-size:1.0625rem; }
+.cw-mature ul { margin:0 0 6px; padding-left:1.25em; }
+.cw-mature li { margin:2px 0; }
+/* "16+" / "18+" tag on the menu card (amber on near-black: about 11:1 contrast). */
+.age-tag { position:relative; display:inline-block;   /* relative: holds its .sr-only child */ border:1px solid #f0c46a; color:#f0c46a; background:#000; font-size:1rem; font-weight:bold; line-height:1.2; padding:1px 6px; margin-right:4px; border-radius:3px; vertical-align:middle; white-space:nowrap; }
+.notice-more summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:bold; color:var(--accent-text); }
+@media (max-width:480px) { .mode-chooser { gap:8px; } .mode-card { min-height:88px; padding:10px 10px 10px 12px; } .mode-card .mc-label { font-size:1.0625rem; } }
+
+.review-tag { display:inline-block; font-size:1rem; line-height:1.3; padding:0 8px; margin-left:8px; border:1px solid #c9a227; color:#f0d27a; border-radius:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; vertical-align:middle; }
+.dialogue .rec-src { flex:none; margin-top:6px; display:flex; align-items:center; gap:8px; font-size:1rem; line-height:1.3; color:var(--muted); min-width:0; }
+.dialogue .rec-src button { flex:none; font-size:1rem; padding:4px 10px; }
+.dialogue .rec-src .rec-src-text { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.dialogue .rec-src.open { align-items:flex-start; }
+.dialogue .rec-src.open .rec-src-text { white-space:normal; overflow-wrap:anywhere; max-height:6.6em; overflow-y:auto; }
+.wkn { color:#f0d27a; }
+
+.verdict-card .opt.locked button, .verdict-card .opt.locked button:disabled { opacity:.45; border-color:var(--line); box-shadow:none; background:transparent; }
+.verdict-card .opt.locked .opt-note { opacity:.7; }
+.verdict-card .opt-lock { margin:4px 0 0 4px; font-size:1rem; color:#f0c46a; }
+.verdict-card .opt:not(.locked) button { border-width:2px; }
+.controls button.argue { font-size:1rem; }
+button.quiet { background:transparent; border-color:transparent; box-shadow:none; text-decoration:underline; color:var(--muted); }
+button.quiet:hover { color:var(--ink); background:transparent; }
+.wrh-cta { font-weight:bold; color:#f0d27a; }
+.tag.played { display:inline-block; margin:8px 0 0 8px; background:#14140f; border:1px solid var(--muted); color:var(--ink); padding:2px 12px; }
+
+/* Capped at the viewport like .screen.aide: the scroll box takes the free height, the footer stays visible. */
+.screen.wrh { height:100%; display:flex; flex-direction:column; }
+.screen.wrh > .flow-body { flex:1 1 auto; min-height:0; display:flex; }
+.screen.wrh .flow-main { flex:1 1 auto; min-height:0; }
+.screen.wrh .scrollwrap { flex:1 1 auto; min-height:0; }
+.screen.wrh .scroll:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.wrh-card { font-size:1rem; }
+.wrh-card p { margin:0 0 .8em; line-height:1.5; }
+.wrh-compare { font-weight:bold; color:#f0c46a; }
+.wrh-sources { margin:0; padding-left:20px; font-size:1rem; overflow-wrap:anywhere; color:var(--muted); }
+.wrh-sources li { margin:0 0 4px; }
+.wrh-after summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:bold; color:var(--accent-text); }
+
+/* Comic pages: thick black borders, gutters, a little tilt, yellow captions, white bubbles, halftone dots. */
+.comic { background:#e9e2cf; padding:12px; border-radius:3px; margin:0 0 10px; box-shadow:4px 4px 0 #000; }
+.comic-page { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+.cpanel { position:relative; margin:0; min-height:220px; background:#2a2630; border:4px solid #000; overflow:hidden; color:#111; display:flex; flex-direction:column; justify-content:flex-end;
+  animation:cpanel-in .45s ease-out both; animation-delay:calc(var(--i, 0) * 120ms); }
+.cpanel:nth-child(3n+1) { transform:rotate(-.7deg); } .cpanel:nth-child(3n+2) { transform:rotate(.5deg); } .cpanel:nth-child(4n) { transform:rotate(-.3deg); }
+.cpanel.title { grid-column:span 2; background:#d1202f; color:#fff; justify-content:center; padding:14px 16px; min-height:200px; }
+.comic-title { margin:0 0 6px; font-family:Impact,'Arial Black',var(--title-font); font-size:2.2rem; letter-spacing:.04em; color:#fff; text-shadow:3px 3px 0 #000; -webkit-text-stroke:1px #000; text-transform:uppercase; }
+.comic-headline { margin:0 0 6px; font-weight:bold; font-size:1.25rem; background:#ffe14d; color:#111; display:inline-block; align-self:flex-start; padding:2px 10px; border:2px solid #000; }
+.comic-outcome { margin:0; font-size:1rem; line-height:1.4; position:relative; }
+.cpanel.title .wrh-compare { margin:0 0 6px; background:#000; color:#ffe14d; padding:4px 8px; position:relative; }
+.cpanel-art { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; }
+.cpanel-img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; display:block; }
+.cpanel-img.char { object-fit:contain; object-position:50% 100%; background:radial-gradient(circle at 50% 40%, #4a3f55, #1a161e); }
+.cpanel-img.ev { object-fit:contain; padding:18px; background:#f4f1e8; }
+.cpanel-evsvg { display:flex; width:100%; height:100%; align-items:center; justify-content:center; background:#f4f1e8; }
+.cpanel-evsvg svg { width:45%; height:auto; }
+.cpanel-art .bust-svg { width:70%; height:85%; }
+.cpanel-plain { width:100%; height:100%; background:linear-gradient(160deg,#3a3242,#15121a); }
+.halftone { position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(0,0,0,.28) 1.2px, transparent 1.6px); background-size:7px 7px; mix-blend-mode:multiply; }
+.cpanel.title .halftone { background-image:radial-gradient(rgba(0,0,0,.22) 1.4px, transparent 1.8px); }
+.caption { position:relative; margin:0; background:#ffe14d; color:#111; border-top:3px solid #000; padding:6px 10px; font-size:1rem; line-height:1.35; font-family:var(--body-font); }
+.bubble { position:absolute; top:10px; left:10px; right:10px; margin:0; background:#fff; color:#111; border:3px solid #000; border-radius:16px; padding:6px 10px; font-size:1rem; line-height:1.3; box-shadow:2px 2px 0 #000; }
+.bubble::after { content:""; position:absolute; bottom:-14px; left:36px; border-width:14px 10px 0 10px; border-style:solid; border-color:#000 transparent transparent transparent; }
+.bubble::before { content:""; position:absolute; bottom:-9px; left:39px; z-index:1; border-width:9px 7px 0 7px; border-style:solid; border-color:#fff transparent transparent transparent; }
+.bubble-who { font-weight:bold; }
+@keyframes cpanel-in { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@media (prefers-reduced-motion: reduce) { .cpanel { animation:none; } }
+@media (max-width:820px) { .comic-page { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:560px) {
+  .comic { padding:8px; }
+  .comic-page { grid-template-columns:1fr; gap:10px; }
+  .cpanel.title { grid-column:auto; }
+  .comic-title { font-size:1.8rem; }
+  .cpanel { min-height:240px; }
+}
+/* A speech bubble sits above the art, so the speaker's face stays visible under the tail. */
+.cpanel.has-bubble { min-height:280px; }
+.cpanel.has-bubble .cpanel-art { top:5.2em; }
+@media (max-width:560px) { .cpanel.has-bubble { min-height:300px; } }
+.review-tag .rt-short { display:none; }
+.tb-title .review-tag { flex:0 0 auto; margin-left:0; }
+@media (max-width:560px) { .review-tag .rt-long { display:none; } .review-tag .rt-short { display:inline; } }
+
+/* Reusable comic options (src/comic.js): layout-wide / layout-tall, fx-pan / fx-zoom / fx-archive, file cards. */
+.cpanel.layout-wide { grid-column:span 2; }
+.cpanel.layout-tall { grid-row:span 2; min-height:460px; }
+.cpanel.fx-archive .cpanel-art { filter:sepia(.85) contrast(1.1) brightness(.95); }
+.cpanel.fx-archive::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(60,30,10,.18), rgba(20,10,40,.28)); mix-blend-mode:multiply; }
+.cpanel.fx-pan .cpanel-img { animation:cfx-pan 14s ease-in-out infinite alternate; }
+.cpanel.fx-zoom .cpanel-img { animation:cfx-zoom 12s ease-in-out infinite alternate; }
+@keyframes cfx-pan { from { object-position:30% 20%; } to { object-position:70% 20%; } }
+@keyframes cfx-zoom { from { transform:scale(1); } to { transform:scale(1.12); } }
+.comic-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:12px; margin-top:14px; }
+.ccard { display:flex; gap:10px; align-items:stretch; background:#f4f1e8; color:#111; border:4px solid #000; box-shadow:4px 4px 0 #000; padding:8px; min-height:110px;
+  animation:cpanel-in .45s ease-out both; animation-delay:calc(var(--i, 0) * 120ms); }
+.ccard-art { flex:0 0 84px; height:96px; position:relative; overflow:hidden; border:3px solid #000; background:#2a2630; }
+.ccard-art .cpanel-img, .ccard-art .bust-svg, .ccard-art .cpanel-evsvg { width:100%; height:100%; }
+.ccard-body { min-width:0; }
+.ccard-kind { margin:0; display:inline-block; font-size:1rem; font-weight:bold; text-transform:uppercase; letter-spacing:.06em; padding:0 6px; border:2px solid #000; background:#ffe14d; }
+.ccard.kind-suspect .ccard-kind { background:#d1202f; color:#fff; }
+.ccard.kind-accused .ccard-kind { background:#2b4c8c; color:#fff; }
+.ccard.kind-evidence .ccard-kind { background:#7be08a; }
+.ccard.kind-remembrance .ccard-kind { background:#e8e2f4; color:#2a2040; }
+.sil-dark { display:block; width:100%; height:100%; } .sil-dark .bust-svg { width:100%; height:100%; filter:brightness(.35) grayscale(1); }
+.ccard-name { margin:4px 0 2px; font-size:1.125rem; color:#111; font-family:var(--title-font); }
+.ccard-note { margin:0; font-size:1rem; line-height:1.35; }
+@media (max-width:560px) { .cpanel.layout-wide { grid-column:auto; } .cpanel.layout-tall { grid-row:auto; min-height:300px; } .comic-cards { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .ccard, .cpanel.fx-pan .cpanel-img, .cpanel.fx-zoom .cpanel-img { animation:none; } }
+.progress-badge.reviewed { color:#8fb4ff; }
+.tag.result.reviewed { color:#8fb4ff; } .end-card.reviewed { border-left-color:#2b4c8c; }
+
+/* What really happened stepper: one panel per tap; on phones only the newest step shows. */
+.screen.wrh > header { padding-top:4px; border-bottom:none; }
+.screen.wrh .scroll { padding-bottom:48px; }
+.comic.stepping .cpanel.cstep-past, .comic.stepping .cstep-past { animation:none; }
+@media (max-width:560px) { .comic.stepping .cstep-past { display:none; } .comic.stepping .cpanel { min-height:min(60vh, 460px); } }
+/* Characters get a bigger art area under their speech bubble. */
+.cpanel.has-bubble.art-witness, .cpanel.has-bubble.art-jeri, .cpanel.has-bubble.art-cass, .cpanel.has-bubble.art-aide { min-height:340px; }
+.cpanel.has-bubble.art-witness .cpanel-art, .cpanel.has-bubble.art-jeri .cpanel-art, .cpanel.has-bubble.art-cass .cpanel-art, .cpanel.has-bubble.art-aide .cpanel-art { top:3.6em; bottom:0; }
+.cpanel.art-witness .cpanel-img.char, .cpanel.art-jeri .cpanel-img.char, .cpanel.art-cass .cpanel-img.char, .cpanel.art-aide .cpanel-img.char { object-position:50% 0%; }
+@media (min-width:821px) { .comic-page { grid-auto-rows:minmax(240px, auto); } }
+
+/* [endcard] optional sober help-line card at the end of a case (src/endcard.js). */
+.end-help { border-left:4px solid #8fb4ff; font-size:1rem; }
+.end-help h2 { margin:0 0 .5em; color:#8fb4ff; }
+.end-help p { margin:0 0 .6em; line-height:1.5; }
+.end-help-lines { margin:0; padding:0; list-style:none; line-height:1.5; overflow-wrap:anywhere; }
+.end-help-lines li { margin:0; }
+.end-help a { color:#8fb4ff; }
+.end-help a.end-link { display:block; min-height:48px; padding:12px 0; box-sizing:border-box; }
+.end-help a strong { color:var(--ink); }
+
+.topics-line { color:var(--muted); font-size:1rem; margin-top:2px; }

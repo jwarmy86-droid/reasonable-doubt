@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reasonable Doubt: The Jeri &amp; Cass Files</title>
+  <!-- [touch] add to home screen: manifest + iOS meta (no service worker; every URL is relative so a sub-path works) -->
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Reasonable Doubt">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0c%27/%3E%3Cpath d=%27M16 26 6 15c-3-4 0-9 5-9 3 0 4 2 5 3 1-1 2-3 5-3 5 0 8 5 5 9z%27 fill=%27%23b3121f%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/drama.css">
+  <link rel="stylesheet" href="src/poses.css"><!-- [poses] Jeri pose animation + background juror -->
+  <link rel="stylesheet" href="src/scene.css"><!-- [scene] optional pre-trial investigation -->
+  <link rel="stylesheet" href="src/history.css"><!-- [history] play modes + What really happened comic -->
+  <link rel="stylesheet" href="src/resume.css"><!-- [resume] save and exit / Continue -->
+  <link rel="stylesheet" href="src/tutorial.css"><!-- [tutorial] Case 0 coach marks + Two ways to play -->
+  <link rel="stylesheet" href="src/introflow.css"><!-- [introflow] graphic-novel intro before every case -->
+  <link rel="stylesheet" href="src/motion.css"><!-- [motion] camera, transitions, particles -->
+  <link rel="stylesheet" href="src/roles.css"><!-- [roles] role variants: grouped menu card + role chooser -->
+  <link rel="stylesheet" href="src/reactions.css"><!-- [react] witness reactions, evidence card, Cass idle, gavel -->
+  <link rel="stylesheet" href="src/menufilter.css"><!-- [menufilter] menu chips + Suggested next -->
+  <link rel="stylesheet" href="src/detail.css"><!-- [detail] 18+ gate, notice summary, content settings -->
+  <link rel="stylesheet" href="src/diagram.css"><!-- [diagram] schematic body and scene diagrams -->
+  <link rel="stylesheet" href="src/diagramview.css"><!-- [diagram] adult record in the Case file -->
+  <link rel="stylesheet" href="src/exhibit.css"><!-- [exhibit] redacted exhibit cards -->
+  <link rel="stylesheet" href="src/mobile.css"><!-- [touch] safe areas, touch targets, phone landscape, evidence sheet -->
+  <!-- Reading options (src/textsize.js): applied here so the first paint already uses the saved text size. -->
+  <script>try{var d=document.documentElement,l=localStorage,z=l.getItem("rd_textsize");d.setAttribute("data-textsize",z==="large"||z==="largest"?z:"standard");d.setAttribute("data-spacing",l.getItem("rd_linespacing")==="wide"?"wide":"normal")}catch(e){}</script>
+</head>
+<body>
+  <!-- Persistent live region: created once here and never re-rendered, so screen readers hear every update. -->
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <main id="app"></main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
